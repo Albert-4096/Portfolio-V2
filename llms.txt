@@ -47,7 +47,8 @@ The site says how he can help, shows his work and what he is building now, and h
 - [All posts](https://blog.alberyt.xyz)
 
 ## Contact
-- Email (three lines about the problem are enough) or a 20-minute call: contact@alberyt.xyz
+- Book a 20-minute call: https://cal.alberyt.xyz/albert/20min
+- Email (three lines about the problem are enough): contact@alberyt.xyz
 - CV: https://gallery.alberyt.xyz/cv
 - LinkedIn: https://www.linkedin.com/in/albert-gabor-5a763b36a/
 - GitHub: https://github.com/Albert-4096
