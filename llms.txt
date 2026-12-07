@@ -1,23 +1,27 @@
 # alberyt.xyz
 
-> Albert Gabor builds AI agents, data platforms, web apps and secure infrastructure, from the first idea to production, on infrastructure the client controls. Based in Timișoara, Romania; works in Romanian and English.
+> Albert Gabor builds and runs AI systems for companies. He takes repetitive work with documents, data and processes and turns it into a system that runs every day, then keeps it running. Based in Timișoara, Romania; works in Romanian and English.
 
-The site describes what he does, his work, what he is building now, and how to book a 20-minute call. It is self-hosted on his own servers and available in English and Romanian.
+The site says how he can help, shows his work and what he is building now, and how to reach him. It is self-hosted on his own servers and available in English and Romanian.
 
-## What he does
-- Documents into data: pipelines that turn PDFs, scans and emails into checked, structured data, so people review only the exceptions. Starts with one document type, into one system.
-- Workflows that run themselves: recurring requests, approvals and reports automated, with every run logged and a person in the loop where a decision matters. Starts with one recurring process.
-- Private AI on the client's own servers: AI search and assistants over internal files, on the client's servers or with EU-based providers. Starts with one knowledge base or one internal tool.
-- Any engagement can start with a fixed-scope, two-week pilot on one process.
-- How he works: data stays on the client's servers or in the EU; every automated step is logged; the scope is agreed before work starts. He has run his own systems the same way since January 2024: about 130 containers, backed up weekly.
+## How he can help
+- "We have thousands of pages and can't find anything in time." He turns scanned and digital files into one archive a team can question in plain words; every answer opens the exact page it came from. Built: an evidence engine for a law firm (pilot), EHDS-Service (one hospital PDF into 78 validated records).
+- "Our people copy data from one place to another." He automates the steps that repeat (registrations, approvals, documents, reports); every run is logged and the decisions that matter stay with a person. Built and running: the booking and admin platform of a kids' camp company, internal platforms at Aviseco, the guest check-in desk of a TEDx event.
+- "We decide without the data we could have." He brings public and internal data into one place to search, rank and watch; every answer keeps its source. Built: firme (4.1 million Romanian companies, free public rankings) and legi (Romanian law as it stood on any date).
+- Something else: if it is repetitive work on a computer, it can probably be automated.
+- How he works: a 20-minute call about the problem; a short diagnostic that measures what the problem costs today and what a fix is worth; then he builds the system and keeps it running, month after month. The scope and the price are agreed before he builds, and every automated step is logged. He has run his own systems the same way since January 2024: about 130 containers, backed up weekly.
 
 ## Work
 - [EHDS-Service](https://github.com/Albert-4096/EHDS-Service): turns Romanian hospital discharge PDFs into valid HL7 FHIR R4 bundles through a nine-stage pipeline (Python, FastAPI, React, TypeScript). Built at HackTM 2026, his first hackathon, where Albert led the build with his team and it won the Product Innovation track (€2,000 team prize, sponsored by Aumovio). Demo with a synthetic patient: https://ehds.alberyt.xyz
 - K-Project (own project, private, 2026): ingests, transcribes, embeds and searches thousands of documents and recordings, and AI assistants can query it directly. Runs on his own archive of 5,500+ items.
-- firme & legi (own project, 2026): two search engines over Romanian public data, for people and AI assistants. Firme holds 4.1 million companies with financial statements since 2008, procurement awards and dated register changes, every answer with its source (access by invitation; 45-second film: https://gallery.alberyt.xyz/firme). [legi](https://legi.alberyt.xyz) holds 34 acts of Romanian law in every consolidated version, so an article can be read as it stood on any date.
+- firme & legi (own project, 2026): two search engines over Romanian public data, for people and AI assistants. Firme holds 4.1 million companies with financial statements since 2008, procurement awards and dated register changes, every answer with its source (public company rankings are free at https://firme.alberyt.xyz; 45-second film: https://gallery.alberyt.xyz/firme). [legi](https://legi.alberyt.xyz) holds 34 acts of Romanian law in every consolidated version, so an article can be read as it stood on any date.
 
-## Now (22 November 2026)
+## Now (7 December 2026)
 - Building (pilot stage): a private evidence engine for a law firm. Scanned and digital case files become one archive the lawyers question from the AI assistant they already use. Every answer opens the exact page it came from, with the passage highlighted; amounts, dates and IBANs are matched to the digit; the law is quoted as it stood on the relevant date; every lookup is logged.
+- Building: internal platforms and the company server at Aviseco, where he works as a developer.
+- Live: [Clipă](https://clipa.alberyt.xyz), short vertical clips with word-by-word Romanian subtitles from long talks, podcasts and webinars, with its first testers.
+- Public since 5 December 2026: [firme](https://firme.alberyt.xyz) rankings of Romanian companies, built from public data, every figure with its source.
+- Open to: 2–3 companies with a repetitive process that costs them hours every week.
 
 ## Lab
 - Guest check-in desk for TEDxAristide Demetriade (September 2026).
@@ -43,7 +47,7 @@ The site describes what he does, his work, what he is building now, and how to b
 - [All posts](https://blog.alberyt.xyz)
 
 ## Contact
-- Book a 20-minute call by email: contact@alberyt.xyz
+- Email (three lines about the problem are enough) or a 20-minute call: contact@alberyt.xyz
 - CV: https://gallery.alberyt.xyz/cv
 - LinkedIn: https://www.linkedin.com/in/albert-gabor-5a763b36a/
 - GitHub: https://github.com/Albert-4096
