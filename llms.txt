@@ -14,13 +14,13 @@ The site says how he can help, shows his work and what he is building now, and h
 ## Work
 - [EHDS-Service](https://github.com/Albert-4096/EHDS-Service): turns Romanian hospital discharge PDFs into valid HL7 FHIR R4 bundles through a nine-stage pipeline (Python, FastAPI, React, TypeScript). Built at HackTM 2026, his first hackathon, where Albert led the build with his team and it won the Product Innovation track (€2,000 team prize, sponsored by Aumovio). Demo with a synthetic patient: https://ehds.alberyt.xyz
 - K-Project (own project, private, 2026): ingests, transcribes, embeds and searches thousands of documents and recordings, and AI assistants can query it directly. Runs on his own archive of 5,500+ items.
-- firme & legi (own project, 2026): two search engines over Romanian public data, for people and AI assistants. Firme holds 4.1 million companies with financial statements since 2008, procurement awards and dated register changes, every answer with its source (public company rankings are free at https://firme.alberyt.xyz; 45-second film: https://gallery.alberyt.xyz/firme). [legi](https://legi.alberyt.xyz) holds 34 acts of Romanian law in every consolidated version, so an article can be read as it stood on any date.
+- firme & legi (own project, 2026): two search engines over Romanian public data, for people and AI assistants. Firme holds 4.1 million companies with financial statements since 2008, procurement awards and dated register changes, every answer with its source (public company rankings are free at https://firme.alberyt.xyz; 45-second film: https://gallery.alberyt.xyz/firme; Android app Firmat, with film and download: https://gallery.alberyt.xyz/firmat-app). [legi](https://legi.alberyt.xyz) holds 34 acts of Romanian law in every consolidated version, so an article can be read as it stood on any date.
 
-## Now (7 December 2026)
+## Now (23 December 2026)
 - Building (pilot stage): a private evidence engine for a law firm. Scanned and digital case files become one archive the lawyers question from the AI assistant they already use. Every answer opens the exact page it came from, with the passage highlighted; amounts, dates and IBANs are matched to the digit; the law is quoted as it stood on the relevant date; every lookup is logged.
 - Building: internal platforms and the company server at Aviseco, where he works as a developer.
 - Live: [Clipă](https://clipa.alberyt.xyz), short vertical clips with word-by-word Romanian subtitles from long talks, podcasts and webinars, with its first testers.
-- Public since 5 December 2026: [firme](https://firme.alberyt.xyz) rankings of Romanian companies, built from public data, every figure with its source.
+- Public since 5 December 2026: [firme](https://firme.alberyt.xyz) rankings of Romanian companies, built from public data, every figure with its source. New: its Android app, [Firmat](https://gallery.alberyt.xyz/firmat-app).
 - Open to: 2–3 companies with a repetitive process that costs them hours every week.
 
 ## Lab
