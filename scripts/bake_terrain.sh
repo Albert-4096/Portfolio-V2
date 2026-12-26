@@ -25,7 +25,7 @@ docker run --rm \
 
 # the site loads WebP: the heightmap lossless (its 16 bits sit in R and G), the relief cropped for phones
 magick assets/retezat-heightmap.png -define webp:lossless=true -define webp:exact=true assets/retezat-heightmap.webp
-magick assets/retezat-relief.webp -gravity center -crop 800x1400+0+0 +repage -quality 80 assets/retezat-relief-phone.webp
+magick assets/retezat-relief.webp -gravity center -crop 800x1400+0+0 +repage -quality 45 assets/retezat-relief-phone.webp
 
 echo "▸ Done. Assets written to assets/"
 ls -lh assets/retezat-*
