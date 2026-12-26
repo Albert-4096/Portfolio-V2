@@ -1,5 +1,5 @@
 /* ─── Intro ──────────────────────────────────────────────
-   Every visit (bar those the inline script in index.html rules out, before first paint) opens on
+   The first visit (bar those the inline script in partials/head-home.html rules out, before first paint) opens on
    the alberyt mark, big, and turns it into the landscape in one gesture. There is one renderer and one
    field: js/terrain.js's own WebGL scene draws all of it, the mark included.
      1. the mark's outline draws itself from the apex down both flanks; the cursor holds solid

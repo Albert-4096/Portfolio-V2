@@ -7,16 +7,19 @@
   }
   </script>
   <script>
-  /* Every visit, reloads too, opens on js/intro.js's mark. Decided before first paint so the page never flashes in first;
-     never on a deep link, back/forward, a link from another page of the site (the language switch too), a background tab,
-     reduced motion, forced colours, Save-Data, or a browser that cannot draw the scene on a real GPU. */
+  /* The first visit opens on js/intro.js's mark, once per browser (local storage, key "intro"). Decided before first paint so
+     the page never flashes in first; never on a deep link, back/forward, a link from another page of the site (the language
+     switch too), a background tab, reduced motion, forced colours, Save-Data, or a browser that cannot draw the scene on a
+     real GPU or cannot remember that it played. */
   (function(){var d=document.documentElement,m=function(q){return matchMedia(q).matches},c=navigator.connection,
   n=performance.getEntriesByType('navigation')[0],h=document.head;
   function gpu(){try{var g=document.createElement('canvas').getContext('webgl2',{failIfMajorPerformanceCaveat:true});
   if(!g)return false;var x=g.getExtension('WEBGL_lose_context');if(x)x.loseContext();return true}catch(e){return false}}
+  function seen(){try{return localStorage.getItem('intro')}catch(e){return true}}
+  function keep(){try{localStorage.setItem('intro','1');return true}catch(e){return false}}
   if(!m('(prefers-reduced-motion: no-preference)')||m('(forced-colors: active)')||(c&&c.saveData)||location.hash
   ||(n&&n.type!=='navigate'&&n.type!=='reload')||(n&&n.type==='navigate'&&document.referrer.indexOf(location.origin+'/')===0)
-  ||document.visibilityState!=='visible'||document.prerendering||!gpu())return;
+  ||document.visibilityState!=='visible'||document.prerendering||seen()||!gpu()||!keep())return;
   d.dataset.intro='pending';
   // Preload the intro. The shared variable font is preloaded below; js/terrain.js loads its own scene.
   var l=document.createElement('link');l.rel='modulepreload';l.href='/js/intro.js';h.appendChild(l);
