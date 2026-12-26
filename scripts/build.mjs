@@ -90,6 +90,8 @@ ${home ? headHome : ''}${alternates}
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <link rel="preload" href="/fonts/source-sans-3-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/sans-ro-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/mono-ro-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/style.css">${home ? '\n  <link rel="modulepreload" href="/vendor/motion-kit.min.js" media="(prefers-reduced-motion: no-preference)">' : ''}
 </head>
 <body>
