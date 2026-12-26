@@ -8,7 +8,6 @@
    Both libraries ship as one tree-shaken file, /vendor/motion-kit.min.js
    (scripts/build_motion_kit.sh), fetched only when motion is allowed.
    Start states are set here, never in CSS, so no-JS shows everything.
-   Never touches [data-i18n] spans except the visible-language eyebrow.
    ─────────────────────────────────────────────────────── */
 
 const root = document.documentElement;
@@ -87,7 +86,7 @@ function holdMark() {
 
 /* ── Eyebrow: types itself in, scrambling ahead of a cursor ── */
 function holdEyebrow() {
-  const el = document.querySelector(`.hero .eyebrow[data-i18n="${root.dataset.lang}"]`);
+  const el = document.querySelector('.hero .eyebrow');
   if (!el) return null;
   const html = el.innerHTML;
   const text = el.textContent;

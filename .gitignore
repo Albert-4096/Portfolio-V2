@@ -14,3 +14,7 @@ logs/
 /graft/
 .impeccable
 
+
+# site build (scripts/build.mjs)
+node_modules/
+dist/

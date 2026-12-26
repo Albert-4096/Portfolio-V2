@@ -1,0 +1,12 @@
+{
+  "name": "alberyt.xyz",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "node-html-parser": "^9.0.23"
+  }
+}

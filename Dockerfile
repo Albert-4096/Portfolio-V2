@@ -1,9 +1,11 @@
+FROM node:24-alpine AS build
+WORKDIR /site
+COPY package.json package-lock.json ./
+RUN npm ci --no-audit --no-fund
+COPY . .
+RUN npm run build
+
 FROM nginx:alpine
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 COPY security-headers.conf /etc/nginx/snippets/security-headers.conf
-COPY index.html privacy.html sitemap.xml robots.txt llms.txt /usr/share/nginx/html/
-COPY css /usr/share/nginx/html/css
-COPY js /usr/share/nginx/html/js
-COPY fonts /usr/share/nginx/html/fonts
-COPY assets /usr/share/nginx/html/assets
-COPY vendor /usr/share/nginx/html/vendor
+COPY --from=build /site/dist /usr/share/nginx/html

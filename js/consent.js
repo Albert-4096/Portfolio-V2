@@ -1,6 +1,6 @@
 /* ─── Analytics consent ───────────────────────────────────
    Opt-in only: nothing from analytics.alberyt.xyz loads until "allow".
-   The only cookie is the one that remembers the choice. */
+   It sets one cookie, the one that remembers the choice. */
 (function () {
   const COOKIE = 'cookie_consent';
   const VERSION = 1; // bump when the policy changes: old choices get re-prompted
@@ -16,7 +16,7 @@
         "Optional self-hosted analytics, including recordings of about 15% of visits (up to 5 min, form fields masked). Nothing loads unless you allow it.",
         'Statistici opționale pe serverul meu, cu înregistrări pentru circa 15% din vizite (max. 5 min, câmpurile ascunse). Nimic nu se încarcă fără acordul dumneavoastră.'
       )}
-      <a href="/privacy.html">${T('Details', 'Detalii')}</a>
+      <a href="${document.documentElement.lang === 'ro' ? '/ro/privacy.html' : '/privacy.html'}">${T('Details', 'Detalii')}</a>
     </p>
     <div class="consent__actions">
       <button type="button" class="btn btn--ghost btn--sm" data-act="allow">${T('Allow analytics', 'Permiteți statisticile')}</button>
@@ -104,7 +104,7 @@
   }
 
   function init() {
-    document.getElementById('privacy-settings')?.addEventListener('click', () => show(true));
+    document.querySelectorAll('.consent-open-btn').forEach(b => b.addEventListener('click', () => show(true)));
     const c = readConsent();
     if (c) { if (c.analytics) loadAnalytics(); return; }
     if (dnt()) return; // respect Do-Not-Track; opt in through "privacy settings"

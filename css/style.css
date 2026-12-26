@@ -106,6 +106,8 @@ body::before {
   z-index: -4;
   background: var(--bg) url("/assets/retezat-relief.webp") center / cover no-repeat;
 }
+/* phones only ever show the middle of the relief: the same picture, cropped to it */
+@media (max-aspect-ratio: 4/7) { body::before { background-image: url("/assets/retezat-relief-phone.webp"); } }
 body::after {
   z-index: -3;
   background: linear-gradient(90deg, transparent calc(50% - 46rem), rgba(10, 13, 11, 0.86) calc(50% - 35rem),
@@ -258,10 +260,8 @@ html[data-lang="ro"] .lang-thumb { clip-path: inset(0 0 0 50%); }
   .menu-btn { min-height: 46px; }
   .lang-opt, .lang-thumb > span { min-height: 44px; min-width: 44px; }
 }
-@media (prefers-reduced-motion: no-preference) {
-  .lang-swapping [data-i18n] { animation: i18n-in 280ms var(--ease-out) both; }
-}
-@keyframes i18n-in { from { opacity: 0; } }
+/* the language switch and the site's own links open a new page: cross-fade instead of a blank frame */
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
 
 /* ─── Buttons ─────────────────────────────────────────── */
 .btn {
@@ -381,6 +381,9 @@ html[data-lang="ro"] .lang-thumb { clip-path: inset(0 0 0 50%); }
 .how p { color: var(--text-2); margin: 0; }
 .how .how__k { font: var(--fs-label) var(--mono); color: var(--muted); margin-bottom: 0.4rem; }
 
+.offer .offer__more { font: var(--fs-label) var(--mono); margin: 0.75rem 0 0; }
+.offer__more a { display: inline-flex; align-items: center; min-height: 44px; }
+
 /* ─── Cards (featured work) ───────────────────────────── */
 .work-featured { display: grid; gap: 2.5rem; margin-bottom: 2.5rem; align-items: start; }
 @media (min-width: 900px) {
@@ -424,6 +427,8 @@ html[data-lang="ro"] .lang-thumb { clip-path: inset(0 0 0 50%); }
 .lab[open] > summary { margin-bottom: 1rem; }
 .lab .log { margin: 0; }
 
+.work-all { margin: 0 0 3rem; }
+
 /* ─── Log rows (now, compact work, timeline, out there, links) ─ */
 .log { list-style: none; margin: 0 0 3rem; padding: 0; }
 .log:last-child { margin-bottom: 0; }
@@ -447,6 +452,7 @@ html[data-lang="ro"] .lang-thumb { clip-path: inset(0 0 0 50%); }
 .log--links .log__title a .i-ext { color: var(--accent); }
 .log--links .log__title a:hover { color: var(--accent); }
 .log__note { font-size: var(--fs-small); color: var(--text-2); margin: 0.2rem 0 0; }
+.log__note a, .log__title--plain a { text-decoration: underline; text-decoration-color: var(--accent-dim); text-underline-offset: 3px; }
 .log__aside { font: var(--fs-micro) var(--mono); color: var(--muted); }
 .log__item:not(:has(> .log__when)) { grid-template-columns: minmax(0, 1fr) auto; }
 .work-sub { font: 600 var(--fs-h3)/1.25 var(--sans); color: var(--text); margin: 0 0 1rem; }
@@ -470,6 +476,13 @@ html[data-lang="ro"] .lang-thumb { clip-path: inset(0 0 0 50%); }
 .about-grid .log__item:first-child { padding-top: 0.25rem; }
 .stack-line { font: var(--fs-label)/1.7 var(--mono); color: var(--muted); margin: 1.5rem 0 0; }
 .stack-line__k { display: block; color: var(--muted); }
+
+/* ─── Questions ───────────────────────────────────────── */
+.faq { display: grid; gap: 2rem 3rem; }
+@media (min-width: 900px) { .faq:not(.faq--stack) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.faq h3 { font-size: 1.1875rem; line-height: 1.3; margin: 0 0 0.35rem; }
+.faq p { color: var(--text-2); max-width: var(--prose); margin: 0; }
+.faq p a { text-decoration: underline; text-decoration-color: var(--accent-dim); text-underline-offset: 3px; }
 
 /* ─── Contact (the bridge) ────────────────────────────── */
 .bridge { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; }
@@ -507,6 +520,13 @@ html[data-lang="ro"] .lang-thumb { clip-path: inset(0 0 0 50%); }
 .site-footer .container { display: grid; gap: 1rem; }
 @media (min-width: 900px) { .site-footer .container { grid-template-columns: 1fr auto; } }
 .site-footer p { margin: 0; }
+.footer-map { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 1.25rem; padding-bottom: 1.5rem; margin-bottom: 0.5rem; border-bottom: 1px solid var(--border); }
+@media (min-width: 900px) { .footer-map { grid-column: 1 / -1; grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.footer-map ul { list-style: none; margin: 0.25rem 0 0; padding: 0; }
+.footer-map a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text-2); }
+@media (pointer: fine) and (min-width: 900px) { .footer-map a { min-height: 2rem; } }
+.footer-map a:hover { color: var(--accent); }
+.site-footer .footer-map__k { font: var(--fs-label) var(--mono); color: var(--muted); }
 .site-footer .mono { font-size: 0.8rem; overflow-wrap: anywhere; }
 .terrain-cap { font: var(--fs-micro) var(--mono); color: var(--muted); }
 .footer-base { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.75rem; }
@@ -515,7 +535,7 @@ html[data-lang="ro"] .lang-thumb { clip-path: inset(0 0 0 50%); }
 .footer-links a, .footer-links .linklike { min-height: 44px; display: inline-flex; align-items: center; }
 @media (pointer: fine) and (min-width: 900px) { .footer-links a, .footer-links .linklike { min-height: 0; } }
 
-/* ─── Privacy page ────────────────────────────────────── */
+/* ─── Inner pages: privacy, services, projects ────────────────────────────────────── */
 .legal { padding-top: clamp(2.5rem, 8vh, 5rem); }
 .legal > *, .legal__sec { max-width: var(--prose); }
 .legal h1 { font-size: var(--fs-h2); margin-bottom: 0.4em; }
@@ -528,6 +548,20 @@ html[data-lang="ro"] .lang-thumb { clip-path: inset(0 0 0 50%); }
 .legal__sec li { margin-bottom: 0.4em; }
 .legal__sec a { text-decoration: underline; text-decoration-color: var(--accent-dim); text-underline-offset: 3px; }
 .footer-row p { margin: 0; }
+.crumbs { font: var(--fs-label) var(--mono); color: var(--muted); margin-bottom: 1rem; }
+.crumbs a { display: inline-flex; align-items: center; min-height: 44px; }
+.page-cta { border-top: 1px solid var(--border); padding-top: 2rem; }
+.page-cta .cta-row { margin: 1.25rem 0 0; }
+.page-cta .btn--primary, .page-cta .btn--ghost { text-decoration: none; }
+.page { padding-top: 0; }
+.page-head { margin-bottom: 1rem; }
+.page-group { margin-top: 2.75rem; }
+.page-group > h2 { font-size: var(--fs-h3); margin-bottom: 0.5em; }
+.page-group .log { margin: 0; }
+.page-group .log__title { font-size: 1.1875rem; font-weight: 600; letter-spacing: 0; line-height: 1.35; }
+.page-group .log__note { max-width: var(--prose); }
+.page-group .card__links { margin-top: 0.4rem; }
+.page-more { margin: 1rem 0 0; }
 
 /* ─── Scroll reveals ──────────────────────────────────── */
 @media (prefers-reduced-motion: no-preference) {
@@ -590,7 +624,7 @@ html.consent-open { scroll-padding-bottom: 16rem; }
   body { font-size: 8.5pt; line-height: 1.32; text-shadow: none; }
   /* CV keeps: name + what I do in one line, the win, proof, work + lab, about.
      Contact prints as the line under the name. */
-  .site-header, .skip, .lang-toggle, .cta-row, #services, #now, #contact, .consent,
+  .site-header, .skip, .lang-toggle, .cta-row, #services, #now, #questions, #contact, .consent, .work-all,
   .site-footer, .terrain-overlay, #terrain-canvas, body::before, body::after, .no-print, noscript,
   .card__preview, .card__details summary, .card__links, .card__demo, .sec-meta, .win-links, .i-ext,
   .lab > summary, .work-sub, .writing-note, .log--links, .log-all { display: none !important; }

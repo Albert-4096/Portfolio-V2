@@ -1,90 +1,3 @@
-<!doctype html>
-<html lang="en" data-lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Albert Gabor · I build and run AI systems for companies</title>
-  <meta name="description" content="I take repetitive work with documents, data and processes and turn it into a system that runs every day. I build it, then I keep it running. Based in Timișoara.">
-  <!-- first of all: Firefox ignores an import map once any module load has started, preloads included -->
-  <script type="importmap">
-  {
-    "imports": {
-      "three": "/vendor/three.module.min.js"
-    }
-  }
-  </script>
-  <script>
-  window.SITE_META={"en": {"title": "Albert Gabor · I build and run AI systems for companies", "desc": "I take repetitive work with documents, data and processes and turn it into a system that runs every day. I build it, then I keep it running. Based in Timișoara."}, "ro": {"title": "Albert Gabor · Construiesc și operez sisteme AI pentru companii", "desc": "Preiau munca repetitivă cu documente, date și procese și o transform într-un sistem care rulează zilnic. Îl construiesc, apoi îl țin în funcțiune. Lucrez din Timișoara."}};
-  (function(){var d=document.documentElement,p=location.pathname,s=null,l;
-  try{s=localStorage.getItem('lang')}catch(e){}
-  if(/^\/ro\/?$/.test(p))l='ro';else if(s==='en'||s==='ro')l=s;else l=/^ro\b/i.test(navigator.language||'')?'ro':'en';
-  d.lang=l;d.setAttribute('data-lang',l);
-  var u=l==='ro'?'/ro/':'/';if(p!==u&&/^\/(index\.html)?$/.test(p))history.replaceState(null,'',u+location.search+location.hash);
-  var c=document.createElement('link');c.rel='canonical';c.href='https://alberyt.xyz'+u;document.head.appendChild(c);
-  if(l==='ro'){document.title=SITE_META.ro.title;document.querySelector('meta[name=description]').content=SITE_META.ro.desc}})();
-  </script>
-  <script>
-  /* Every visit, reloads too, opens on js/intro.js's mark. Decided before first paint so the page never flashes in first;
-     never on a deep link, back/forward, a background tab, reduced motion, forced colours or Save-Data. */
-  (function(){var d=document.documentElement,m=function(q){return matchMedia(q).matches},c=navigator.connection,
-  n=performance.getEntriesByType('navigation')[0],h=document.head;
-  if(!m('(prefers-reduced-motion: no-preference)')||m('(forced-colors: active)')||(c&&c.saveData)||location.hash
-  ||(n&&n.type!=='navigate'&&n.type!=='reload')||document.visibilityState!=='visible'||document.prerendering)return;
-  d.dataset.intro='pending';
-  // Preload the intro. The shared variable font is preloaded below; js/terrain.js loads its own scene.
-  var l=document.createElement('link');l.rel='modulepreload';l.href='/js/intro.js';h.appendChild(l);
-  // js/motion.js takes over within 3 s, or the page enters as usual
-  setTimeout(function(){if(d.dataset.intro==='pending'){d.dataset.intro='off';dispatchEvent(new Event('intro:over'));dispatchEvent(new Event('intro:end'))}},3000)})();
-  </script>
-  <link rel="alternate" hreflang="en" href="https://alberyt.xyz/">
-  <link rel="alternate" hreflang="ro" href="https://alberyt.xyz/ro/">
-  <link rel="alternate" hreflang="x-default" href="https://alberyt.xyz/">
-  <meta property="og:title" content="Albert Gabor · I build and run AI systems for companies">
-  <meta property="og:description" content="I take repetitive work with documents, data and processes and turn it into a system that runs every day. I build it, then I keep it running. Based in Timișoara.">
-  <meta property="og:url" content="https://alberyt.xyz/">
-  <meta property="og:type" content="website">
-  <meta property="og:image" content="https://alberyt.xyz/assets/og.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="alberyt.xyz: Albert Gabor's name over a green contour map of the Retezat mountains.">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta property="og:locale" content="en_US">
-  <meta property="og:locale:alternate" content="ro_RO">
-  <meta name="theme-color" content="#0a0d0b">
-  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-  <link rel="preload" href="/fonts/source-sans-3-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/style.css">
-  <link rel="modulepreload" href="/vendor/motion-kit.min.js" media="(prefers-reduced-motion: no-preference)">
-</head>
-<body>
-
-<a class="skip" href="#top"><span data-i18n="en">Skip to content</span><span data-i18n="ro">Treceți la conținut</span></a>
-
-<header class="site-header"><div class="container header-row">
-  <a class="brand" href="#top"><svg class="alberyt-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 20.5L9 3.5L15.5 20.5L11.9 20.5L9 12.915L6.1 20.5Z"/><path class="alberyt-mark__cursor" d="M17.25 17.25h4.5v3.25h-4.5Z"/></svg>alberyt.xyz</a>
-  <nav id="site-nav" class="site-nav" popover data-aria-en="Main" data-aria-ro="Principal" aria-label="Main">
-    <ul class="nav-links">
-      <li><a href="#services"><span data-i18n="en">how I help</span><span data-i18n="ro">cum vă ajut</span></a></li>
-      <li><a href="#work"><span data-i18n="en">work</span><span data-i18n="ro">proiecte</span></a></li>
-      <li><a href="#now"><span data-i18n="en">now</span><span data-i18n="ro">acum</span></a></li>
-      <li><a href="#about"><span data-i18n="en">about</span><span data-i18n="ro">despre</span></a></li>
-      <li><a href="#contact"><span data-i18n="en">contact</span><span data-i18n="ro">contact</span></a></li>
-      <li class="nav-cv"><a href="https://gallery.alberyt.xyz/cv?lang=en" rel="noopener" data-i18n="en">cv</a><a href="https://gallery.alberyt.xyz/cv?lang=ro" rel="noopener" data-i18n="ro">cv</a></li>
-    </ul>
-  </nav>
-  <div class="header-tools">
-    <div class="lang-toggle" role="group" data-aria-en="Language" data-aria-ro="Limbă" aria-label="Language">
-        <a class="lang-opt" href="/" hreflang="en" lang="en">EN</a>
-        <a class="lang-opt" href="/ro/" hreflang="ro" lang="ro">RO</a>
-        <span class="lang-thumb" aria-hidden="true"><span>EN</span><span>RO</span></span>
-      </div>
-    <a class="btn btn--primary btn--sm header-cta" href="https://cal.alberyt.xyz/albert/20min" rel="noopener"><span data-i18n="en">Book a call</span><span data-i18n="ro">Programați o discuție</span></a>
-    <button class="menu-btn" type="button" popovertarget="site-nav"><span data-i18n="en">Menu</span><span data-i18n="ro">Meniu</span></button>
-  </div>
-</div></header>
-
 <main id="top" tabindex="-1">
 
   <!-- ── Hero ─────────────────────────────────────────── -->
@@ -123,16 +36,19 @@
         <h3 id="o-docs"><span data-i18n="en">“We have thousands of pages and can't find anything in time.”</span><span data-i18n="ro">„Avem mii de pagini și nu găsim nimic la timp.”</span></h3>
         <p><span data-i18n="en">I turn scanned and digital files into one archive your team can question in plain words. Every answer opens the exact page it came from, so people check the source instead of searching for it.</span><span data-i18n="ro">Transform dosarele scanate și digitale într-o singură arhivă pe care echipa o poate întreba în cuvinte obișnuite. Fiecare răspuns deschide pagina exactă din care provine, așa că oamenii verifică sursa în loc să o caute.</span></p>
         <p class="offer__start"><span data-i18n="en">Built: an evidence engine for a law firm (pilot) · <a href="#work">EHDS-Service</a>, one hospital PDF into 78 validated records.</span><span data-i18n="ro">Construit: un motor de documentare pentru o casă de avocatură (pilot) · <a href="#work">EHDS-Service</a>, un PDF de spital transformat în 78 de înregistrări validate.</span></p>
+        <p class="offer__more"><a href="@documents"><span data-i18n="en">More about document search</span><span data-i18n="ro">Mai multe despre căutarea în documente</span></a></p>
       </article>
       <article class="offer" aria-labelledby="o-flows">
         <h3 id="o-flows"><span data-i18n="en">“Our people copy data from one place to another.”</span><span data-i18n="ro">„Oamenii noștri copiază date dintr-un loc în altul.”</span></h3>
         <p><span data-i18n="en">I automate the steps that repeat: registrations, approvals, documents, reports. Every run is logged, and the decisions that matter stay with a person.</span><span data-i18n="ro">Automatizez pașii care se repetă: înscrieri, aprobări, documente, rapoarte. Fiecare execuție este înregistrată, iar deciziile importante rămân la un om.</span></p>
         <p class="offer__start"><span data-i18n="en">Built and running: the booking and admin platform of a kids' camp company · internal platforms at Aviseco · the guest check-in desk of a TEDx event.</span><span data-i18n="ro">Construite și în funcțiune: platforma de înscrieri și administrare a unei firme de tabere pentru copii · platforme interne la Aviseco · sistemul de înregistrare a invitaților la un eveniment TEDx.</span></p>
+        <p class="offer__more"><a href="@automation"><span data-i18n="en">More about automation</span><span data-i18n="ro">Mai multe despre automatizare</span></a></p>
       </article>
       <article class="offer" aria-labelledby="o-data">
         <h3 id="o-data"><span data-i18n="en">“We decide without the data we could have.”</span><span data-i18n="ro">„Luăm decizii fără datele pe care le-am putea avea.”</span></h3>
         <p><span data-i18n="en">I bring public and internal data into one place you can search, rank and watch: companies, contracts, laws, your own records. Every answer keeps its source.</span><span data-i18n="ro">Adun datele publice și interne într-un singur loc, în care puteți căuta, compara și urmări: firme, contracte, legi, propriile evidențe. Fiecare răspuns își păstrează sursa.</span></p>
         <p class="offer__start"><span data-i18n="en">Built: <a href="https://firmat.ro" rel="noopener">Firmat</a>, 4.1 million Romanian companies with free public rankings · <a href="https://legi.alberyt.xyz" rel="noopener">legi</a>, Romanian law as it stood on any date.</span><span data-i18n="ro">Construit: <a href="https://firmat.ro" rel="noopener">Firmat</a>, 4,1 milioane de firme din România, cu topuri publice gratuite · <a href="https://legi.alberyt.xyz" rel="noopener">legi</a>, legislația românească așa cum era la orice dată.</span></p>
+        <p class="offer__more"><a href="@data"><span data-i18n="en">More about data platforms</span><span data-i18n="ro">Mai multe despre platformele de date</span></a></p>
       </article>
     </div>
     <div class="offers-foot">
@@ -153,7 +69,7 @@
     <div class="work-featured">
       <article class="card card--featured card--lead" aria-labelledby="p-ehds" data-reveal>
         <a class="card__preview" href="https://ehds.alberyt.xyz/" rel="noopener" data-aria-en="Open the EHDS-Service demo" data-aria-ro="Deschideți demo-ul EHDS-Service" aria-label="Open the EHDS-Service demo">
-          <img src="/assets/project-ehds.jpg" width="1200" height="780" loading="lazy" decoding="async" alt="EHDS-Service" data-alt-en="EHDS-Service: upload a discharge report or try the sample document" data-alt-ro="EHDS-Service: încărcați un bilet de externare sau încercați documentul demonstrativ">
+          <img src="/assets/project-ehds-1200.webp" srcset="/assets/project-ehds-720.webp 720w, /assets/project-ehds-1200.webp 1200w" sizes="(min-width: 900px) 33rem, calc(100vw - 2.5rem)" width="1200" height="780" loading="lazy" decoding="async" alt="EHDS-Service" data-alt-en="EHDS-Service: upload a discharge report or try the sample document" data-alt-ro="EHDS-Service: încărcați un bilet de externare sau încercați documentul demonstrativ">
         </a>
         <div class="card__content">
         <div class="card__meta"><span class="badge badge--award"><span data-i18n="en">HackTM 2026 · Product Innovation winner</span><span data-i18n="ro">HackTM 2026 · câștigător Product Innovation</span></span></div>
@@ -205,9 +121,12 @@
       </ol>
     </details>
 
+    <p class="work-all"><a class="btn btn--ghost" href="@projects"><span data-i18n="en">All projects and live services</span><span data-i18n="ro">Toate proiectele și serviciile online</span></a></p>
+
     <h3 class="work-sub"><span data-i18n="en">Writing</span><span data-i18n="ro">Articole</span></h3>
     <p class="log__note writing-note" data-i18n="ro">Articolele sunt în limba engleză.</p>
     <ol class="log log--links" data-reveal>
+      <li class="log__item"><div class="log__when"><time datetime="2026-12"><span data-i18n="en">Dec 2026</span><span data-i18n="ro">dec. 2026</span></time></div><div class="log__main"><p class="log__title"><a href="https://blog.alberyt.xyz/posts/timisoara-city-hall-mcp/" rel="noopener" hreflang="en"><span data-i18n="en">How to connect Claude, ChatGPT or any AI assistant to Timișoara City Hall</span><span data-i18n="ro">Cum conectați Claude, ChatGPT sau orice asistent AI la Primăria Timișoara</span> <svg class="i-ext" aria-hidden="true" viewBox="0 0 12 12" width=".75em" height=".75em"><path d="M3.5 2.5h6v6M9.5 2.5 2.5 9.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></p></div></li>
       <li class="log__item"><div class="log__when"><time datetime="2026-05"><span data-i18n="en">May 2026</span><span data-i18n="ro">mai 2026</span></time></div><div class="log__main"><p class="log__title"><a href="https://blog.alberyt.xyz/posts/hacktm-2026/" rel="noopener" hreflang="en"><span data-i18n="en">What I took away from winning HackTM</span><span data-i18n="ro">Ce am învățat după ce am câștigat HackTM</span> <svg class="i-ext" aria-hidden="true" viewBox="0 0 12 12" width=".75em" height=".75em"><path d="M3.5 2.5h6v6M9.5 2.5 2.5 9.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></p></div></li>
       <li class="log__item"><div class="log__when"><time datetime="2025-10"><span data-i18n="en">Oct 2025</span><span data-i18n="ro">oct. 2025</span></time></div><div class="log__main"><p class="log__title"><a href="https://blog.alberyt.xyz/posts/locking-down-a-private-site-with-romanian-eid/" rel="noopener" hreflang="en"><span data-i18n="en">Locking down a private site with my Romanian eID card and mTLS</span><span data-i18n="ro">Cum am securizat un site privat cu cartea electronică de identitate și mTLS</span> <svg class="i-ext" aria-hidden="true" viewBox="0 0 12 12" width=".75em" height=".75em"><path d="M3.5 2.5h6v6M9.5 2.5 2.5 9.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></p></div></li>
       <li class="log__item"><div class="log__when"><time datetime="2025-06"><span data-i18n="en">Jun 2025</span><span data-i18n="ro">iun. 2025</span></time></div><div class="log__main"><p class="log__title"><a href="https://blog.alberyt.xyz/posts/prompt-injected-chatgpt-security-policy/" rel="noopener" hreflang="en"><span data-i18n="en">How I prompt-injected ChatGPT into leaking its own security policy</span><span data-i18n="ro">Cum am făcut ChatGPT, prin prompt injection, să-și divulge politica de securitate</span> <svg class="i-ext" aria-hidden="true" viewBox="0 0 12 12" width=".75em" height=".75em"><path d="M3.5 2.5h6v6M9.5 2.5 2.5 9.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></p></div></li>
@@ -266,6 +185,40 @@
     </div>
   </div></section>
 
+  <!-- ── Questions ────────────────────────────────────── -->
+  <section id="questions" class="section" aria-labelledby="questions-h"><div class="container">
+  <header class="sec-head" data-reveal>
+    <h2 id="questions-h"><span data-i18n="en">Questions people ask</span><span data-i18n="ro">Întrebări frecvente</span></h2>
+  </header>
+    <!-- The FAQPage data is built from this list: h3 = question, p = answer. -->
+    <div class="faq" data-reveal>
+      <div class="faq__item">
+        <h3><span data-i18n="en">What does Albert Gabor do?</span><span data-i18n="ro">Cu ce se ocupă Albert Gabor?</span></h3>
+        <p><span data-i18n="en">I build and run AI systems for companies. I take repetitive work with documents, data and processes, turn it into a system that runs every day, and keep that system running.</span><span data-i18n="ro">Construiesc și operez sisteme AI pentru companii. Preiau munca repetitivă cu documente, date și procese, o transform într-un sistem care rulează zilnic și țin sistemul în funcțiune.</span></p>
+      </div>
+      <div class="faq__item">
+        <h3><span data-i18n="en">What kind of work can be automated?</span><span data-i18n="ro">Ce fel de muncă se poate automatiza?</span></h3>
+        <p><span data-i18n="en">Registrations, approvals, documents, reports, and searches through thousands of pages. If it is repetitive work on a computer, it can probably be automated.</span><span data-i18n="ro">Înscrieri, aprobări, documente, rapoarte și căutări prin mii de pagini. Dacă este muncă repetitivă la calculator, probabil se poate automatiza.</span></p>
+      </div>
+      <div class="faq__item">
+        <h3><span data-i18n="en">How does a project start?</span><span data-i18n="ro">Cum începe un proiect?</span></h3>
+        <p><span data-i18n="en">With a 20-minute call about the problem. Then a short diagnostic measures what the problem costs you today and what a fix is worth.</span><span data-i18n="ro">Cu o discuție de 20 de minute despre problemă. Urmează un diagnostic scurt, care măsoară cât vă costă problema astăzi și cât valorează rezolvarea ei.</span></p>
+      </div>
+      <div class="faq__item">
+        <h3><span data-i18n="en">How much does it cost?</span><span data-i18n="ro">Cât costă?</span></h3>
+        <p><span data-i18n="en">It depends on the process. The scope and the price are agreed after the diagnostic and before I build anything.</span><span data-i18n="ro">Depinde de proces. Obiectivele și prețul se stabilesc după diagnostic și înainte să construiesc ceva.</span></p>
+      </div>
+      <div class="faq__item">
+        <h3><span data-i18n="en">Where do you work, and in which languages?</span><span data-i18n="ro">Unde lucrați și în ce limbi?</span></h3>
+        <p><span data-i18n="en">I'm based in Timișoara, Romania. We can meet here in person or talk by call, in Romanian or English.</span><span data-i18n="ro">Lucrez din Timișoara. Ne putem întâlni aici sau putem vorbi la telefon ori online, în română sau în engleză.</span></p>
+      </div>
+      <div class="faq__item">
+        <h3><span data-i18n="en">Can I try something you built?</span><span data-i18n="ro">Pot încerca ceva construit de dumneavoastră?</span></h3>
+        <p><span data-i18n="en">Yes. <a href="https://firmat.ro/" rel="noopener">Firmat</a> has free rankings of Romanian companies, <a href="https://legi.alberyt.xyz/" rel="noopener">legi</a> shows Romanian law as it stood on any date, and the <a href="@projects">projects page</a> lists everything that is online.</span><span data-i18n="ro">Da. <a href="https://firmat.ro/" rel="noopener">Firmat</a> are topuri gratuite ale firmelor din România, <a href="https://legi.alberyt.xyz/" rel="noopener">legi</a> arată legislația așa cum era la orice dată, iar <a href="@projects">pagina de proiecte</a> cuprinde tot ce este online.</span></p>
+      </div>
+    </div>
+  </div></section>
+
   <!-- ── Contact ──────────────────────────────────────── -->
   <section id="contact" class="section" aria-labelledby="contact-h"><div class="container">
   <header class="sec-head" data-reveal>
@@ -299,24 +252,3 @@
   </div></section>
 
 </main>
-
-<footer class="site-footer">
-  <div class="container">
-    <div class="footer-row"><p class="terrain-cap"><span data-i18n="en">Terrain: Retezat Mountains, 306–2,505 m · 1 m LiDAR, ANCPI tile F06 · three.js</span><span data-i18n="ro">Relief: Munții Retezat, 306–2.505 m · LiDAR de 1 m, date ANCPI F06 · three.js</span></p></div>
-    <div class="footer-row"><p class="footer-links">
-      <a href="/privacy.html"><span data-i18n="en">Privacy</span><span data-i18n="ro">Confidențialitate</span></a>
-      <button type="button" class="linklike" id="privacy-settings"><span data-i18n="en">analytics settings</span><span data-i18n="ro">setări statistici</span></button>
-      <a class="mono" href="http://albertghf2dx6d7bfjibjhtejlyr26gtznotx27fqfapaz2zlkugctad.onion" rel="noopener"><span data-i18n="en">Tor mirror</span><span data-i18n="ro">Oglindă Tor</span></a>
-      <a href="/" hreflang="en" lang="en">English</a>
-      <a href="/ro/" hreflang="ro" lang="ro">Română</a>
-    </p></div>
-    <div class="footer-row"><p class="footer-meta footer-base"><span class="mono">© 2026 Albert Gabor</span><span aria-hidden="true"> · </span><span data-i18n="en">Self-hosted in Romania. If you can read this, it's up :)</span><span data-i18n="ro">Găzduit în România. Dacă puteți citi asta, funcționează.</span></p></div>
-  </div>
-</footer>
-
-<script src="/js/consent.js" defer></script>
-<script src="/js/main.js" defer></script>
-<script type="module" src="/js/terrain.js"></script>
-<script type="module" src="/js/motion.js"></script>
-</body>
-</html>

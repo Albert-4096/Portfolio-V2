@@ -1,42 +1,24 @@
-/* ─── Language switching (RO/EN, in place) ─────────────── */
-function setLang(l) {
-  const d = document.documentElement;
-  if (d.dataset.lang === l) return;
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    d.classList.add('lang-swapping');
-    clearTimeout(setLang.t);
-    setLang.t = setTimeout(() => d.classList.remove('lang-swapping'), 320);
-  }
-  // keep the reader's place: the swap hides/shows nodes, so compensate with a node that stays visible
+/* ─── Language ─────────────────────────────────────────── */
+// Each language is its own page (scripts/build.mjs). The toggle remembers the choice (nginx.conf reads the cookie)
+// and keeps the reader's place: the section at the top of the screen, and how far into it.
+document.querySelectorAll('.lang-opt, .footer-links a[hreflang]').forEach(a => a.addEventListener('click', e => {
+  if (a.hreflang === document.documentElement.lang) { e.preventDefault(); return; }
+  document.cookie = `lang=${a.hreflang}; Path=/; Max-Age=31536000; SameSite=Lax; Secure`;
   const hh = document.querySelector('.site-header').offsetHeight;
-  const anchor = [...document.querySelectorAll('main :is(h2,h3,p,li,.card), .site-footer p')]
-    .find(e => !e.closest('[data-i18n]') && e.getClientRects().length && e.getBoundingClientRect().top >= hh);
-  const before = anchor && anchor.getBoundingClientRect().top;
-  d.lang = l;
-  d.dataset.lang = l;
-  try { localStorage.setItem('lang', l); } catch {}
-  const u = l === 'ro' ? '/ro/' : '/';
-  history.replaceState(null, '', u + location.search + location.hash);
-  document.querySelector('link[rel=canonical]').href = 'https://alberyt.xyz' + u;
-  document.title = SITE_META[l].title;
-  document.querySelector('meta[name=description]').content = SITE_META[l].desc;
-  applyAttrs(l);
-  if (anchor) {
-    const dy = anchor.getBoundingClientRect().top - before;
-    if (Math.abs(dy) > 1) scrollTo({ top: scrollY + dy, behavior: 'instant' });
+  const secs = [...document.querySelectorAll('main section')];
+  const at = secs.findLastIndex(s => s.getBoundingClientRect().top <= hh + 1);
+  const r = at > 0 && secs[at].getBoundingClientRect();
+  try { sessionStorage.setItem('lang-place', JSON.stringify(r ? [at, (hh - r.top) / r.height] : null)); } catch {}
+}));
+try {
+  const place = JSON.parse(sessionStorage.getItem('lang-place'));
+  sessionStorage.removeItem('lang-place');
+  const sec = place && document.querySelectorAll('main section')[place[0]];
+  if (sec) {
+    const r = sec.getBoundingClientRect(), hh = document.querySelector('.site-header').offsetHeight;
+    scrollTo({ top: scrollY + r.top + place[1] * r.height - hh, behavior: 'instant' });
   }
-}
-function applyAttrs(l) {
-  document.querySelectorAll('[data-alt-en]').forEach(e =>
-    e.setAttribute('alt', e.dataset[l === 'ro' ? 'altRo' : 'altEn']));
-  document.querySelectorAll('[data-aria-en]').forEach(e =>
-    e.setAttribute('aria-label', e.dataset[l === 'ro' ? 'ariaRo' : 'ariaEn']));
-  document.querySelectorAll('.lang-opt').forEach(a =>
-    a.hreflang === l ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
-}
-document.querySelectorAll('.lang-opt, .footer-links a[hreflang]').forEach(a =>
-  a.addEventListener('click', e => { e.preventDefault(); setLang(a.hreflang); }));
-applyAttrs(document.documentElement.dataset.lang);
+} catch {}
 
 /* ─── Mobile menu (popover) ────────────────────────────── */
 const nav = document.getElementById('site-nav');
@@ -113,9 +95,8 @@ document.querySelectorAll('[data-copy]').forEach(btn => {
   btn.addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(btn.dataset.copy); } catch { return; }
     const orig = btn.innerHTML;
-    const ro = document.documentElement.dataset.lang === 'ro';
-    btn.innerHTML = `<span data-i18n="en">${btn.dataset.copiedEn}</span><span data-i18n="ro">${btn.dataset.copiedRo}</span>`;
-    if (status) status.textContent = ro ? btn.dataset.statusRo : btn.dataset.statusEn;
+    btn.textContent = btn.dataset.copied;
+    if (status) status.textContent = btn.dataset.statusText;
     clearTimeout(btn.t);
     btn.t = setTimeout(() => { btn.innerHTML = orig; if (status) status.textContent = ''; }, 1600);
   });

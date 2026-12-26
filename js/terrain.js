@@ -39,7 +39,7 @@ let fetched = null;
 const assets = () => fetched ||= [
   quiet(fetch('/assets/retezat-meta.json').then(r => r.json())),
   quiet(three.then(T => new Promise((resolve, reject) => {
-    new T.TextureLoader().load('/assets/retezat-heightmap.png', resolve, undefined, reject);
+    new T.TextureLoader().load('/assets/retezat-heightmap.webp', resolve, undefined, reject);
   }))),
 ];
 if (introVisit) assets();

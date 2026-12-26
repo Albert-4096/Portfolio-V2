@@ -4,6 +4,13 @@
 
 The site says how he can help, shows his work and what he is building now, and how to reach him. It is self-hosted on his own servers and available in English and Romanian.
 
+## Pages
+- [Home](https://alberyt.xyz/) ([Romanian](https://alberyt.xyz/ro/))
+- [AI document search](https://alberyt.xyz/document-search/): scanned and digital files in one archive that answers with the exact page ([Romanian](https://alberyt.xyz/ro/cautare-documente/))
+- [Process automation](https://alberyt.xyz/process-automation/): registrations, approvals, documents and reports that run on their own ([Romanian](https://alberyt.xyz/ro/automatizare-procese/))
+- [Data platforms](https://alberyt.xyz/data-platforms/): public and internal data in one place to search, rank and watch ([Romanian](https://alberyt.xyz/ro/platforme-de-date/))
+- [Projects and live services](https://alberyt.xyz/projects/): everything he has built that is online ([Romanian](https://alberyt.xyz/ro/proiecte/))
+
 ## How he can help
 - "We have thousands of pages and can't find anything in time." He turns scanned and digital files into one archive a team can question in plain words; every answer opens the exact page it came from. Built: an evidence engine for a law firm (pilot), EHDS-Service (one hospital PDF into 78 validated records).
 - "Our people copy data from one place to another." He automates the steps that repeat (registrations, approvals, documents, reports); every run is logged and the decisions that matter stay with a person. Built and running: the booking and admin platform of a kids' camp company, internal platforms at Aviseco, the guest check-in desk of a TEDx event.
@@ -14,13 +21,13 @@ The site says how he can help, shows his work and what he is building now, and h
 ## Work
 - [EHDS-Service](https://github.com/Albert-4096/EHDS-Service): turns Romanian hospital discharge PDFs into valid HL7 FHIR R4 bundles through a nine-stage pipeline (Python, FastAPI, React, TypeScript). Built at HackTM 2026, his first hackathon, where Albert led the build with his team and it won the Product Innovation track (€2,000 team prize, sponsored by Aumovio). Demo with a synthetic patient: https://ehds.alberyt.xyz
 - K-Project (own project, private, 2026): ingests, transcribes, embeds and searches thousands of documents and recordings, and AI assistants can query it directly. Runs on his own archive of 5,500+ items.
-- firme & legi (own project, 2026): two search engines over Romanian public data, for people and AI assistants. Firmat holds 4.1 million companies with financial statements since 2008, procurement awards and dated register changes, every answer with its source (public company rankings are free at https://firmat.ro; 45-second film: https://gallery.alberyt.xyz/firme; Android app Firmat, with film and download: https://gallery.alberyt.xyz/firmat-app). [legi](https://legi.alberyt.xyz) holds 34 acts of Romanian law in every consolidated version, so an article can be read as it stood on any date.
+- Firmat & legi (own project, 2026): two search engines over Romanian public data, for people and AI assistants. Firmat holds 4.1 million companies with financial statements since 2008, procurement awards and dated register changes, every answer with its source (public company rankings are free at https://firmat.ro; 45-second film: https://gallery.alberyt.xyz/firme; Android app Firmat, with film and download: https://gallery.alberyt.xyz/firmat-app). [legi](https://legi.alberyt.xyz) holds 34 acts of Romanian law in every consolidated version, so an article can be read as it stood on any date.
 
 ## Now (23 December 2026)
 - Building (pilot stage): a private evidence engine for a law firm. Scanned and digital case files become one archive the lawyers question from the AI assistant they already use. Every answer opens the exact page it came from, with the passage highlighted; amounts, dates and IBANs are matched to the digit; the law is quoted as it stood on the relevant date; every lookup is logged.
 - Building: internal platforms and the company server at Aviseco, where he works as a developer.
 - Live: [Clipă](https://clipa.alberyt.xyz), short vertical clips with word-by-word Romanian subtitles from long talks, podcasts and webinars, with its first testers.
-- Public since 5 December 2026: [firme](https://firmat.ro) rankings of Romanian companies, built from public data, every figure with its source. New: its Android app, [Firmat](https://gallery.alberyt.xyz/firmat-app).
+- Public since 5 December 2026: [Firmat](https://firmat.ro) rankings of Romanian companies, built from public data, every figure with its source. New: its [Android app](https://gallery.alberyt.xyz/firmat-app).
 - Open to: 2–3 companies with a repetitive process that costs them hours every week.
 
 ## Lab
@@ -29,10 +36,12 @@ The site says how he can help, shows his work and what he is building now, and h
 - [Block Bloom](https://block-bloom.alberyt.xyz): a free 8×8 block puzzle for phones and browsers, with no ads, no accounts and offline play.
 - [Cryptography Atlas](https://crypto.alberyt.xyz): a visual guide to a few cryptographic algorithms, their uses and quirks.
 - [LCG Visualizer](https://lcg.alberyt.xyz): a linear congruential generator's output as a grayscale image, checked against the Hull–Dobell theorem.
+- [regex-extractor](https://regex.alberyt.xyz): paste text and get the values out of it, with built-in detectors, own regular expressions or an example. Runs in the browser.
+- [Still in you](https://coffee.alberyt.xyz): how much caffeine is still in your body right now.
 - [mail-platform](https://github.com/Albert-4096/mail-platform): webmail for his own domains on top of Resend, with required TOTP.
 - [Auth System](https://github.com/Albert-4096/auth-system): a small dockerized authentication backend (Argon2, JWT, PostgreSQL).
 - Open-source fixes merged upstream: [NandhaKishorM/laya#264](https://github.com/NandhaKishorM/laya/pull/264) and [Freika/dawarich#3595](https://github.com/Freika/dawarich/pull/3595).
-- [Nonlinear Thinking](https://nonlinear-thinking.alberyt.xyz) and [Opere BAC](https://github.com/Albert-4096/opere-bac-website), a study site for the Romanian Baccalaureate literature exam.
+- [Nonlinear Thinking](https://nonlinear-thinking.alberyt.xyz) and [Opere BAC](https://bac.alberyt.xyz), a study site for the Romanian Baccalaureate literature exam.
 
 ## About
 - First-year BSc in Artificial Intelligence at West University of Timișoara (UVT). Got into AI through neuroscience, then machine learning, security and running his own servers.
@@ -41,6 +50,7 @@ The site says how he can help, shows his work and what he is building now, and h
 - Cambridge C1 Advanced (2025).
 
 ## Writing
+- [How to Connect Claude, ChatGPT or Any AI Assistant to Timișoara City Hall (MCP Guide)](https://blog.alberyt.xyz/posts/timisoara-city-hall-mcp/) (December 2026)
 - [Won Product Innovation at HackTM. Here's What I Actually Took Away.](https://blog.alberyt.xyz/posts/hacktm-2026/) (May 2026)
 - [Locking Down a Private Site with Romanian eID + mTLS](https://blog.alberyt.xyz/posts/locking-down-a-private-site-with-romanian-eid/) (October 2025)
 - [How I Prompt-Injected ChatGPT to Leak Its Own Security Policy](https://blog.alberyt.xyz/posts/prompt-injected-chatgpt-security-policy/) (June 2025)
