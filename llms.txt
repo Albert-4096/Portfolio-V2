@@ -60,6 +60,6 @@ The site says how he can help, shows his work and what he is building now, and h
 - Book a 20-minute call: https://cal.alberyt.xyz/albert/20min
 - Email (three lines about the problem are enough): contact@alberyt.xyz
 - CV: https://gallery.alberyt.xyz/cv
-- LinkedIn: https://www.linkedin.com/in/albert-gabor-5a763b36a/
+- LinkedIn: https://www.linkedin.com/in/albert1024/
 - GitHub: https://github.com/Albert-4096
 - Tor mirror: http://albertghf2dx6d7bfjibjhtejlyr26gtznotx27fqfapaz2zlkugctad.onion

@@ -1,7 +1,7 @@
 /* Every page of the site: its source in pages/, its address, title and description in each language.
    Links in the sources use the names below: href="@projects", href="@home#work". */
 export const ORIGIN = 'https://alberyt.xyz';
-export const MODIFIED = '2026-12-26'; // sitemap lastmod and dateModified: change it with the content
+export const MODIFIED = '2026-12-28'; // sitemap lastmod and dateModified: change it with the content
 
 export const PAGES = {
   home: {
@@ -72,7 +72,7 @@ export function jsonld(name, lang, { faq, items }) {
     award: 'HackTM 2026, Product Innovation track (team)',
     knowsLanguage: ['ro', 'en'],
     knowsAbout: ['Artificial intelligence', 'Document search', 'Process automation', 'Data platforms', 'Model Context Protocol'],
-    sameAs: ['https://www.linkedin.com/in/albert-gabor-5a763b36a/', 'https://github.com/Albert-4096',
+    sameAs: ['https://www.linkedin.com/in/albert1024/', 'https://github.com/Albert-4096',
       'https://blog.alberyt.xyz/', 'https://gallery.alberyt.xyz/'],
   };
   const site = { '@type': 'WebSite', '@id': SITE, url: ORIGIN + '/', name: 'alberyt.xyz', alternateName: 'Albert Gabor',
