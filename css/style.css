@@ -311,7 +311,7 @@ html[data-lang="ro"] .lang-thumb { clip-path: inset(0 0 0 50%); }
 .win-track { font-size: var(--fs-body); color: var(--accent-hover); margin: 0 0 0.75rem; }
 .win-detail { color: var(--text); margin: 0; font-size: var(--fs-body); max-width: 60ch; }
 .win-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin: 1rem 0 0; font: 600 var(--fs-small)/1.5 var(--sans); }
-.win-detail a { text-decoration: underline; text-decoration-color: var(--accent-dim); text-underline-offset: 3px; }
+.win-detail a, .hero-proof a { text-decoration: underline; text-decoration-color: var(--accent-dim); text-underline-offset: 3px; }
 
 /* hero entrance (needs JS-capable browser: without it everything just shows) */
 @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
