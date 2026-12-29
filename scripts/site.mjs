@@ -1,14 +1,14 @@
 /* Every page of the site: its source in pages/, its address, title and description in each language.
    Links in the sources use the names below: href="@projects", href="@home#work". */
 export const ORIGIN = 'https://alberyt.xyz';
-export const MODIFIED = '2026-12-28'; // sitemap lastmod and dateModified: change it with the content
+export const MODIFIED = '2026-12-29'; // sitemap lastmod and dateModified: change it with the content
 
 export const PAGES = {
   home: {
     src: 'index.html',
-    en: { path: '/', title: 'Albert Gabor · I build and run AI systems for companies',
+    en: { path: '/', title: 'Albert Gabor, Timișoara · I build and run AI systems',
       desc: 'I take repetitive work with documents, data and processes and turn it into a system that runs every day. I build it, then keep it running. Based in Timișoara.' },
-    ro: { path: '/ro/', title: 'Albert Gabor · Construiesc și operez sisteme AI pentru companii',
+    ro: { path: '/ro/', title: 'Albert Gabor, Timișoara · Construiesc și operez sisteme AI',
       desc: 'Preiau munca repetitivă cu documente, date și procese și o transform într-un sistem care rulează zilnic. Îl construiesc, apoi îl operez. Timișoara.' },
   },
   documents: {
