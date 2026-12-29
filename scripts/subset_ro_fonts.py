@@ -8,7 +8,7 @@ from fontTools import subset
 FONTS = Path(__file__).parent.parent / 'fonts'
 LETTERS = 'ĂăȘșȚțŞşŢţ'
 for src, dst, name in [
-    ('source-sans-3-latin-ext-variable', 'sans-ro-variable', 'Alberyt Sans RO'),
+    ('plus-jakarta-sans-latin-ext-variable', 'sans-ro-variable', 'Alberyt Sans RO'),
     ('ibm-plex-mono-latin-ext-400-normal', 'mono-ro-400', 'Alberyt Mono RO'),
     ('ibm-plex-mono-latin-ext-500-normal', 'mono-ro-500', 'Alberyt Mono RO'),
 ]:

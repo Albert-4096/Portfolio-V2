@@ -102,19 +102,8 @@ document.querySelectorAll('[data-copy]').forEach(btn => {
   });
 });
 
-/* ─── Print the CV ─────────────────────────────────────── */
-document.querySelectorAll('[data-print-cv]').forEach(b => b.addEventListener('click', () => window.print()));
-
-// Keep project stacks and the lab in the printed CV, then restore the reader's disclosure state.
-addEventListener('beforeprint', () => {
-  document.querySelectorAll('main details:not([open])').forEach(el => {
-    el.dataset.printOpened = '';
-    el.open = true;
-  });
-});
-addEventListener('afterprint', () => {
-  document.querySelectorAll('[data-print-opened]').forEach(el => {
-    el.open = false;
-    delete el.dataset.printOpened;
-  });
-});
+/* ─── One solid call button at a time ──────────────────── */
+// the header's stays outlined while the hero's own is on screen
+const heroCta = document.querySelector('.hero .btn--primary');
+if (heroCta) new IntersectionObserver(([en]) =>
+  document.querySelector('.header-cta').classList.toggle('is-quiet', en.isIntersecting)).observe(heroCta);

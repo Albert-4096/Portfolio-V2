@@ -2,21 +2,25 @@
 
 > Albert Gabor builds and runs AI systems for companies. He takes repetitive work with documents, data and processes and turns it into a system that runs every day, then keeps it running. Based in Timișoara, Romania; works in Romanian and English.
 
-The site says how he can help, shows his work and what he is building now, and how to reach him. It is self-hosted on his own servers and available in English and Romanian.
+The home page says how he can help, shows three projects and how a project runs, and how to reach him. The experiments, the articles, the current work and the personal page have their own addresses. It is self-hosted on his own servers and available in English and Romanian.
 
 ## Pages
 - [Home](https://alberyt.xyz/) ([Romanian](https://alberyt.xyz/ro/))
 - [AI document search](https://alberyt.xyz/document-search/): scanned and digital files in one archive that answers with the exact page ([Romanian](https://alberyt.xyz/ro/cautare-documente/))
 - [Process automation](https://alberyt.xyz/process-automation/): registrations, approvals, documents and reports that run on their own ([Romanian](https://alberyt.xyz/ro/automatizare-procese/))
 - [Data platforms](https://alberyt.xyz/data-platforms/): public and internal data in one place to search, rank and watch ([Romanian](https://alberyt.xyz/ro/platforme-de-date/))
-- [Projects and live services](https://alberyt.xyz/projects/): everything he has built that is online ([Romanian](https://alberyt.xyz/ro/proiecte/))
+- [Projects](https://alberyt.xyz/projects/): his products and the work for companies ([Romanian](https://alberyt.xyz/ro/proiecte/))
+- [Lab](https://alberyt.xyz/lab/): free tools, games, guides and open-source code ([Romanian](https://alberyt.xyz/ro/laborator/))
+- [Writing](https://alberyt.xyz/writing/): articles, all in English ([Romanian](https://alberyt.xyz/ro/articole/))
+- [Now](https://alberyt.xyz/now/): what he is building now ([Romanian](https://alberyt.xyz/ro/acum/))
+- [About](https://alberyt.xyz/about/): who he is, roles and results, common questions ([Romanian](https://alberyt.xyz/ro/despre/))
 
 ## How he can help
 - "We have thousands of pages and can't find anything in time." He turns scanned and digital files into one archive a team can question in plain words; every answer opens the exact page it came from. Built: an evidence engine for a law firm (pilot), EHDS-Service (one hospital PDF into 78 validated records).
 - "Our people copy data from one place to another." He automates the steps that repeat (registrations, approvals, documents, reports); every run is logged and the decisions that matter stay with a person. Built and running: the booking and admin platform of a kids' camp company, internal platforms at Aviseco, the guest check-in desk of a TEDx event.
 - "We decide without the data we could have." He brings public and internal data into one place to search, rank and watch; every answer keeps its source. Built: Firmat (4.1 million Romanian companies, free public rankings) and legi (Romanian law as it stood on any date).
 - Something else: if it is repetitive work on a computer, it can probably be automated.
-- How he works: a 20-minute call about the problem; a short diagnostic that measures what the problem costs today and what a fix is worth; then he builds the system and keeps it running, month after month. The scope and the price are agreed before he builds, and every automated step is logged. He has run his own systems the same way since January 2024: about 130 containers, backed up weekly.
+- How he works: a 20-minute call about the problem; a short diagnostic that measures what the problem costs today and what a fix is worth; then he builds the system and keeps it running, month after month. The scope and the price are agreed before he builds, and every automated step is logged. He has run his own production servers since January 2024, with weekly backups.
 
 ## Work
 - [Firmat](https://firmat.ro) (own product, live, 2026): a search engine over 4.1 million Romanian companies, for people and AI assistants. Financial statements since 2008, procurement awards and dated register changes, every answer with its source. Search, company pages and rankings are free, with no account. 45-second film: https://gallery.alberyt.xyz/firme; Android app, with film and download: https://gallery.alberyt.xyz/firmat-app.

@@ -79,7 +79,7 @@ export function playIntro({ animate, createTimeline, createDrawable, eases }) {
   const cap = new Promise((_, no) => setTimeout(no, 4000, new Error('intro: scene too slow')));
   let traced = 0;
   // the name is measured for the cursor to type it: its font has to be in first (preloaded in the head)
-  const fonts = Promise.all(['700', '400'].map(w => document.fonts.load(`${w} 1em "Source Sans 3"`))).catch(() => {});
+  const fonts = Promise.all(['500', '400'].map(w => document.fonts.load(`${w} 1em "IBM Plex Mono"`))).catch(() => {});
   const staged = (async () => {
     await tracing;
     traced = performance.now();
@@ -213,8 +213,8 @@ export function playIntro({ animate, createTimeline, createDrawable, eases }) {
 
     /* ── The text: the cursor flies to the name and types it ── */
     const hero = document.querySelector('.hero');
-    const h1 = hero.querySelector('h1');
-    const typing = measure(h1); // null when the name wraps: then it just fades in
+    const name = hero.querySelector('.hero-name');
+    const typing = measure(name); // null when the name wraps: then it just fades in
     const caret = layer.appendChild(document.createElement('div'));
     caret.className = 'intro__caret';
     caret.hidden = true;
@@ -235,7 +235,7 @@ export function playIntro({ animate, createTimeline, createDrawable, eases }) {
         const x = n ? typing.edges[n - 1] : typing.from;
         cur = { x, y: typing.y, w: typing.w, h: typing.h };
         caret.style.animation = s.type ? '' : 'caret 1.06s steps(1, end) infinite'; // waiting on the name
-        h1.style.clipPath = `inset(-0.3em ${typing.right - (n ? x : typing.from - 100)}px -0.3em -0.3em)`;
+        name.style.clipPath = `inset(-0.3em ${typing.right - (n ? x : typing.from - 100)}px -0.3em -0.3em)`;
       } else if (typing && s.lift > 0) {
         const e = out4(s.lift), to = { x: typing.from, y: typing.y, w: typing.w, h: typing.h };
         cur = Object.fromEntries(Object.keys(to).map(k => [k, lerp(cur[k], to[k], e)]));
@@ -251,8 +251,8 @@ export function playIntro({ animate, createTimeline, createDrawable, eases }) {
     }
     function dock() {
       docked = true;
-      h1.style.clipPath = '';
-      h1.classList.add('caret-on');
+      name.style.clipPath = '';
+      name.classList.add('caret-on');
       caret.remove();
     }
 
@@ -271,21 +271,20 @@ export function playIntro({ animate, createTimeline, createDrawable, eases }) {
       .add(flanks, { stroke: rgba(ACC, 0.95), strokeWidth: '1.5px', duration: 250, ease: 'out(3)' }, 0)
       .call(takeOver, 250)
       .call(dock, TYPE[0] + TYPE[1])
-      .add(sel('.eyebrow'), { opacity: [0, 1], duration: 400, ease: 'out(2)' }, TYPE[0])
       .add(header, { opacity: [0, 1], duration: 500, ease: 'out(2)' }, TYPE[0] + 200)
-      .add(sel('.lede, .cta-row'), { opacity: [0, 1], y: [8, 0], duration: 600, ease: 'out(4)' }, TYPE[0] + 200)
-      .add([...sel('.hero-proof, .win-banner'), ...below], { opacity: [0, 1], y: [8, 0], duration: 600, ease: 'out(4)' }, TYPE[0] + 280);
+      .add(sel('.hero-line, .lede, .cta-row'), { opacity: [0, 1], y: [8, 0], duration: 600, ease: 'out(4)' }, TYPE[0] + 200)
+      .add([...sel('.metrics'), ...below], { opacity: [0, 1], y: [8, 0], duration: 600, ease: 'out(4)' }, TYPE[0] + 280);
 
     if (vignette) tl.add(vignette, { opacity: [0, 1], duration: 1500, ease: 'inOut(2)' }, 1500);
     // Keep the softer landing of the original phone intro.
     if (still) tl.add(st.canvas, { opacity: [1, 0.55], duration: FLY - 2800, ease: 'inOut(2)' }, 2800);
     if (typing) {
       tl.add(s, { lift: [0, 1], duration: LIFT[1], ease: 'linear' }, LIFT[0])
-        .add(h1, { opacity: [0, 1], duration: 1 }, TYPE[0])
+        .add(name, { opacity: [0, 1], duration: 1 }, TYPE[0])
         .add(s, { type: [0, 1], duration: TYPE[1], ease: 'linear' }, TYPE[0]);
     } else {
       tl.add(caret, { opacity: [1, 0], duration: 300, ease: 'out(2)' }, LIFT[0])
-        .add(h1, { opacity: [0, 1], duration: 500, ease: 'out(2)' }, TYPE[0]);
+        .add(name, { opacity: [0, 1], duration: 500, ease: 'out(2)' }, TYPE[0]);
     }
 
     /* ── Hand-over: the flight's last frame is the resting scene; it fades into the quiet page background ── */
@@ -317,15 +316,15 @@ export function playIntro({ animate, createTimeline, createDrawable, eases }) {
   }
 }
 
-// where the cursor types the name: from the first letter to where the h1's own caret (::after) sits
-function measure(h1) {
-  const text = [...h1.childNodes].find(n => n.nodeType === 3 && n.textContent.trim());
+// where the cursor types the name: from the first letter to where its own caret (::after) sits
+function measure(name) {
+  const text = [...name.childNodes].find(n => n.nodeType === 3 && n.textContent.trim());
   if (!text) return null;
   const range = document.createRange();
   range.selectNodeContents(text);
   const rects = [...range.getClientRects()];
   if (new Set(rects.map(r => Math.round(r.top))).size > 1) return null; // wrapped: just fade it in
-  const probe = h1.appendChild(document.createElement('span'));
+  const probe = name.appendChild(document.createElement('span'));
   probe.textContent = '_';
   probe.style.fontWeight = 400;
   const r = probe.getBoundingClientRect(), cs = getComputedStyle(probe);
@@ -333,11 +332,11 @@ function measure(h1) {
   probe.remove();
   const m = Object.assign(document.createElement('canvas').getContext('2d'), { font }).measureText('_');
   const base = r.top + m.fontBoundingBoxAscent;
-  const h1r = h1.getBoundingClientRect();
+  const box = name.getBoundingClientRect();
   // the right edge of each glyph, for typing it one at a time
   const edges = [...text.textContent].map((_, i) => { range.setStart(text, i); range.setEnd(text, i + 1); return range.getBoundingClientRect().right; });
   return {
-    from: rects[0].left, edges, right: h1r.right,
+    from: rects[0].left, edges, right: box.right,
     y: base - m.actualBoundingBoxAscent, w: m.actualBoundingBoxLeft + m.actualBoundingBoxRight,
     h: m.actualBoundingBoxAscent + m.actualBoundingBoxDescent,
   };

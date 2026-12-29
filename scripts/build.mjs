@@ -38,6 +38,7 @@ function localise(html, name, lang) {
     const to = LANGS.includes(target) ? PAGES[name][target] : PAGES[target]?.[lang];
     if (!to) throw new Error(`${name}: unknown link @${target}`);
     // on the page itself an anchor stays an anchor: no reload, and js/main.js's scrollspy finds it
+    if (target === name && !hash) a.setAttribute('aria-current', 'page');
     a.setAttribute('href', hash && target === name ? '#' + hash : to.path + (hash && hash !== 'top' ? '#' + hash : ''));
   });
   return root;
@@ -88,13 +89,13 @@ ${home ? headHome : ''}${alternates}
   <meta name="theme-color" content="#0a0d0b">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-  <link rel="preload" href="/fonts/source-sans-3-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/plus-jakarta-sans-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/sans-ro-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/mono-ro-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/style.css">${home ? '\n  <link rel="modulepreload" href="/vendor/motion-kit.min.js" media="(prefers-reduced-motion: no-preference)">' : ''}
 </head>
-<body>
+<body${home ? ' class="home"' : ''}>
 
 ${body}
 <script src="/js/consent.js" defer></script>
