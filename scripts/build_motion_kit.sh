@@ -9,7 +9,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 ANIME=4.5.0
-MOTION=14.5.0
+MOTION=14.10.1
 ESBUILD=0.28.2
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT

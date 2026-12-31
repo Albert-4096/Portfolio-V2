@@ -13,7 +13,7 @@ const read = f => readFileSync(join(ROOT, f), 'utf8');
 const write = (f, s) => { mkdirSync(dirname(join(OUT, f)), { recursive: true }); writeFileSync(join(OUT, f), s); };
 const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const text = el => el.textContent.replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
-const header = read('partials/header.html'), footer = read('partials/footer.html'), headHome = read('partials/head-home.html');
+const header = read('partials/header.html'), footer = read('partials/footer.html');
 
 rmSync(OUT, { recursive: true, force: true });
 
@@ -70,7 +70,7 @@ function build(name, lang) {
   <meta property="og:image" content="${ORIGIN}/assets/og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="${lang === 'ro' ? 'alberyt.xyz: numele Albert Gabor peste o hartă verde cu curbe de nivel a munților Retezat.' : "alberyt.xyz: Albert Gabor's name over a green contour map of the Retezat mountains."}">
+  <meta property="og:image:alt" content="${lang === 'ro' ? 'alberyt.xyz: Construiesc și operez sisteme AI pentru companii, deasupra spațiului de lucru Firmat.' : "alberyt.xyz: I build and run AI systems for companies, above the Firmat workspace."}">
   <meta property="og:locale" content="${lang === 'ro' ? 'ro_RO' : 'en_US'}">
   <meta property="og:locale:alternate" content="${lang === 'ro' ? 'en_US' : 'ro_RO'}">
   <meta name="twitter:card" content="summary_large_image">
@@ -85,15 +85,13 @@ function build(name, lang) {
   <meta name="description" content="${esc(p.desc)}">
   <meta name="robots" content="${page.noindex ? 'noindex' : 'index, follow, max-image-preview:large, max-snippet:-1'}">
   <meta name="author" content="Albert Gabor">
-${home ? headHome : ''}${alternates}
+${alternates}
   <meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#111110" media="(prefers-color-scheme: dark)">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <link rel="preload" href="/fonts/geist-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/geist-mono-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/geist-ro-variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/geist-mono-ro-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/style.css">${home ? '\n  <link rel="modulepreload" href="/vendor/motion-kit.min.js" media="(prefers-reduced-motion: no-preference)">' : ''}
 </head>
 <body${home ? ' class="home"' : ''}>
@@ -101,7 +99,6 @@ ${home ? headHome : ''}${alternates}
 ${body}
 <script src="/js/consent.js" defer></script>
 <script src="/js/main.js" defer></script>${home ? `
-<script type="module" src="/js/terrain.js"></script>
 <script type="module" src="/js/motion.js"></script>` : ''}
 </body>
 </html>
@@ -113,9 +110,8 @@ for (const name in PAGES) for (const lang of LANGS) build(name, lang);
 for (const dir of ['css', 'js'])
   for (const f of readdirSync(join(ROOT, dir)))
     write(`${dir}/${f}`, transformSync(read(`${dir}/${f}`), { loader: dir, minify: true, target: 'es2022', legalComments: 'none' }).code);
-// the two large terrain PNGs are sources: the site loads their WebP versions
 for (const dir of ['fonts', 'assets', 'vendor'])
-  cpSync(join(ROOT, dir), join(OUT, dir), { recursive: true, filter: f => !/retezat-\w+\.png$/.test(f) });
+  cpSync(join(ROOT, dir), join(OUT, dir), { recursive: true });
 // llms.txt, robots.txt and the IndexNow key (scripts/indexnow.sh)
 for (const f of readdirSync(ROOT).filter(f => f.endsWith('.txt'))) cpSync(join(ROOT, f), join(OUT, f));
 

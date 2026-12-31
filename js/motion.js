@@ -1,44 +1,60 @@
 /* ─── Motion layer ───────────────────────────────────────
    Crafted moments on top of the CSS entrances and reveals.
-     anime.js  · the first visit opens on the intro (js/intro.js), which owns the hero entrance
-               · otherwise the mark draws itself (once per session)
+     anime.js  · the mark draws itself (once per session)
      Motion    · buttons press on a spring
+               · the 2.5D stage and the dark grounds follow the scroll (js/stage.js)
 
    Both libraries ship as one tree-shaken file, /vendor/motion-kit.min.js
    (scripts/build_motion_kit.sh), fetched only when motion is allowed.
    Start states are set here, never in CSS, so no-JS shows everything.
    ─────────────────────────────────────────────────────── */
 
+import { grounds, stage } from '/js/stage.js';
+
 const root = document.documentElement;
 const motionOK = !matchMedia('(prefers-reduced-motion: reduce)').matches;
-// the hero never stays held back longer than this, however slow the kit or the terrain
+// the mark never stays held back longer than this, however slow the kit
 const ENTRANCE_BUDGET = 1200;
 
-if (motionOK && root.dataset.intro === 'pending') {
-  // the head script picked this visit for the intro and preloaded both modules; past this budget it gives up
-  root.dataset.intro = 'hold';
-  const late = new Promise((_, no) => setTimeout(no, ENTRANCE_BUDGET));
-  const kit = import('/vendor/motion-kit.min.js');
-  kit.then(springButtons, () => {});
-  Promise.race([Promise.all([kit, import('/js/intro.js')]), late]).then(([k, intro]) => {
-    intro.playIntro(k);
-  }).catch(() => {
-    if (root.dataset.intro !== 'hold') return;
-    document.querySelectorAll('.intro').forEach(el => el.remove());
-    root.dataset.intro = 'off';
-    dispatchEvent(new Event('intro:over'));
-    dispatchEvent(new Event('intro:end'));
-  });
-} else if (motionOK) {
+if (motionOK) {
   const hold = [holdMark()].filter(Boolean);
   const giveUp = () => hold.forEach(h => h.restore());
   const deadline = setTimeout(giveUp, ENTRANCE_BUDGET);
   const kit = import('/vendor/motion-kit.min.js');
-  kit.then(springButtons, () => {});
+  kit.then(k => { springButtons(k); perform(k); grounds(document.querySelectorAll('.ground'), k); }, () => perform());
   kit.then(k => {
     clearTimeout(deadline);
     hold.forEach(h => h.play(k));
   }, () => { clearTimeout(deadline); giveUp(); });
+} else perform();
+
+/* ── The stage: what each of the three systems does ── */
+function perform(kit) {
+  const show = document.querySelector('.show');
+  if (show) stage(show, {
+    lengths: [0.7, 0.9, 0.9],
+    locale: root.lang === 'ro' ? 'ro-RO' : 'en-GB',
+    script: [
+      (pane, { type, press, beat, count, layer }) => {
+        type(pane.querySelector('.sc-typed'), 0.35);
+        press(pane.querySelector('.sc-btn'), 1.5);
+        beat(pane, 'b1', 1.6);
+        pane.querySelectorAll('[data-count]').forEach((el, i) => count(el, 1.75 + i * 0.08));
+        layer(0, 2.6);
+      },
+      (pane, { type, press, beat, layer }) => {
+        type(pane.querySelector('.sc-typed'), 0.25, 0.035);
+        beat(pane, 'b1', 1.35);
+        press(pane.querySelector('.sc-chip'), 2.6);
+        layer(1, 2.75);
+      },
+      (pane, { beat, layer }) => {
+        beat(pane, 'b1', 0.5);
+        beat(pane, 'b2', 1);
+        layer(2, 1.9);
+      },
+    ],
+  }, kit);
 }
 
 /* A held element: blanked now, played once the kit lands, or restored as-is if it doesn't in time */
