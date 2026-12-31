@@ -9,8 +9,7 @@ function cssVar(name) {
   return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 }
 function cssColor(name) {
-  const hex = cssVar(name);
-  return new THREE.Color(hex);
+  return new THREE.Color().fromArray(day ? cssSrgb(name) : new THREE.Color(cssVar(name)).toArray());
 }
 // the token as plain CSS has it (sRGB, 0..1): the shader writes it out untouched, like the mark's SVG stroke
 function cssSrgb(name) {
@@ -22,6 +21,7 @@ function cssSrgb(name) {
 const root = document.documentElement;
 const MOBILE_BP = 768;
 const prefersReducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const day = !matchMedia('(prefers-color-scheme: dark)').matches; // paper page, ink lines
 const isCoarse = matchMedia('(pointer: coarse)').matches;
 const isSmallViewport = window.innerWidth < MOBILE_BP;
 const skipLiveScene = isCoarse || isSmallViewport || prefersReducedMotion;
@@ -182,6 +182,7 @@ const fragmentShader = /* glsl */ `
     // ── Base colour: dark with subtle elevation tint ──
     vec3 baseColor = mix(uBgColor * 1.1, uBgColor * 1.6, elevGrad * 0.3);
     baseColor *= shade;
+    ${day ? 'baseColor = uBgColor * mix(0.93, 1.0, diffuse);' : ''}
 
     // ── Contour colour ──
     vec3 contourColor = mix(uAccentDimColor, uAccentColor, majorContour * 0.5 + 0.5);
@@ -204,7 +205,7 @@ const fragmentShader = /* glsl */ `
     // ── Fresnel rim (very subtle) ──
     vec3 viewDir = normalize(uCameraPos - vWorldPos);
     float fresnel = pow(1.0 - max(dot(vNormal, viewDir), 0.0), 3.0);
-    vec3 rimColor = uAccentDimColor * fresnel * 0.15;
+    vec3 rimColor = uAccentDimColor * fresnel * ${day ? '0.0' : '0.15'};
 
     // ── Compose, under the distance fog ──
     vec3 ground = baseColor + rimColor, line = lineCol + rimColor;
@@ -264,8 +265,8 @@ async function buildScene() {
   // ── Read design tokens & create WebGL context ──
   let accentColor, accentDimColor, bgColor, scene, camera;
   try {
-    accentColor = cssColor('--accent');
-    accentDimColor = cssColor('--accent-dim');
+    accentColor = cssColor('--terrain');
+    accentDimColor = cssColor('--terrain-dim');
     bgColor = cssColor('--bg');
 
     renderer = new THREE.WebGLRenderer({

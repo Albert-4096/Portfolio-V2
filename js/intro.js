@@ -79,7 +79,7 @@ export function playIntro({ animate, createTimeline, createDrawable, eases }) {
   const cap = new Promise((_, no) => setTimeout(no, 4000, new Error('intro: scene too slow')));
   let traced = 0;
   // the name is measured for the cursor to type it: its font has to be in first (preloaded in the head)
-  const fonts = Promise.all(['500', '400'].map(w => document.fonts.load(`${w} 1em "IBM Plex Mono"`))).catch(() => {});
+  const fonts = document.fonts.load('500 1em "Geist"').catch(() => {});
   const staged = (async () => {
     await tracing;
     traced = performance.now();
@@ -273,7 +273,7 @@ export function playIntro({ animate, createTimeline, createDrawable, eases }) {
       .call(dock, TYPE[0] + TYPE[1])
       .add(header, { opacity: [0, 1], duration: 500, ease: 'out(2)' }, TYPE[0] + 200)
       .add(sel('.hero-line, .lede, .cta-row'), { opacity: [0, 1], y: [8, 0], duration: 600, ease: 'out(4)' }, TYPE[0] + 200)
-      .add([...sel('.metrics'), ...below], { opacity: [0, 1], y: [8, 0], duration: 600, ease: 'out(4)' }, TYPE[0] + 280);
+      .add([...sel('.metrics, .terrain'), ...below], { opacity: [0, 1], y: [8, 0], duration: 600, ease: 'out(4)' }, TYPE[0] + 280);
 
     if (vignette) tl.add(vignette, { opacity: [0, 1], duration: 1500, ease: 'inOut(2)' }, 1500);
     // Keep the softer landing of the original phone intro.
