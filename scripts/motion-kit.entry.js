@@ -1,4 +1,3 @@
-// Entry for /vendor/motion-kit.min.js. Only what js/motion.js uses, so esbuild can tree-shake the rest.
-// anime.js: SVG drawing. Motion: scroll-linked values, WAAPI fills and gesture springs.
-export { animate, createDrawable } from 'animejs';
-export { animateMini, mapValue, press, scroll, spring, springValue, motionValue, styleEffect } from 'motion';
+// Bundle only the wordmark movement and button presses used by js/motion.js.
+export { animate } from 'animejs';
+export { animateMini, press, spring } from 'motion';

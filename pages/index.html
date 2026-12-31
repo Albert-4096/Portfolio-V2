@@ -1,130 +1,152 @@
 <main id="top" tabindex="-1">
-
-  <!-- One green block does all the work on this page: it is the cursor of the mark. js/block.js moves it between the
-       elements marked data-block. Without JavaScript each of them simply has its own green ground. -->
-
-  <section class="hero">
-    <div class="grid hero__intro">
-      <p class="hero__who">Albert Gabor<br>Timișoara</p>
-      <div class="hero__say">
-        <p><span data-i18n="en">I turn repetitive work with documents, data and processes into a system that runs every day, and I keep it running.</span><span data-i18n="ro">Transform munca repetitivă cu documente, date și procese într-un sistem care rulează zilnic, apoi îl țin în funcțiune.</span></p>
-        <p class="hero__do"><a class="btn" href="https://cal.alberyt.xyz/albert/20min" rel="noopener"><span data-i18n="en">Book a 20-min call</span><span data-i18n="ro">Programați o discuție de 20 min</span></a> <a class="go" href="#work"><span data-i18n="en">See the work</span><span data-i18n="ro">Vedeți proiectele</span></a></p>
+  <section class="hero container">
+    <div class="hero-copy">
+      <a class="byline" href="@about">
+        <img src="/assets/albert-gabor.jpg" width="44" height="44" alt="">
+        <span>Albert Gabor</span>
+        <span class="place">Timișoara, <span data-i18n="en">Romania</span><span data-i18n="ro">România</span></span>
+      </a>
+      <h1><span class="vh">Albert Gabor: </span><span data-i18n="en">I build and run <br><em>AI systems</em> <br>for companies.</span><span data-i18n="ro">Construiesc și <br>operez <em>sisteme AI</em> <br>pentru companii.</span></h1>
+      <p class="lede"><span data-i18n="en">I help teams find answers in documents, bring scattered data together and automate repetitive work.</span><span data-i18n="ro">Ajut echipele să găsească răspunsuri în documente, să adune datele din mai multe surse și să automatizeze munca repetitivă.</span></p>
+      <div class="cta-row">
+        <a class="btn btn--primary" href="https://cal.alberyt.xyz/albert/20min" rel="noopener"><span data-i18n="en">Book a 20-min call</span><span data-i18n="ro">Apel de 20 min</span> <svg class="i-ext" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path d="M3 13 13 3M3 3h10v10" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+        <a class="cta-link" href="#work"><span data-i18n="en">View work</span><span data-i18n="ro">Proiecte</span> <svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path d="M8 1v13m-5-5 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
       </div>
     </div>
-    <h1><span class="vh">Albert Gabor: </span><span data-i18n="en">I build and run <br>AI systems <br><span class="nb">for companies<i class="caret" data-block></i></span></span><span data-i18n="ro">Construiesc <br>și operez <br>sisteme AI <br><span class="nb">pentru companii<i class="caret" data-block></i></span></span></h1>
+    <a class="drawing" href="#p-ehds">
+      <img src="/assets/ehds.svg" width="600" height="490" data-alt-en="EHDS-Service extracts structured data from a hospital discharge report." data-alt-ro="EHDS-Service extrage date structurate dintr-un bilet de externare.">
+      <span class="caption">EHDS-Service <span>1 PDF <svg aria-hidden="true" viewBox="0 0 20 12" width="20" height="12"><path d="M1 6h17m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg> <span data-i18n="en">78 records</span><span data-i18n="ro">78 de înregistrări</span></span></span>
+    </a>
   </section>
 
-  <section id="work" aria-labelledby="work-h">
-    <h2 id="work-h" class="vh"><span data-i18n="en">What I have built</span><span data-i18n="ro">Ce am construit</span></h2>
-
-    <article class="flood figures" data-block="ground" aria-labelledby="w-firmat">
-      <div class="grid">
-        <h3 id="w-firmat" class="name">Firmat<br>&amp; legi</h3>
-        <div class="tell">
-          <p><span data-i18n="en">Two search engines over Romanian public data: 4.1 million companies, every figure with its source, and the law as it stood on any date.</span><span data-i18n="ro">Două motoare de căutare în date publice românești: 4,1 milioane de firme, fiecare cifră cu sursa ei, și legea așa cum era la orice dată.</span></p>
-          <p class="gos"><a class="go" href="https://firmat.ro/" rel="noopener"><span data-i18n="en">Open Firmat</span><span data-i18n="ro">Deschideți Firmat</span></a> <a class="go" href="https://legi.alberyt.xyz/" rel="noopener"><span data-i18n="en">Open legi</span><span data-i18n="ro">Deschideți legi</span></a></p>
-        </div>
+  <section id="work" class="section" aria-labelledby="work-h"><div class="container">
+    <header class="work-head">
+      <h2 id="work-h"><span data-i18n="en">Selected work</span><span data-i18n="ro">Proiecte alese</span></h2>
+      <a href="@projects"><span data-i18n="en">All projects</span><span data-i18n="ro">Toate proiectele</span> <svg class="i-go" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+    </header>
+    <article class="case" aria-labelledby="p-firmat">
+      <div>
+        <h3 id="p-firmat">Firmat &amp; legi</h3>
+        <p><span data-i18n="en">Firmat brings together public records for 4.1 million Romanian companies. You can trace every figure to its source. With legi, you can read the law as it stood on any date.</span><span data-i18n="ro">Firmat reunește date publice despre 4,1 milioane de firme românești. Puteți verifica sursa fiecărei cifre. Cu legi, puteți citi legea în forma în vigoare la orice dată.</span></p>
+        <p class="case__links"><a href="https://firmat.ro/" rel="noopener"><span data-i18n="en">Open Firmat</span><span data-i18n="ro">Deschideți Firmat</span> <svg class="i-ext" aria-hidden="true" viewBox="0 0 12 12" width=".75em" height=".75em"><path d="M3.5 2.5h6v6M9.5 2.5 2.5 9.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a> <a href="https://legi.alberyt.xyz/" rel="noopener"><span data-i18n="en">Open legi</span><span data-i18n="ro">Deschideți legi</span> <svg class="i-ext" aria-hidden="true" viewBox="0 0 12 12" width=".75em" height=".75em"><path d="M3.5 2.5h6v6M9.5 2.5 2.5 9.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a> <a href="https://gallery.alberyt.xyz/firme" rel="noopener"><span data-i18n="en">Watch the film</span><span data-i18n="ro">Vedeți filmul</span><span class="vh"> – Firmat</span> <svg class="i-ext" aria-hidden="true" viewBox="0 0 12 12" width=".75em" height=".75em"><path d="M3.5 2.5h6v6M9.5 2.5 2.5 9.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></p>
       </div>
-      <p class="figure"><span class="figure__n"><span data-i18n="en">9.76</span><span data-i18n="ro">9,76</span> <span data-i18n="en">bn lei</span><span data-i18n="ro">mld. lei</span></span> <span class="figure__what"><span data-i18n="en">Hidroelectrica, turnover in 2025.<br>Source: Ministry of Finance.</span><span data-i18n="ro">Hidroelectrica, cifra de afaceri în 2025.<br>Sursa: Ministerul Finanțelor.</span></span></p>
-      <div class="rates">
-        <p><del>19%</del><span data-i18n="en">31 July 2025</span><span data-i18n="ro">31 iulie 2025</span></p>
-        <p><ins>21%</ins><span data-i18n="en">1 August 2025. Standard VAT rate.<br>Source: Fiscal Code, art. 291.</span><span data-i18n="ro">1 august 2025. Cota standard de TVA.<br>Sursa: Codul fiscal, art. 291.</span></p>
-      </div>
+      <figure class="turnover">
+        <figcaption>Hidroelectrica SA <span><span data-i18n="en">Turnover, billion lei</span><span data-i18n="ro">Cifra de afaceri, mld. lei</span></span></figcaption>
+        <svg viewBox="0 0 510 148" role="img" data-aria-en="Turnover rose from 3.41 billion lei in 2014 to 9.76 billion in 2025, peaking at 12.34 billion in 2023." data-aria-ro="Cifra de afaceri a crescut de la 3,41 miliarde lei în 2014 la 9,76 miliarde în 2025, cu un maxim de 12,34 miliarde în 2023.">
+          <defs><pattern id="stripes" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 5 5 0" stroke="currentColor" opacity=".35"/></pattern></defs>
+          <path d="M3 29H506M3 74H506M3 119H506" stroke="var(--border-strong)" stroke-dasharray="2 4"/>
+          <!-- Annual turnover, 2014 to 2025, from Firmat. One billion lei is 8 px. -->
+          <path d="M3 91.72 48 93.56 93 92.28 138 93 183 84.92 228 85.8 273 88.28 318 68.28 363 45.24 408 20.28 453 41.72 498 40.92" fill="none" stroke="currentColor" stroke-width="2"/>
+          <path d="M3 91.72 48 93.56 93 92.28 138 93 183 84.92 228 85.8 273 88.28 318 68.28 363 45.24 408 20.28 453 41.72 498 40.92V119H3Z" fill="url(#stripes)"/>
+          <g fill="currentColor">
+            <circle cx="3" cy="91.72" r="3"/><circle cx="408" cy="20.28" r="3"/><circle cx="498" cy="40.92" r="4"/>
+            <text x="3" y="81"><tspan data-i18n="en">3.41</tspan><tspan data-i18n="ro">3,41</tspan></text>
+            <text x="408" y="12" text-anchor="middle"><tspan data-i18n="en">12.34</tspan><tspan data-i18n="ro">12,34</tspan></text>
+            <text x="504" y="29" text-anchor="end"><tspan data-i18n="en">9.76</tspan><tspan data-i18n="ro">9,76</tspan></text>
+          </g>
+          <g fill="var(--muted)" text-anchor="middle"><text x="3" y="139" text-anchor="start">2014</text><text x="138" y="139">2017</text><text x="273" y="139">2020</text><text x="408" y="139">2023</text><text x="504" y="139" text-anchor="end">2025</text></g>
+        </svg>
+        <small><span data-i18n="en">Source: Ministry of Finance via Firmat</span><span data-i18n="ro">Sursa: Ministerul Finanțelor, prin Firmat</span></small>
+      </figure>
     </article>
-
-    <article class="find" aria-labelledby="w-evidence">
-      <div class="grid">
-        <h3 id="w-evidence" class="name"><span data-i18n="en">Law-firm evidence engine</span><span data-i18n="ro">Motor de documentare pentru avocați</span></h3>
-        <div class="tell">
-          <p><span data-i18n="en">Case files become one archive the lawyers question from the AI assistant they already use. Client pilot, active.</span><span data-i18n="ro">Dosarele devin o singură arhivă, pe care avocații o întreabă din asistentul AI pe care îl folosesc deja. Pilot la client, activ.</span></p>
-          <a class="go" href="@documents"><span data-i18n="en">How document search works</span><span data-i18n="ro">Cum funcționează căutarea</span></a>
-        </div>
+    <article class="case" aria-labelledby="p-evidence">
+      <div>
+        <h3 id="p-evidence"><span data-i18n="en">Case file search</span><span data-i18n="ro">Căutare în dosare</span></h3>
+        <p><span data-i18n="en">In a pilot at a law firm, lawyers can search scanned and digital files from their usual AI assistant. Each answer opens the exact page and highlights the passage.</span><span data-i18n="ro">Într-un proiect-pilot la o casă de avocatură, avocații caută în dosare scanate și digitale din asistentul AI pe care îl folosesc deja. Fiecare răspuns deschide pagina exactă și evidențiază pasajul.</span></p>
+        <p class="case__links"><a href="@documents"><span data-i18n="en">How document search works</span><span data-i18n="ro">Cum funcționează căutarea</span> <svg class="i-go" aria-hidden="true" viewBox="0 0 12 12" width=".8em" height=".8em"><path d="M1.5 6h9M6.5 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></p>
       </div>
-      <div role="img" data-aria-en="Illustration with invented data. A question about a lease finds one line in a contract, and the answer names its page." data-aria-ro="Ilustrație cu date inventate. O întrebare despre un contract găsește un singur rând, iar răspunsul spune pagina.">
-        <p class="ask"><span data-i18n="en">When did the lease end?</span><span data-i18n="ro">Când a încetat contractul?</span></p>
-        <div class="wall" data-i18n="en"><p><b>1. Object.</b> The landlord gives the tenant the use of the hall and the yard described in Annex 1, together with the electrical installation, the loading ramp and the two offices on the first floor.</p><p><b>2. Use.</b> The tenant stores and distributes building materials. Any other activity needs the written agreement of the landlord, given before the activity starts.</p><p><b>3. Rent.</b> The rent is due by the tenth day of each month, against an invoice. For each day of delay the tenant owes a penalty of 0.05% of the unpaid amount.</p><p><b>4. Deposit.</b> On signature the tenant pays a deposit equal to two monthly rents. The landlord returns it within thirty days of the handover, less any repair costs shown in the handover report.</p><p><b>5. Term.</b> The contract starts on 15 March 2020 and runs for three years. <mark class="hit" data-block>The lease ends on 14 March 2023</mark>, by written notice to the tenant, sent at least sixty days before.</p><p><b>6. Repairs.</b> The landlord carries out the repairs to the roof, the structure and the façade. The tenant carries out the current repairs and keeps the ramp in working order.</p><p><b>7. Insurance.</b> The tenant insures the stored goods for their full value. The landlord insures the building against fire, flood and earthquake and gives the tenant a copy of the policy each year.</p><p><b>8. Access.</b> The landlord may inspect the hall twice a year, on a working day, after a notice of five days. The visit may not stop the activity of the tenant.</p><p><b>9. Sublease.</b> The tenant may not sublet the hall, in whole or in part, without the written agreement of the landlord.</p><p><b>10. Handover.</b> At the end of the contract the parties sign a handover report with the state of the hall, the meter readings and the number of keys.</p></div><div class="wall" data-i18n="ro"><p><b>1. Obiectul.</b> Proprietarul dă chiriașului în folosință hala și curtea descrise în Anexa 1, împreună cu instalația electrică, rampa de încărcare și cele două birouri de la etajul întâi.</p><p><b>2. Folosința.</b> Chiriașul depozitează și distribuie materiale de construcții. Orice altă activitate cere acordul scris al proprietarului, dat înainte de începerea activității.</p><p><b>3. Chiria.</b> Chiria se plătește până în ziua a zecea a fiecărei luni, pe baza facturii. Pentru fiecare zi de întârziere chiriașul datorează penalități de 0,05% din suma neplătită.</p><p><b>4. Garanția.</b> La semnare chiriașul plătește o garanție egală cu două chirii lunare. Proprietarul o restituie în treizeci de zile de la predare, mai puțin costul reparațiilor trecute în procesul-verbal.</p><p><b>5. Durata.</b> Contractul începe la 15 martie 2020 și ține trei ani. <mark class="hit" data-block>Contractul încetează la 14 martie 2023</mark>, prin notificare scrisă trimisă chiriașului cu cel puțin șaizeci de zile înainte.</p><p><b>6. Reparațiile.</b> Proprietarul face reparațiile la acoperiș, la structură și la fațadă. Chiriașul face reparațiile curente și ține rampa în stare de funcționare.</p><p><b>7. Asigurarea.</b> Chiriașul asigură bunurile depozitate la valoarea lor întreagă. Proprietarul asigură clădirea împotriva incendiului, inundației și cutremurului și dă chiriașului o copie a poliței în fiecare an.</p><p><b>8. Accesul.</b> Proprietarul poate vizita hala de două ori pe an, într-o zi lucrătoare, cu o înștiințare de cinci zile. Vizita nu poate opri activitatea chiriașului.</p><p><b>9. Subînchirierea.</b> Chiriașul nu poate subînchiria hala, în întregime sau în parte, fără acordul scris al proprietarului.</p><p><b>10. Predarea.</b> La sfârșitul contractului părțile semnează un proces-verbal cu starea halei, indexul contoarelor și numărul de chei.</p></div>
-        <p class="answer"><span class="hl" data-block><span data-i18n="en">14 March 2023</span><span data-i18n="ro">14 martie 2023</span></span> <span class="figure__what"><span data-i18n="en">File 3, page 47.<br>Invented data.</span><span data-i18n="ro">Dosarul 3, pagina 47.<br>Date inventate.</span></span></p>
-      </div>
+      <figure class="evidence">
+        <figcaption><span data-i18n="en">When did the lease end?</span><span data-i18n="ro">Când a încetat contractul?</span></figcaption>
+        <blockquote><span data-i18n="en">“The lease ends on <mark>14 March 2023</mark>, by written notice to the tenant.”</span><span data-i18n="ro">„Contractul încetează la <mark>14 martie 2023</mark>, prin notificare scrisă adresată chiriașului.”</span></blockquote>
+        <small><span data-i18n="en">File 3, page 47 · Fictional example</span><span data-i18n="ro">Dosarul 3, pagina 47 · Exemplu fictiv</span></small>
+      </figure>
     </article>
-
-    <article class="convert" aria-labelledby="w-ehds">
-      <div class="grid">
-        <h3 id="w-ehds" class="name">EHDS-Service</h3>
-        <div class="tell">
-          <p><span data-i18n="en">Hospital discharge PDFs become valid HL7 FHIR R4 records. HackTM 2026 winner, Product Innovation. I led the build.</span><span data-i18n="ro">Biletele de externare din PDF devin înregistrări HL7 FHIR R4 valide. Câștigător HackTM 2026, Product Innovation. Am condus dezvoltarea.</span></p>
-          <p class="gos"><a class="go" href="https://ehds.alberyt.xyz/" rel="noopener"><span data-i18n="en">Try the demo</span><span data-i18n="ro">Încercați demo-ul</span></a> <a class="go" href="https://blog.alberyt.xyz/posts/hacktm-2026/" rel="noopener"><span data-i18n="en">Read the story</span><span data-i18n="ro">Citiți povestea (în engleză)</span></a></p>
-        </div>
+    <article class="case" aria-labelledby="p-ehds">
+      <div>
+        <h3 id="p-ehds">EHDS-Service</h3>
+        <p><span data-i18n="en">Our team won the Product Innovation track at HackTM 2026. I led the build. The demo turns one Romanian discharge report into 78 standardized medical records (FHIR) with zero validation errors.</span><span data-i18n="ro">Echipa noastră a câștigat categoria Product Innovation la HackTM 2026. Am condus dezvoltarea. În demo, un bilet de externare devine 78 de înregistrări medicale standardizate (FHIR), fără erori de validare.</span></p>
+        <p class="case__links"><a href="https://ehds.alberyt.xyz/" rel="noopener"><span data-i18n="en">Try the demo</span><span data-i18n="ro">Încercați demo-ul</span><span class="vh"> – EHDS-Service</span> <svg class="i-ext" aria-hidden="true" viewBox="0 0 12 12" width=".75em" height=".75em"><path d="M3.5 2.5h6v6M9.5 2.5 2.5 9.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a> <a href="https://blog.alberyt.xyz/posts/hacktm-2026/" rel="noopener"><span data-i18n="en">Read the story</span><span data-i18n="ro">Citiți povestea (în engleză)</span><span class="vh"> – EHDS-Service</span> <svg class="i-ext" aria-hidden="true" viewBox="0 0 12 12" width=".75em" height=".75em"><path d="M3.5 2.5h6v6M9.5 2.5 2.5 9.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></p>
       </div>
-      <div class="grid letter" role="img" data-aria-en="Illustration with an invented patient. The diagnosis in a Romanian discharge letter becomes a coded record." data-aria-ro="Ilustrație cu un pacient inventat. Diagnosticul dintr-un bilet de externare devine o înregistrare codificată.">
-        <div class="letter__in" lang="ro">
-          <p>BILET DE EXTERNARE</p>
-          <p>Secția: Medicină internă</p>
-          <p>Diagnostic principal:<br><span class="hl" data-block>I10 Hipertensiune arterială esențială</span></p>
-          <p>Epicriză: pacienta se prezintă pentru control, valorile sunt stabile sub tratamentul curent, se recomandă reevaluare peste șase luni, regim alimentar și monitorizarea tensiunii la domiciliu.</p>
-        </div>
-        <dl class="letter__out">
+      <figure class="conversion">
+        <figcaption><span data-i18n="en">Discharge report</span><span data-i18n="ro">Bilet de externare</span> <span>HL7 FHIR R4</span></figcaption>
+        <dl lang="en">
           <div><dt>resourceType</dt><dd>Condition</dd></div>
-          <div><dt>code.text</dt><dd>Hipertensiune arterială esențială</dd></div>
+          <div><dt>code.text</dt><dd lang="ro">Hipertensiune arterială esențială</dd></div>
           <div><dt>SNOMED CT</dt><dd>38341003</dd></div>
           <div><dt>ICD-10</dt><dd>I10</dd></div>
-          <div><dt>clinicalStatus</dt><dd>active</dd></div>
         </dl>
-      </div>
-      <p class="answer"><span data-i18n="en">1 PDF in, <span class="hl" data-block>78 records</span> out</span><span data-i18n="ro">1 PDF intră, <span class="hl" data-block>78 înregistrări</span></span> <span class="figure__what"><span data-i18n="en">0 validation errors.</span><span data-i18n="ro">0 erori de validare.</span></span></p>
+        <small><span data-i18n="en">Sample record · Fictional patient</span><span data-i18n="ro">Exemplu de înregistrare · Pacient fictiv</span></small>
+      </figure>
     </article>
+  </div></section>
 
-    <p class="grid more"><a class="go" href="@projects"><span data-i18n="en">All projects</span><span data-i18n="ro">Toate proiectele</span></a></p>
-  </section>
+  <section id="services" class="section" aria-labelledby="services-h"><div class="container split">
+    <header class="rail"><div class="rail__in">
+      <h2 id="services-h"><span data-i18n="en">How I can help</span><span data-i18n="ro">Cu ce vă pot ajuta</span></h2>
+    </div></header>
+    <div class="rows">
+      <article class="row" aria-labelledby="o-docs">
+        <h3 id="o-docs"><span data-i18n="en">Find the right page in thousands of files</span><span data-i18n="ro">Găsiți pagina potrivită în mii de dosare</span></h3>
+        <div>
+        <p><span data-i18n="en">Your team asks a question in plain language. The system searches scanned and digital files and links each answer to the source page.</span><span data-i18n="ro">Echipa pune o întrebare în limbaj obișnuit. Sistemul caută în documentele scanate și digitale și indică pagina din care provine răspunsul.</span></p>
+        <p class="row__built"><span class="label"><span data-i18n="en">Built</span><span data-i18n="ro">Construit</span></span> <span data-i18n="en">Case file search and EHDS-Service</span><span data-i18n="ro">Căutare în dosare și EHDS-Service</span></p>
+        <p class="more"><a href="@documents"><span data-i18n="en">Document search</span><span data-i18n="ro">Căutare în documente</span> <svg class="i-go" aria-hidden="true" viewBox="0 0 12 12" width=".8em" height=".8em"><path d="M1.5 6h9M6.5 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></p>
+        </div>
+      </article>
+      <article class="row" aria-labelledby="o-flows">
+        <h3 id="o-flows"><span data-i18n="en">Stop copying data between tools</span><span data-i18n="ro">Transferați date între aplicații fără muncă manuală</span></h3>
+        <div>
+        <p><span data-i18n="en">I automate registrations, approvals, document preparation and reporting. The decisions that matter stay with a person.</span><span data-i18n="ro">Automatizez pașii care se repetă: înscrieri, aprobări, documente, rapoarte. Deciziile importante rămân la un om.</span></p>
+        <p class="row__built"><span class="label"><span data-i18n="en">Built</span><span data-i18n="ro">Construit</span></span> <span data-i18n="en">Camp registrations, internal tools at Aviseco and guest check-in at TEDx</span><span data-i18n="ro">Platforma de înscrieri a unei firme de tabere pentru copii, platforme interne la Aviseco, înregistrarea invitaților la un TEDx</span></p>
+        <p class="more"><a href="@automation"><span data-i18n="en">Process automation</span><span data-i18n="ro">Automatizarea proceselor</span> <svg class="i-go" aria-hidden="true" viewBox="0 0 12 12" width=".8em" height=".8em"><path d="M1.5 6h9M6.5 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></p>
+        </div>
+      </article>
+      <article class="row" aria-labelledby="o-data">
+        <h3 id="o-data"><span data-i18n="en">Compare public records with your own data</span><span data-i18n="ro">Comparați datele publice cu cele interne</span></h3>
+        <div>
+        <p><span data-i18n="en">I connect your records to public data on companies, contracts and laws. You can compare suppliers and track changes in one place.</span><span data-i18n="ro">Conectez datele interne la surse publice despre firme, contracte și legi. Puteți compara furnizori și urmări schimbările într-un singur loc.</span></p>
+        <p class="row__built"><span class="label"><span data-i18n="en">Built</span><span data-i18n="ro">Construit</span></span> <span data-i18n="en">Firmat and legi</span><span data-i18n="ro">Firmat și legi</span></p>
+        <p class="more"><a href="@data"><span data-i18n="en">Data platforms</span><span data-i18n="ro">Platforme de date</span> <svg class="i-go" aria-hidden="true" viewBox="0 0 12 12" width=".8em" height=".8em"><path d="M1.5 6h9M6.5 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></p>
+        </div>
+      </article>
+    </div>
+  </div></section>
 
-  <section id="services" aria-labelledby="services-h">
-    <h2 id="services-h" class="title"><span data-i18n="en">How I can help</span><span data-i18n="ro">Cu ce vă pot ajuta</span></h2>
-    <article class="pain" aria-labelledby="o-docs">
-      <h3 id="o-docs"><span data-i18n="en">“We have thousands of pages and <span class="hl" data-block>can’t find anything</span> in time.”</span><span data-i18n="ro">„Avem mii de pagini și <span class="hl" data-block>nu găsim nimic</span> la timp.”</span></h3>
-      <div class="pain__fix">
-        <p><span data-i18n="en">I turn scanned and digital files into one archive your team can question in plain words. Every answer opens the exact page it came from.</span><span data-i18n="ro">Transform dosarele scanate și digitale într-o singură arhivă pe care echipa o poate întreba în cuvinte obișnuite. Fiecare răspuns deschide pagina exactă din care provine.</span></p>
-        <p class="quiet"><span data-i18n="en">Built: the evidence engine and EHDS-Service.</span><span data-i18n="ro">Construit: motorul de documentare și EHDS-Service.</span></p>
-        <a class="go" href="@documents"><span data-i18n="en">Document search</span><span data-i18n="ro">Căutare în documente</span></a>
-      </div>
-    </article>
-    <article class="pain" aria-labelledby="o-flows">
-      <h3 id="o-flows"><span data-i18n="en">“Our people <span class="hl" data-block>copy data</span> from one place to another.”</span><span data-i18n="ro">„Oamenii noștri <span class="hl" data-block>copiază date</span> dintr-un loc în altul.”</span></h3>
-      <div class="pain__fix">
-        <p><span data-i18n="en">I automate the steps that repeat: registrations, approvals, documents, reports. The decisions that matter stay with a person.</span><span data-i18n="ro">Automatizez pașii care se repetă: înscrieri, aprobări, documente, rapoarte. Deciziile importante rămân la un om.</span></p>
-        <p class="quiet"><span data-i18n="en">Built: a booking platform for a kids’ camp company, internal platforms at Aviseco, a TEDx check-in desk.</span><span data-i18n="ro">Construit: platforma de înscrieri a unei firme de tabere pentru copii, platforme interne la Aviseco, înregistrarea invitaților la un TEDx.</span></p>
-        <a class="go" href="@automation"><span data-i18n="en">Process automation</span><span data-i18n="ro">Automatizarea proceselor</span></a>
-      </div>
-    </article>
-    <article class="pain" aria-labelledby="o-data">
-      <h3 id="o-data"><span data-i18n="en">“We decide <span class="hl" data-block>without the data</span> we could have.”</span><span data-i18n="ro">„Luăm decizii <span class="hl" data-block>fără datele</span> pe care le-am putea avea.”</span></h3>
-      <div class="pain__fix">
-        <p><span data-i18n="en">I bring public and internal data into one place you can search, rank and watch: companies, contracts, laws, your own records.</span><span data-i18n="ro">Adun datele publice și interne într-un singur loc, în care puteți căuta, compara și urmări: firme, contracte, legi, propriile evidențe.</span></p>
-        <p class="quiet"><span data-i18n="en">Built: Firmat and legi.</span><span data-i18n="ro">Construit: Firmat și legi.</span></p>
-        <a class="go" href="@data"><span data-i18n="en">Data platforms</span><span data-i18n="ro">Platforme de date</span></a>
-      </div>
-    </article>
-  </section>
-
-  <section id="process" aria-labelledby="process-h">
-    <h2 id="process-h" class="title"><span data-i18n="en">How a project runs</span><span data-i18n="ro">Cum decurge un proiect</span></h2>
-    <ol class="run">
-      <li><i></i><h3><span data-i18n="en">A 20-minute call</span><span data-i18n="ro">O discuție de 20 de minute</span></h3><p><span data-i18n="en">You tell me about the problem and who loses time to it.</span><span data-i18n="ro">Îmi povestiți despre problemă și despre cine pierde timp cu ea.</span></p></li>
-      <li><i></i><h3><span data-i18n="en">A short diagnostic</span><span data-i18n="ro">Un diagnostic scurt</span></h3><p><span data-i18n="en">I measure what the problem costs you today and what a fix is worth. We agree on the scope and the price before I build.</span><span data-i18n="ro">Măsor cât vă costă problema astăzi și cât valorează rezolvarea ei. Stabilim obiectivele și prețul înainte să construiesc.</span></p></li>
-      <li><i data-block></i><h3><span data-i18n="en">Build, then run</span><span data-i18n="ro">Construiesc, apoi operez</span></h3><p><span data-i18n="en">I build the system and keep it running for you, month after month. Every automated step is logged. I have run my own production servers since 2024.</span><span data-i18n="ro">Construiesc sistemul și îl țin în funcțiune pentru dumneavoastră, lună de lună. Fiecare pas automat este înregistrat. Din 2024 îmi administrez propriile servere de producție.</span></p></li>
+  <section id="process" class="section" aria-labelledby="process-h"><div class="container split">
+    <header class="rail"><div class="rail__in">
+      <h2 id="process-h"><span data-i18n="en">How a project runs</span><span data-i18n="ro">Cum decurge un proiect</span></h2>
+    </div></header>
+    <ol class="steps">
+      <li><h3><span data-i18n="en">A 20-minute call</span><span data-i18n="ro">O discuție de 20 de minute</span></h3><p><span data-i18n="en">You tell me about the problem and who loses time to it.</span><span data-i18n="ro">Îmi povestiți despre problemă și despre cine pierde timp cu ea.</span></p></li>
+      <li><h3><span data-i18n="en">A short diagnostic</span><span data-i18n="ro">Un diagnostic scurt</span></h3><p><span data-i18n="en">I measure what the problem costs you today and what a fix is worth. We agree on the scope and the price before I build.</span><span data-i18n="ro">Măsor cât vă costă problema astăzi și cât valorează rezolvarea ei. Stabilim obiectivele și prețul înainte să construiesc.</span></p></li>
+      <li><h3><span data-i18n="en">Build, then run</span><span data-i18n="ro">Construiesc, apoi operez</span></h3><p><span data-i18n="en">I build the system and keep it running for you, month after month. I log each automated step. I’ve run my own production servers since 2024.</span><span data-i18n="ro">Construiesc sistemul și îl țin în funcțiune pentru dumneavoastră, lună de lună. Înregistrez fiecare pas automat. Din 2024 îmi administrez propriile servere de producție.</span></p></li>
     </ol>
-  </section>
+  </div></section>
 
-  <section id="contact" class="flood contact" data-block="ground" aria-labelledby="contact-h">
-    <h2 id="contact-h"><span data-i18n="en">Tell me what takes your team’s time</span><span data-i18n="ro">Spuneți-mi ce îi consumă timpul echipei</span></h2>
-    <p class="contact__mail"><a class="contact__email" href="mailto:contact@alberyt.xyz"><span class="vh"><span data-i18n="en">Email</span><span data-i18n="ro">E-mail</span>: </span>contact@alberyt.xyz</a>
-      <button class="go" type="button" data-copy="contact@alberyt.xyz" data-copied-en="Copied" data-copied-ro="Copiat" data-status-en="Email address copied." data-status-ro="Adresa de e-mail a fost copiată." data-aria-en="Copy the email address" data-aria-ro="Copiați adresa de e-mail" aria-label="Copy the email address"><span data-i18n="en">Copy</span><span data-i18n="ro">Copiați</span></button></p>
-    <span class="vh" aria-live="polite" id="copy-status"></span>
-    <div class="grid">
-      <p class="contact__where"><span data-i18n="en">I’m in Timișoara and happy to meet in person.</span><span data-i18n="ro">Sunt în Timișoara, așa că ne putem întâlni și în persoană.</span></p>
-      <div class="hero__say">
-        <p><span data-i18n="en">Pick a slot in my calendar, or send three lines by email.</span><span data-i18n="ro">Alegeți o oră din calendarul meu sau trimiteți trei rânduri pe e-mail.</span></p>
-        <p class="hero__do"><a class="btn" href="https://cal.alberyt.xyz/albert/20min" rel="noopener"><span data-i18n="en">Book a 20-min call</span><span data-i18n="ro">Programați o discuție de 20 min</span></a>
-          <a class="go" href="https://www.linkedin.com/in/albert1024/" rel="noopener">LinkedIn</a> <a class="go" href="https://github.com/Albert-4096" rel="noopener">GitHub</a> <span data-i18n="en"><a class="go" href="https://gallery.alberyt.xyz/cv?lang=en" rel="noopener">CV</a></span><span data-i18n="ro"><a class="go" href="https://gallery.alberyt.xyz/cv?lang=ro" rel="noopener">CV</a></span></p>
+  <!-- ── Contact ──────────────────────────────────────── -->
+  <section id="contact" class="section" aria-labelledby="contact-h"><div class="container split">
+    <header class="rail"><div class="rail__in">
+      <h2 id="contact-h"><span data-i18n="en">What takes up your team’s time?</span><span data-i18n="ro">Ce îi consumă timpul echipei?</span></h2>
+      <p class="rail__note"><span data-i18n="en">I'm in Timișoara and happy to meet in person.</span><span data-i18n="ro">Sunt în Timișoara, așa că ne putem întâlni și în persoană.</span></p>
+    </div></header>
+    <div class="contact">
+      <div>
+        <p class="contact__lede"><span data-i18n="en">Pick a slot in my calendar, or send three lines by email.</span><span data-i18n="ro">Alegeți o oră din calendarul meu sau trimiteți trei rânduri pe e-mail.</span></p>
+        <p class="cta-row"><a class="btn btn--primary" href="https://cal.alberyt.xyz/albert/20min" rel="noopener"><span data-i18n="en">Book a 20-min call</span><span data-i18n="ro">Programați o discuție de 20 min</span></a></p>
+      </div>
+      <div>
+        <div class="contact__mail">
+          <a class="contact__email" href="mailto:contact@alberyt.xyz"><span class="vh"><span data-i18n="en">Email</span><span data-i18n="ro">E-mail</span>: </span>contact@alberyt.xyz</a>
+          <button class="btn btn--ghost btn--sm" type="button" data-copy="contact@alberyt.xyz" data-copied-en="Copied" data-copied-ro="Copiat" data-status-en="Email address copied." data-status-ro="Adresa de e-mail a fost copiată." data-aria-en="Copy the email address" data-aria-ro="Copiați adresa de e-mail" aria-label="Copy the email address"><span data-i18n="en">Copy</span><span data-i18n="ro">Copiați</span></button>
+        </div>
+        <span class="vh" aria-live="polite" id="copy-status"></span>
+        <ul class="contact__links">
+          <li><a href="https://www.linkedin.com/in/albert1024/" rel="noopener">LinkedIn <svg class="i-ext" aria-hidden="true" viewBox="0 0 12 12" width=".75em" height=".75em"><path d="M3.5 2.5h6v6M9.5 2.5 2.5 9.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></li>
+          <li><a href="https://github.com/Albert-4096" rel="noopener">GitHub <svg class="i-ext" aria-hidden="true" viewBox="0 0 12 12" width=".75em" height=".75em"><path d="M3.5 2.5h6v6M9.5 2.5 2.5 9.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></li>
+          <li data-i18n="en"><a href="https://gallery.alberyt.xyz/cv?lang=en" rel="noopener">CV <svg class="i-ext" aria-hidden="true" viewBox="0 0 12 12" width=".75em" height=".75em"><path d="M3.5 2.5h6v6M9.5 2.5 2.5 9.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></li><li data-i18n="ro"><a href="https://gallery.alberyt.xyz/cv?lang=ro" rel="noopener">CV <svg class="i-ext" aria-hidden="true" viewBox="0 0 12 12" width=".75em" height=".75em"><path d="M3.5 2.5h6v6M9.5 2.5 2.5 9.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></li>
+        </ul>
       </div>
     </div>
-  </section>
+  </div></section>
+
 </main>

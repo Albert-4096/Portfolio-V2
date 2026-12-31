@@ -70,7 +70,7 @@ function build(name, lang) {
   <meta property="og:image" content="${ORIGIN}/assets/og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="${lang === 'ro' ? 'alberyt.xyz: Construiesc și operez sisteme AI pentru companii, deasupra spațiului de lucru Firmat.' : "alberyt.xyz: I build and run AI systems for companies, above the Firmat workspace."}">
+  <meta property="og:image:alt" content="${lang === 'ro' ? 'alberyt.xyz: Construiesc și operez sisteme AI pentru companii, cu schema EHDS-Service.' : "alberyt.xyz: I build and run AI systems for companies, with the EHDS-Service diagram."}">
   <meta property="og:locale" content="${lang === 'ro' ? 'ro_RO' : 'en_US'}">
   <meta property="og:locale:alternate" content="${lang === 'ro' ? 'en_US' : 'ro_RO'}">
   <meta name="twitter:card" content="summary_large_image">
@@ -86,11 +86,13 @@ function build(name, lang) {
   <meta name="robots" content="${page.noindex ? 'noindex' : 'index, follow, max-image-preview:large, max-snippet:-1'}">
   <meta name="author" content="Albert Gabor">
 ${alternates}
-  <meta name="theme-color" content="#ffffff">
-  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-  <link rel="preload" href="/fonts/familjen-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/familjen-ro-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fafaf8">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101418">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=2">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
+  <link rel="preload" href="/fonts/geist-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/geist-ro-variable.woff2" as="font" type="font/woff2" crossorigin>
   ${home ? `<script>/cookie_consent=/.test(document.cookie)||navigator.doNotTrack==='1'||document.documentElement.classList.add('consent-open')</script>
   ` : ''}<link rel="stylesheet" href="/css/style.css">${home ? '\n  <link rel="modulepreload" href="/vendor/motion-kit.min.js" media="(prefers-reduced-motion: no-preference)">' : ''}
 </head>

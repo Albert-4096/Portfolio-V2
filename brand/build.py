@@ -5,7 +5,7 @@ the Retezat ridge) followed by a block cursor (the terminal prompt). Every deriv
 reuses that grid, the leg weight, and the cursor block, so projects stay related without
 looking identical.
 
-Run:  python3 brand/build.py   ->  writes brand/dist/ and the site's favicons in assets/
+Run:  python3 brand/build.py   ->  writes the shared peak kit to brand/dist/
 """
 from pathlib import Path
 import json, math
@@ -18,7 +18,6 @@ import cairosvg
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent
 OUT = HERE / "dist"
-SITE_ASSETS = REPO / "assets"
 for sub in ("png", "icons", "tiles", "orar"):
     (OUT / sub).mkdir(parents=True, exist_ok=True)
 
@@ -333,15 +332,12 @@ def build_systems():
 
 
 def build_site():
-    """alberyt.xyz's own favicons, in the Retezat colourway. Written straight into assets/ so the
-    site can never drift from the kit."""
+    """Keep the original kit exports separate from alberyt.xyz's new two-part A."""
     fld, ink, sig = SYSTEMS["retezat"]["dark"]
-    fav = SITE_ASSETS / "favicon.svg"
-    fav.write_text(svg(tile(fld, ink, sig, 0, scale=0.86, small=True)))
-    touch = OUT / "site-apple-touch-icon.svg"     # iOS rounds the corners itself: full bleed, big mark
-    touch.write_text(svg(tile(fld, ink, sig, 0, scale=0.8)))
-    png(touch, SITE_ASSETS / "apple-touch-icon.png", 180)
-    png(fav, OUT / "png" / "site-favicon-32.png", 32)
+    write("site-apple-touch-icon.svg", svg(tile(fld, ink, sig, 0, scale=0.8)))
+    fav = svg(tile(fld, ink, sig, 0, scale=0.86, small=True))
+    cairosvg.svg2png(bytestring=fav.encode(), write_to=str(OUT / "png" / "site-favicon-32.png"),
+                     output_width=32, output_height=32)
 
 
 if __name__ == "__main__":

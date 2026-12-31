@@ -1,7 +1,7 @@
 /* Every page of the site: its source in pages/, its address, title and description in each language.
    Links in the sources use the names below: href="@projects", href="@home#work". */
 export const ORIGIN = 'https://alberyt.xyz';
-export const MODIFIED = '2026-12-29'; // sitemap lastmod and dateModified: change it with the content
+export const MODIFIED = '2026-12-31'; // sitemap lastmod and dateModified: change it with the content
 
 export const PAGES = {
   home: {

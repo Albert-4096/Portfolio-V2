@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 490" fill="none" stroke-linejoin="round">
+  <title>EHDS-Service · PDF → FHIR R4</title>
+  <style>
+    svg { --paper:#fafaf8; --ink:#163e61; --blue:#145993; --tint:#dce7f1; --tick:#789cba; --reverse:#fafaf8; }
+    @media (prefers-color-scheme:dark) {
+      svg { --paper:#101418; --ink:#b6cde2; --blue:#8fb8de; --tint:#1e3346; --tick:#537494; --reverse:#101418; }
+    }
+    text { font-family:monospace; fill:var(--ink); stroke:none; }
+    .paper { fill:var(--paper); stroke:var(--ink); stroke-width:1.6 }
+    .line { stroke:var(--blue); stroke-width:1.2 }
+    .fine { stroke:var(--tick); stroke-width:1 }
+  </style>
+  <defs>
+    <pattern id="grid" width="17" height="17" patternUnits="userSpaceOnUse">
+      <circle cx="8.5" cy="8.5" r=".8" fill="var(--tick)"/>
+    </pattern>
+    <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse">
+      <path d="M1 0V4" stroke="var(--blue)" stroke-width="1.25"/>
+    </pattern>
+    <pattern id="shade" width="3" height="3" patternUnits="userSpaceOnUse">
+      <path d="M1 0V3" stroke="var(--ink)" stroke-width="1.9"/>
+    </pattern>
+    <path id="cross" d="M-6 0H6M0 -6V6"/>
+    <path id="page" d="M0 0H196V244H0Z"/>
+    <g id="record">
+      <rect width="27" height="15" fill="var(--tint)" stroke="var(--blue)" stroke-width=".95"/>
+      <path d="M3 4H9M3 8H23M3 11H17" class="line"/>
+    </g>
+    <g id="row">
+      <use href="#record"/><use href="#record" x="31"/><use href="#record" x="62"/>
+      <use href="#record" x="93"/><use href="#record" x="124"/><use href="#record" x="155"/>
+    </g>
+    <g id="group">
+      <use href="#row"/><use href="#row" y="18"/><use href="#row" y="36"/><use href="#row" y="54"/>
+    </g>
+    <g id="traces" stroke="var(--reverse)" stroke-width="1.1">
+      <path d="M-36 -39V-52L-61 -77V-93M-30 -39V-56L-53 -79V-103M-24 -39V-60L-45 -81V-90M-18 -39V-63L-35 -80V-105M-12 -39V-70L-26 -84V-97M-6 -39V-58M0 -39V-102M6 -39V-74L15 -83V-95M12 -39V-62L27 -77V-105M18 -39V-59L36 -77V-87M24 -39V-55L45 -76V-103M30 -39V-51L54 -75V-95M36 -39V-48L64 -76V-105"/>
+      <g fill="var(--reverse)">
+        <circle cx="-61" cy="-93" r="2"/><circle cx="-53" cy="-103" r="2"/><circle cx="-45" cy="-90" r="2"/>
+        <circle cx="-35" cy="-105" r="2"/><circle cx="-26" cy="-97" r="2"/><circle cx="-6" cy="-58" r="2"/>
+        <circle cy="-102" r="2"/><circle cx="15" cy="-95" r="2"/><circle cx="27" cy="-105" r="2"/>
+        <circle cx="36" cy="-87" r="2"/><circle cx="45" cy="-103" r="2"/><circle cx="54" cy="-95" r="2"/><circle cx="64" cy="-105" r="2"/>
+      </g>
+    </g>
+    <g id="board" transform="matrix(.92 .44 -.92 .44 292 237)">
+      <rect x="-110" y="-110" width="220" height="220" stroke="var(--ink)" stroke-width="2" fill="var(--blue)"/>
+      <rect x="-106" y="-106" width="212" height="212" stroke="var(--reverse)" stroke-width="1"/>
+      <use href="#traces"/><use href="#traces" transform="rotate(90)"/><use href="#traces" transform="rotate(180)"/><use href="#traces" transform="rotate(270)"/>
+      <rect x="-41" y="-41" width="82" height="82" fill="var(--blue)" stroke="var(--reverse)" stroke-width="2"/>
+      <rect x="-35" y="-35" width="70" height="70" fill="var(--reverse)"/>
+      <path d="M-84 -95h-10v10M84 -95h10v10M-84 95h-10v-10M84 95h10v-10" stroke="var(--reverse)" stroke-width="3"/>
+      <path transform="translate(-32 -32)" d="M6 54L28 10H36L41 20H32L15 54Z M35 26H44L58 54H49L44 44H27L31 36H40Z" fill="var(--blue)"/>
+    </g>
+  </defs>
+
+  <path fill="url(#grid)" d="M26 8H573V482H26Z" opacity=".42"/>
+  <g class="fine">
+    <use href="#cross" x="42.5" y="25.5"/><use href="#cross" x="552.5" y="25.5"/>
+    <use href="#cross" x="42.5" y="467.5"/><use href="#cross" x="552.5" y="467.5"/>
+    <path stroke-dasharray="4 5" d="M89.6 237V395M494.4 237V389M314 13V355M90 119V360M494 98V355M292 22V461"/>
+    <path opacity=".6" d="M59 354L292 465 527 353M57 371L292 259 530 373M292 447V483"/>
+  </g>
+
+  <!-- 6 columns × 13 rows, one tile for each record in the sample bundle. -->
+  <g transform="matrix(.92 .44 -.92 .44 314 266)">
+    <use href="#page" y="0" transform="translate(9 9)" fill="url(#shade)" stroke="var(--ink)"/>
+    <use href="#page" class="paper"/>
+    <use href="#group" x="7" y="7"/><use href="#group" x="7" y="79"/><use href="#group" x="7" y="151"/><use href="#row" x="7" y="223"/>
+    <path fill="var(--blue)" d="M131 115h27v15h-27zM38 169h27v15h-27zM100 205h27v15h-27z"/>
+    <path stroke="var(--reverse)" stroke-width="2" d="M135 120h9m-9 5h18M42 174h9m-9 5h18M104 210h9m-9 5h18"/>
+  </g>
+  <path class="fine" stroke-dasharray="4 4" d="M270 201V461M292 250V434M138 256V326M448 251V333"/>
+
+  <!-- Inference layer. -->
+  <path d="M89.6 237L292 333.8 494.4 237V255L292 351.8 89.6 255Z" fill="var(--paper)" stroke="var(--ink)"/>
+  <path d="M89.6 237L292 333.8 494.4 237V255L292 351.8 89.6 255Z" fill="url(#hatch)"/>
+  <path d="M292 333.8L494.4 237V255L292 351.8Z" fill="url(#shade)"/>
+  <path d="M89.6 243L292 339.8 494.4 243M89.6 249L292 345.8 494.4 249" stroke="var(--ink)"/>
+  <use href="#board"/>
+  <path stroke="var(--tick)" stroke-dasharray="3 4" d="M90 119V237M494 98V237M270 204V312M182 170V242M380 162V200"/>
+
+  <!-- Discharge report. -->
+  <g transform="matrix(.92 .44 -.92 .44 314 12)">
+    <g class="paper">
+      <use href="#page" x="17" y="17"/><use href="#page" x="13" y="13"/>
+      <use href="#page" x="9" y="9"/><use href="#page" x="5" y="5"/><use href="#page"/>
+    </g>
+    <path d="M23 13V39M10 26H36" stroke="var(--blue)" stroke-width="9"/>
+    <text x="46" y="25" font-size="12" font-weight="bold">BILET DE EXTERNARE</text>
+    <path class="line" d="M46 32H151M46 36H114M11 46H185M11 49H185"/>
+    <path fill="url(#shade)" d="M12 58H53V82H12ZM127 181H184V207H127Z"/>
+    <path class="line" d="M61 60H133M61 66H170M61 72H137M61 78H95M120 78H184M11 93H122M11 98H180M11 103H161M11 108H96M11 125H173M11 130H182M11 135H145M11 140H88M11 153H174M11 158H182M11 163H145M11 168H115M11 180H99M11 185H114M11 190H70M11 195H114M11 207H83M11 213H106M11 219H71"/>
+    <path fill="var(--tint)" stroke="var(--blue)" d="M10 111H159V121H10Z"/>
+    <text x="13" y="119" font-size="8" font-weight="bold">I10  HIPERTENSIUNE ARTERIALĂ</text>
+    <path class="fine" d="M10 228H185M122 219H184"/>
+    <path stroke="var(--blue)" stroke-width="1.7" d="M130 221q26 -28 11 -3t10 -7q-10 23 9 2l-3 8 10 -6 9 1"/>
+  </g>
+  <g class="line">
+    <path d="M409 99H472L505 56H558M152 244H103L70 211H28M404 376H466L496 406H565"/>
+    <g fill="var(--paper)" stroke-width="2">
+      <circle cx="409" cy="99" r="4"/><circle cx="152" cy="244" r="4"/><circle cx="404" cy="376" r="4"/>
+    </g>
+  </g>
+  <g font-size="15" letter-spacing="1">
+    <text x="516" y="49">PDF</text><text x="32" y="203">AI</text><text x="497" y="398">FHIR R4</text>
+  </g>
+</svg>
