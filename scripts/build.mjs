@@ -115,6 +115,7 @@ for (const dir of ['css', 'js'])
 // the two large terrain PNGs are sources: the site loads their WebP versions
 for (const dir of ['fonts', 'assets', 'vendor'])
   cpSync(join(ROOT, dir), join(OUT, dir), { recursive: true, filter: f => !/retezat-\w+\.png$/.test(f) });
+cpSync(join(ROOT, 'favicon.ico'), join(OUT, 'favicon.ico'));
 // llms.txt, robots.txt and the IndexNow key (scripts/indexnow.sh)
 for (const f of readdirSync(ROOT).filter(f => f.endsWith('.txt'))) cpSync(join(ROOT, f), join(OUT, f));
 
