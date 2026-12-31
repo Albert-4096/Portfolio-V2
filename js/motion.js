@@ -2,7 +2,7 @@
    Crafted moments on top of the CSS entrances and reveals.
      anime.js  · the mark draws itself (once per session)
      Motion    · buttons press on a spring
-               · the bars of the turnover chart follow the scroll
+               · the line through the old VAT rate follows the scroll
    js/block.js moves the green block between its places on the home page.
 
    Both libraries ship as one tree-shaken file, /vendor/motion-kit.min.js
@@ -23,20 +23,17 @@ if (motionOK) {
   const giveUp = () => hold.forEach(h => h.restore());
   const deadline = setTimeout(giveUp, ENTRANCE_BUDGET);
   const kit = import('/vendor/motion-kit.min.js');
-  kit.then(k => { springButtons(k); growBars(k); });
+  kit.then(k => { springButtons(k); crossOut(k); });
   kit.then(k => {
     clearTimeout(deadline);
     hold.forEach(h => h.play(k));
   }, () => { clearTimeout(deadline); giveUp(); });
 }
 
-/* ── The bars grow while they arrive, one year after the other ── */
-function growBars({ mapValue, motionValue, scroll, styleEffect }) {
-  const box = document.querySelector('.bars');
-  if (!box) return;
-  const seen = motionValue(0);
-  [...box.querySelectorAll('i')].forEach((bar, i) => styleEffect(bar, { scaleY: mapValue(seen, [i * 0.05, 0.4 + i * 0.05], [0, 1]) }));
-  scroll(p => seen.set(p), { target: box, offset: ['start 95%', 'end 85%'] });
+/* ── The old rate is crossed out while the two of them come up ── */
+function crossOut({ scroll }) {
+  const old = document.querySelector('.rates del');
+  if (old) scroll(p => old.style.setProperty('--crossed', p), { target: old, offset: ['end 95%', 'center 55%'] });
 }
 
 /* A held element: blanked now, played once the kit lands, or restored as-is if it doesn't in time */

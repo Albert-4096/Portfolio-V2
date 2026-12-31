@@ -101,17 +101,3 @@ document.querySelectorAll('[data-copy]').forEach(btn => {
     btn.t = setTimeout(() => { btn.innerHTML = orig; if (status) status.textContent = ''; }, 1600);
   });
 });
-
-/* ─── The turnover chart: a year under the pointer shows its figure ── */
-const bars = document.querySelector('.bars');
-if (bars) {
-  const n = document.querySelector('[data-n]'), y = document.querySelector('[data-y]');
-  const lang = document.documentElement.lang === 'ro' ? 'ro' : 'en';
-  const show = li => {
-    bars.querySelector('.is-on').classList.remove('is-on');
-    li.classList.add('is-on');
-    n.textContent = li.dataset[lang]; y.textContent = li.dataset.year;
-  };
-  bars.querySelectorAll('li').forEach(li => li.addEventListener('pointerenter', () => show(li)));
-  bars.addEventListener('pointerleave', () => show(bars.lastElementChild));
-}

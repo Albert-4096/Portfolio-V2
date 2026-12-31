@@ -175,17 +175,13 @@ html[lang="ro"] .hero h1 { font-size: clamp(2.5rem, 11.8vw, 6rem); }
 
 @media (max-width: 899px) { .figure__what { display: block; margin: 0.75rem 0 0; } }
 
-/* Firmat: twelve years on the twelve columns */
-.figures { display: flex; flex-direction: column; min-height: 100svh; padding: 2.5rem var(--gutter) 1.25rem; }
+/* Firmat and legi: one figure from each, and the line that crosses out the old rate */
+.figures { display: flex; flex-direction: column; min-height: 100svh; padding: 2.5rem var(--gutter) 1.75rem; }
 .figures .figure { margin-top: auto; padding-top: var(--s4); }
-.bars { list-style: none; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: end; gap: 0.25rem; height: 42svh; margin: 1.25rem 0 0; padding: 0; }
-@media (min-width: 900px) { .bars { gap: var(--gap); } }
-.bars li { display: flex; flex-direction: column; justify-content: flex-end; height: 100%; }
-.bars i { height: calc(var(--v) * (100% - 2rem)); background: var(--text); transform-origin: 50% 100%; transition: background-color 200ms; }
-.bars span { height: 2rem; padding-top: 0.4rem; font-size: var(--fs-small); line-height: 1.5; font-variant-numeric: tabular-nums; }
-.bars .is-on i { background: #fff; box-shadow: inset 0 0 0 2px var(--text); }
-.bars .is-on span { font-weight: 600; }
-@media (max-width: 899px) { .bars li:nth-child(-n + 11) span { visibility: hidden; } .bars li:is(:first-child, .is-on) span { visibility: visible; } .bars span { white-space: nowrap; } .bars li:nth-child(n + 10) span { align-self: flex-end; } }
+.rates { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); margin-top: clamp(1.5rem, 5svh, 4rem); }
+.rates p { margin: 0; font-size: var(--fs-small); line-height: 1.35; }
+.rates :is(del, ins) { position: relative; display: block; width: fit-content; margin: 0 0 1.25rem -0.05em; font-size: min(24.5vw, 48svh); font-weight: 600; line-height: 0.74; letter-spacing: -0.075em; text-decoration: none; }
+.rates del::after { content: ''; position: absolute; inset: 46% -0.02em auto 0; height: 0.085em; background: var(--text); transform: scaleX(var(--crossed, 1)); transform-origin: 0 50%; }
 
 /* The evidence engine: a question, a wall of pages, one line, one answer */
 .find, .convert { padding: var(--s5) var(--gutter) 0; }
