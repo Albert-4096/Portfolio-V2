@@ -94,6 +94,7 @@ document.querySelectorAll('[data-copy]').forEach(btn => {
   const status = document.getElementById('copy-status');
   btn.addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(btn.dataset.copy); } catch { return; }
+    window.umami?.track('contact', { via: 'copy' });
     const orig = btn.innerHTML;
     btn.textContent = btn.dataset.copied;
     if (status) status.textContent = btn.dataset.statusText;
