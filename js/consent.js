@@ -3,7 +3,7 @@
    It sets one cookie, the one that remembers the choice. */
 (function () {
   const COOKIE = 'cookie_consent';
-  const VERSION = 1; // bump when the policy changes: old choices get re-prompted
+  const VERSION = 2; // bump when the policy changes: old choices get re-prompted
   const MAX_AGE_DAYS = 182;
   const ID = 'd1cc2d72-388b-4550-8c39-772046a13e23';
   const ORIGIN = 'https://analytics.alberyt.xyz';
@@ -13,8 +13,8 @@
     <h2 id="consent-title" class="consent__title">${T('Can I count your visit?', 'Îmi permiteți să număr vizita?')}</h2>
     <p id="consent-text" class="consent__text">
       ${T(
-        "Optional self-hosted analytics, including recordings of about 15% of visits (up to 5 min, form fields masked). Nothing loads unless you allow it.",
-        'Statistici opționale pe serverul meu, cu înregistrări pentru circa 15% din vizite (max. 5 min, câmpurile ascunse). Nimic nu se încarcă fără acordul dumneavoastră.'
+        "Optional self-hosted analytics: pages, link clicks and recordings of about 15% of visits (up to 5 min, form fields masked). Nothing loads unless you allow it.",
+        'Statistici opționale pe serverul meu: pagini, clicuri pe linkuri și înregistrări pentru circa 15% din vizite (max. 5 min, câmpurile ascunse). Nimic nu se încarcă fără acordul dumneavoastră.'
       )}
       <a href="${document.documentElement.lang === 'ro' ? '/ro/privacy.html' : '/privacy.html'}">${T('Details', 'Detalii')}</a>
     </p>
@@ -53,12 +53,14 @@
       document.head.appendChild(s);
     };
     add('analytics-script', ORIGIN + '/script.js', {});
+    add('analytics-actions', '/js/actions.js', {}); // clicks and reading depth, sent through script.js
     add('analytics-recorder', ORIGIN + '/recorder.js', {
       'data-sample-rate': '0.15', 'data-mask-level': 'moderate', 'data-max-duration': '300000',
     });
   }
   function unloadAnalytics() {
     document.getElementById('analytics-script')?.remove();
+    document.getElementById('analytics-actions')?.remove();
     document.getElementById('analytics-recorder')?.remove();
     try { localStorage.setItem('umami.disabled', '1'); } catch {}
   }
