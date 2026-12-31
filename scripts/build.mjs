@@ -98,7 +98,7 @@ ${alternates}
 </head>
 <body${home ? ' class="home"' : ''}>
 
-${body}
+${home ? body.toString().replace('@ehds', read('partials/ehds.svg')) : body}
 <script src="/js/consent.js" defer></script>
 <script src="/js/main.js" defer></script>${home ? `
 <script type="module" src="/js/motion.js"></script>` : ''}

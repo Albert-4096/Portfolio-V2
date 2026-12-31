@@ -222,13 +222,22 @@ html[data-lang="en"] [data-i18n="ro"], html[data-lang="ro"] [data-i18n="en"] { d
 .cta-link:hover, .work-head a:hover { color: var(--accent); text-decoration: none; }
 .cta-link:hover svg { transform: translateY(3px); }
 .drawing { display: block; max-width: 35rem; margin-inline: auto; }
-.drawing img { display: block; width: 100%; height: auto; }
+.diagram, .diagram svg { display: block; width: 100%; height: auto; }
+.diagram { --ink: #163e61; --blue: #145993; --tint: #dce7f1; --tick: #789cba; }
+@media (prefers-color-scheme: dark) {
+  .diagram { --ink: #b6cde2; --blue: #8fb8de; --tint: #1e3346; --tick: #537494; }
+}
+.diagram svg { pointer-events: none; }
+.diagram text { font-family: var(--mono); fill: var(--ink); stroke: none; }
+.diagram .paper { fill: var(--bg); stroke: var(--ink); stroke-width: 1.6; }
+.diagram .line { stroke: var(--blue); stroke-width: 1.2; }
+.diagram .fine { stroke: var(--tick); stroke-width: 1; }
 .caption { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.25rem 0.875rem; font: 500 0.8125rem/1.6 var(--mono); margin-top: 1.25rem; }
 .caption span { display: inline-flex; gap: 0.5rem; align-items: center; color: var(--text-2); font-weight: 400; }
 .drawing:hover { text-decoration: none; }
 .drawing:hover .caption span { color: var(--accent); }
 .caption svg { transition: transform var(--dur-ui) var(--ease-out); }
-.drawing:hover svg { transform: translateX(4px); }
+.drawing:hover .caption svg { transform: translateX(4px); }
 @media (min-width: 800px) {
   .hero { grid-template-columns: 1fr 1fr; gap: 2%; }
   .hero h1 { font-size: min(5.8vw, 4.75rem); }

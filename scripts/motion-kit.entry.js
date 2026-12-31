@@ -1,3 +1,3 @@
-// Bundle only the wordmark movement and button presses used by js/motion.js.
+// Tree-shaken dependencies for the wordmark, EHDS diagram and button presses.
 export { animate } from 'animejs';
-export { animateMini, press, spring } from 'motion';
+export { animateMini, press, spring, springValue, frame } from 'motion';
