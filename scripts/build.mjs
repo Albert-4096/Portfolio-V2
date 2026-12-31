@@ -4,7 +4,7 @@
 import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { parse } from 'node-html-parser';
-import { transformSync } from 'esbuild';
+import { buildSync, transformSync } from 'esbuild';
 import { MODIFIED, ORIGIN, PAGES, jsonld } from './site.mjs';
 
 const ROOT = join(import.meta.dirname, '..'), OUT = join(ROOT, 'dist');
@@ -13,6 +13,8 @@ const read = f => readFileSync(join(ROOT, f), 'utf8');
 const write = (f, s) => { mkdirSync(dirname(join(OUT, f)), { recursive: true }); writeFileSync(join(OUT, f), s); };
 const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const text = el => el.textContent.replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
+const exhibit = read('partials/exhibit.svg')
+  .replace('@firmat', read('partials/firmat.svg')).replace('@clipa', read('partials/clipa.svg'));
 const header = read('partials/header.html'), footer = read('partials/footer.html');
 
 rmSync(OUT, { recursive: true, force: true });
@@ -67,7 +69,7 @@ function build(name, lang) {
   <meta property="og:url" content="${url}">
   <meta property="og:type" content="${home ? 'profile' : 'website'}">
   <meta property="og:site_name" content="alberyt.xyz">
-  <meta property="og:image" content="${ORIGIN}/assets/og.jpg">
+  <meta property="og:image" content="${ORIGIN}/assets/og.jpg?v=3">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="${lang === 'ro' ? 'alberyt.xyz: Construiesc și operez sisteme AI pentru companii, cu schema EHDS-Service.' : "alberyt.xyz: I build and run AI systems for companies, with the EHDS-Service diagram."}">
@@ -88,9 +90,9 @@ function build(name, lang) {
 ${alternates}
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fafaf8">
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101418">
-  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=2">
-  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101613">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=3">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=3">
   <link rel="preload" href="/fonts/geist-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/geist-ro-variable.woff2" as="font" type="font/woff2" crossorigin>
   ${home ? `<script>/cookie_consent=/.test(document.cookie)||navigator.doNotTrack==='1'||document.documentElement.classList.add('consent-open')</script>
@@ -98,7 +100,8 @@ ${alternates}
 </head>
 <body${home ? ' class="home"' : ''}>
 
-${home ? body.toString().replace('@ehds', read('partials/ehds.svg')) : body}
+${home ? body.toString().replace('@exhibit', exhibit) : body}
+<script type="module" src="/js/shaders.js"></script>
 <script src="/js/consent.js" defer></script>
 <script src="/js/main.js" defer></script>${home ? `
 <script type="module" src="/js/motion.js"></script>` : ''}
@@ -112,6 +115,10 @@ for (const name in PAGES) for (const lang of LANGS) build(name, lang);
 for (const dir of ['css', 'js'])
   for (const f of readdirSync(join(ROOT, dir)))
     write(`${dir}/${f}`, transformSync(read(`${dir}/${f}`), { loader: dir, minify: true, target: 'es2022', legalComments: 'none' }).code);
+buildSync({ entryPoints: ['scripts/shaders.entry.js'], outfile: join(OUT, 'js/shaders.js'),
+  bundle: true, format: 'esm', minify: true, target: 'es2022' });
+for (const file of ['LICENSE', 'NOTICE'])
+  write('vendor/paper-' + file + '.txt', read('node_modules/@paper-design/shaders/' + file));
 for (const dir of ['fonts', 'assets', 'vendor'])
   cpSync(join(ROOT, dir), join(OUT, dir), { recursive: true });
 cpSync(join(ROOT, 'favicon.ico'), join(OUT, 'favicon.ico'));

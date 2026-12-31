@@ -1,17 +1,14 @@
 <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 490" fill="none" stroke-linejoin="round">
   <defs>
-    <pattern id="grid" width="17" height="17" patternUnits="userSpaceOnUse">
-      <circle cx="8.5" cy="8.5" r=".8" fill="var(--tick)"/>
-    </pattern>
     <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse">
-      <path d="M1 0V4" stroke="var(--blue)" stroke-width="1.25"/>
+      <path d="M1 0V4" stroke="var(--print)" stroke-width="1.25"/>
     </pattern>
     <pattern id="shade" width="3" height="3" patternUnits="userSpaceOnUse">
       <path d="M1 0V3" stroke="var(--ink)" stroke-width="1.9"/>
     </pattern>
     <linearGradient id="beam" x1="0" x2="0" y1="0" y2="1">
-      <stop stop-color="var(--blue)" stop-opacity="0"/>
-      <stop offset="1" stop-color="var(--blue)" stop-opacity=".36"/>
+      <stop stop-color="var(--print)" stop-opacity="0"/>
+      <stop offset="1" stop-color="var(--print)" stop-opacity=".36"/>
     </linearGradient>
     <clipPath id="bounds"><use href="#sheet"/></clipPath>
     <mask id="output" fill="white">
@@ -20,13 +17,13 @@
     </mask>
     <g id="scanner">
       <path d="M0 -46H196V0H0Z" fill="url(#beam)"/>
-      <path d="M0 0H196" stroke="var(--blue)" stroke-width="3"/>
+      <path d="M0 0H196" stroke="var(--print)" stroke-width="3"/>
     </g>
     <path id="cross" d="M-6 0H6M0 -6V6"/>
     <path id="sheet" d="M0 0H196V244H0Z"/>
     <g id="record">
-      <rect width="27" height="15" fill="var(--tint)" stroke="var(--blue)" stroke-width=".95"/>
-      <path d="M3 4H9M3 8H23M3 11H17" stroke="var(--blue)" stroke-width="1.2"/>
+      <rect width="27" height="15" fill="var(--tint)" stroke="var(--print)" stroke-width=".95"/>
+      <path d="M3 4H9M3 8H23M3 11H17" stroke="var(--print)" stroke-width="1.2"/>
     </g>
     <g id="row">
       <use href="#record"/><use href="#record" x="31"/><use href="#record" x="62"/>
@@ -51,20 +48,20 @@
     </g>
   </defs>
 
-  <path fill="url(#grid)" d="M26 8H573V482H26Z" opacity=".42"/>
-  <g class="fine">
+  <g class="fine corners">
     <use href="#cross" x="42.5" y="25.5"/><use href="#cross" x="552.5" y="25.5"/>
     <use href="#cross" x="42.5" y="467.5"/><use href="#cross" x="552.5" y="467.5"/>
     <path opacity=".6" d="M59 354L292 465 527 353M57 371L292 259 530 373M292 447V483"/>
   </g>
 
+  <g id="ehds">
   <!-- 6 columns × 13 rows, one tile for each record in the sample bundle. -->
   <use id="backing" href="#sheet" transform="matrix(.92 .44 -.92 .44 314 274)" fill="url(#shade)" stroke="var(--ink)"/>
   <g id="records" transform="matrix(.92 .44 -.92 .44 314 266)">
     <use href="#sheet" class="paper"/>
     <g mask="url(#output)">
       <use href="#group" x="7" y="7"/><use href="#group" x="7" y="79"/><use href="#group" x="7" y="151"/><use href="#row" x="7" y="223"/>
-      <path fill="var(--blue)" d="M131 115h27v15h-27zM38 169h27v15h-27zM100 205h27v15h-27z"/>
+      <path fill="var(--print)" d="M131 115h27v15h-27zM38 169h27v15h-27zM100 205h27v15h-27z"/>
       <path stroke="var(--bg)" stroke-width="2" d="M135 120h9m-9 5h18M42 174h9m-9 5h18M104 210h9m-9 5h18"/>
     </g>
     <g clip-path="url(#bounds)"><use id="write" href="#scanner" opacity="0"/></g>
@@ -77,13 +74,13 @@
     <use href="#wall"/><rect width="220" height="18" fill="url(#shade)"/>
   </g>
   <g id="board" transform="matrix(.92 .44 -.92 .44 292 237)">
-    <rect x="-110" y="-110" width="220" height="220" stroke="var(--ink)" stroke-width="2" fill="var(--blue)"/>
+    <rect x="-110" y="-110" width="220" height="220" stroke="var(--ink)" stroke-width="2" fill="var(--print)"/>
     <rect x="-106" y="-106" width="212" height="212" stroke="var(--bg)" stroke-width="1"/>
     <use href="#traces"/><use href="#traces" transform="rotate(90)"/><use href="#traces" transform="rotate(180)"/><use href="#traces" transform="rotate(270)"/>
-    <rect x="-41" y="-41" width="82" height="82" fill="var(--blue)" stroke="var(--bg)" stroke-width="2"/>
+    <rect x="-41" y="-41" width="82" height="82" fill="var(--print)" stroke="var(--bg)" stroke-width="2"/>
     <rect x="-35" y="-35" width="70" height="70" fill="var(--bg)"/>
     <path d="M-84 -95h-10v10M84 -95h10v10M-84 95h-10v-10M84 95h10v-10" stroke="var(--bg)" stroke-width="3"/>
-    <path transform="translate(-32 -32)" d="M6 54L28 10H36L41 20H32L15 54Z M35 26H44L58 54H49L44 44H27L31 36H40Z" fill="var(--blue)"/>
+    <path transform="translate(-32 -32)" d="M6 54L28 10H36L41 20H32L15 54Z M35 26H44L58 54H49L44 44H27L31 36H40Z" fill="var(--print)"/>
     <rect id="pulse" x="-50" y="-50" width="100" height="100" fill="none" stroke="var(--bg)" stroke-width="3" opacity="0"/>
   </g>
   <path id="upper-guides" class="fine" stroke-dasharray="3 4" d="M90 119V248M494 98V226"/>
@@ -97,24 +94,27 @@
   </g>
   <g id="report" transform="matrix(.92 .44 -.92 .44 314 12)">
     <use href="#sheet" class="paper"/>
-    <path d="M23 13V39M10 26H36" stroke="var(--blue)" stroke-width="9"/>
+    <path d="M23 13V39M10 26H36" stroke="var(--print)" stroke-width="9"/>
     <text x="46" y="25" font-size="12" font-weight="bold">BILET DE EXTERNARE</text>
     <path class="line" d="M46 32H151M46 36H114M11 46H185M11 49H185"/>
     <path fill="url(#shade)" d="M12 58H53V82H12ZM127 181H184V207H127Z"/>
     <path class="line" d="M61 60H133M61 66H170M61 72H137M61 78H95M120 78H184M11 93H122M11 98H180M11 103H161M11 108H96M11 125H173M11 130H182M11 135H145M11 140H88M11 153H174M11 158H182M11 163H145M11 168H115M11 180H99M11 185H114M11 190H70M11 195H114M11 207H83M11 213H106M11 219H71"/>
-    <path fill="var(--tint)" stroke="var(--blue)" d="M10 111H159V121H10Z"/>
+    <path fill="var(--tint)" stroke="var(--print)" d="M10 111H159V121H10Z"/>
     <text x="13" y="119" font-size="8" font-weight="bold">I10  HIPERTENSIUNE ARTERIALĂ</text>
     <path class="fine" d="M10 228H185M122 219H184"/>
-    <path stroke="var(--blue)" stroke-width="1.7" d="M130 221q26 -28 11 -3t10 -7q-10 23 9 2l-3 8 10 -6 9 1"/>
+    <path stroke="var(--print)" stroke-width="1.7" d="M130 221q26 -28 11 -3t10 -7q-10 23 9 2l-3 8 10 -6 9 1"/>
     <g clip-path="url(#bounds)"><use id="scan" href="#scanner" opacity="0"/></g>
   </g>
   <g id="leaders" class="line">
     <path d="M409 99H472L505 56H558M152 244H103L70 211H28M404 376H466L496 406H565"/>
     <g fill="var(--bg)" stroke-width="2">
-      <circle cx="409" cy="99" r="4"/><circle cx="152" cy="244" r="4" fill="var(--blue)" stroke="var(--bg)"/><circle cx="404" cy="376" r="4"/>
+      <circle cx="409" cy="99" r="4"/><circle cx="152" cy="244" r="4" fill="var(--print)" stroke="var(--bg)"/><circle cx="404" cy="376" r="4"/>
     </g>
   </g>
   <g id="labels" font-size="15" letter-spacing="1">
     <text x="516" y="49">PDF</text><text x="32" y="203">AI</text><text x="497" y="398">FHIR R4</text>
   </g>
+  </g>
+  @firmat
+  @clipa
 </svg>

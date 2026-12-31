@@ -6,6 +6,7 @@
     "build": "node scripts/build.mjs"
   },
   "devDependencies": {
+    "@paper-design/shaders": "0.0.84",
     "esbuild": "^0.28.2",
     "node-html-parser": "^9.0.23"
   }

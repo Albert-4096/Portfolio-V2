@@ -24,7 +24,7 @@ Keep both languages, the static routes, search metadata, privacy controls and bo
 
 ## Brand Commitments
 
-Use the two-part A, paper and ink blue. The design references are Stripe Press for composition and Vercel's documentation for readable technical details. Avoid terrain, traveling cursors, repeated cards and rounded labels. Write in the first person.
+Use the two-part A, paper and deep forest green. The opening rotates between EHDS-Service, Firmat and Clipă. Keep the purple Warp shader in Contact and use Halftone Dots in the process section. The design references are Stripe Press for composition and Vercel's documentation for readable technical details. Avoid terrain, traveling cursors, repeated cards and rounded labels. Write in the first person.
 
 ## Evidence on Hand
 

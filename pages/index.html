@@ -1,5 +1,6 @@
 <main id="top" tabindex="-1">
-  <section class="hero container">
+  <section class="hero"><div class="container">
+    <div class="registration" aria-hidden="true"></div>
     <div class="hero-copy">
       <a class="byline" href="@about">
         <img src="/assets/albert-gabor.jpg" width="44" height="44" alt="">
@@ -13,11 +14,22 @@
         <a class="cta-link" href="#work"><span data-i18n="en">View work</span><span data-i18n="ro">Proiecte</span> <svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path d="M8 1v13m-5-5 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
       </div>
     </div>
-    <a class="drawing" href="#p-ehds">
-      <span class="diagram" role="img" data-aria-en="EHDS-Service extracts structured data from a hospital discharge report." data-aria-ro="EHDS-Service extrage date structurate dintr-un bilet de externare.">@ehds</span>
-      <span class="caption">EHDS-Service <span>1 PDF <svg aria-hidden="true" viewBox="0 0 20 12" width="20" height="12"><path d="M1 6h17m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg> <span data-i18n="en">78 records</span><span data-i18n="ro">78 de înregistrări</span></span></span>
-    </a>
-  </section>
+    <div class="exhibit" role="group" data-aria-en="Featured projects" data-aria-ro="Proiecte în prim-plan">
+      <a class="drawing" href="#p-ehds" aria-labelledby="featured-caption">
+        <span class="diagram">@exhibit</span>
+        <span class="caption" id="featured-caption">
+          <span data-target="#p-ehds">EHDS-Service <span>1 PDF → <span data-i18n="en">78 records</span><span data-i18n="ro">78 de înregistrări</span></span></span>
+          <span data-target="#p-firmat" hidden>Firmat <span>Hidroelectrica · 2014–25</span></span>
+          <span data-target="https://clipa.alberyt.xyz/" hidden>Clipă <span>16:9 → 9:16 <span data-i18n="en">clips</span><span data-i18n="ro">cu subtitrări</span></span></span>
+        </span>
+      </a>
+      <div class="controls" hidden>
+        <button type="button" class="prev" data-aria-en="Previous project" data-aria-ro="Proiectul anterior"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M17 10H3m6-6-6 6 6 6"/></svg></button>
+        <button type="button" class="pause" aria-pressed="false" data-aria-en="Pause motion" data-aria-ro="Puneți mișcarea pe pauză"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M7 4v12m6-12v12"/><path d="M6 4v12l10-6Z"/></svg></button>
+        <button type="button" class="next" data-aria-en="Next project" data-aria-ro="Proiectul următor"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M3 10H17m-6-6 6 6-6 6"/></svg></button>
+      </div>
+    </div>
+  </div></section>
 
   <section id="work" class="section" aria-labelledby="work-h"><div class="container">
     <header class="work-head">
@@ -115,6 +127,7 @@
   <section id="process" class="section" aria-labelledby="process-h"><div class="container split">
     <header class="rail"><div class="rail__in">
       <h2 id="process-h"><span data-i18n="en">How a project runs</span><span data-i18n="ro">Cum decurge un proiect</span></h2>
+      <div data-effect="dots" aria-hidden="true"></div>
     </div></header>
     <ol class="steps">
       <li><h3><span data-i18n="en">A 20-minute call</span><span data-i18n="ro">O discuție de 20 de minute</span></h3><p><span data-i18n="en">You tell me about the problem and who loses time to it.</span><span data-i18n="ro">Îmi povestiți despre problemă și despre cine pierde timp cu ea.</span></p></li>
@@ -124,7 +137,9 @@
   </div></section>
 
   <!-- ── Contact ──────────────────────────────────────── -->
-  <section id="contact" class="section" aria-labelledby="contact-h"><div class="container split">
+  <section id="contact" class="section" aria-labelledby="contact-h">
+    <div data-effect="warp" aria-hidden="true"></div>
+    <div class="container split">
     <header class="rail"><div class="rail__in">
       <h2 id="contact-h"><span data-i18n="en">What takes up your team’s time?</span><span data-i18n="ro">Ce îi consumă timpul echipei?</span></h2>
       <p class="rail__note"><span data-i18n="en">I'm in Timișoara and happy to meet in person.</span><span data-i18n="ro">Sunt în Timișoara, așa că ne putem întâlni și în persoană.</span></p>

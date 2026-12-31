@@ -1,0 +1,32 @@
+<g id="firmat" display="none">
+  <defs>
+    <pattern id="ledger" width="44" height="14" patternUnits="userSpaceOnUse">
+      <rect width="44" height="14" class="fine"/>
+      <path d="M4 5H23M4 9H13M30 5H39" class="line"/>
+    </pattern>
+    <pattern id="finance-grid" width="26" height="25" patternUnits="userSpaceOnUse">
+      <path d="M0 25V0H26" class="fine"/>
+    </pattern>
+  </defs>
+  <!-- Annual statements, index and turnover. The long axis points along -Y. -->
+  <g data-plane="-80 171 129 across">
+    <rect x="-1" y="6" width="343" height="160" fill="url(#shade)" stroke="var(--ink)"/>
+    <rect width="342" height="160" class="paper"/>
+    <rect x="14" y="27" width="310" height="121" fill="url(#ledger)"/>
+    <path d="M14 12H107M14 18H65M246 15H323" stroke="var(--print)" stroke-width="3"/>
+  </g>
+  <g data-plane="-80 171 66 front"><rect width="160" height="18" class="paper"/><rect width="160" height="18" fill="url(#hatch)"/></g>
+  <g data-plane="80 171 66 side"><rect width="342" height="18" fill="var(--print)"/><path d="M4 6H336M4 12H336" stroke="var(--tint)"/></g>
+  <g data-plane="-80 171 66 across">
+    <rect width="342" height="160" class="paper"/>
+    <rect x="15" y="5" width="312" height="150" fill="url(#finance-grid)" stroke="var(--tick)"/>
+    <path d="M15 120H327M15 123H327" class="line"/>
+    <g font-size="16"><text x="22" y="144">2014</text><text x="147" y="144">2020</text><text x="278" y="144">2025</text></g>
+  </g>
+  <g id="columns"></g>
+  <g class="annotations" font-size="15" letter-spacing="1">
+    <path class="line" d="M347 81 383 38H498M136 307H95L67 286H25"/>
+    <circle cx="347" cy="81" r="4" class="paper"/><circle cx="136" cy="307" r="4" class="paper"/>
+    <text x="402" y="31">2023</text><text x="27" y="278">2014</text>
+  </g>
+</g>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 100" preserveAspectRatio="none">
+  <path d="M0 52C340 168 906 -54 1440 46V100H0Z"/>
+  <g fill="none" stroke="black">
+    <path d="M0 48C340 163 906 -57 1440 43" opacity=".8"/>
+    <path d="M0 42C340 156 906 -60 1440 40" opacity=".6"/>
+    <path d="M0 34C340 147 906 -63 1440 37" opacity=".4"/>
+    <path d="M0 24C340 136 906 -66 1440 34" opacity=".2"/>
+  </g>
+</svg>

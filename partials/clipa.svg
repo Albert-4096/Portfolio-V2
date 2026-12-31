@@ -1,0 +1,51 @@
+<g id="clipa" display="none">
+  <defs>
+    <g id="waveform" stroke="currentColor" stroke-width="2">
+      <path d="M0 -3V3M4 -7V7M8 -5V5M12 -14V14M16 -10V10M20 -7V7M24 -12V12M28 -8V8M32 -3V3M36 -6V6M40 -11V11M44 -18V18M48 -13V13M52 -8V8M56 -3V3M60 -2V2"/>
+    </g>
+    <g id="mic" stroke="var(--ink)" stroke-width="2">
+      <path d="M-31 -5V5a31 31 0 0 0 62 0V-5M0 36V55M-21 56H21" stroke-width="5"/>
+      <rect x="-21" y="-55" width="42" height="82" rx="21" fill="var(--bg)"/>
+      <rect x="-16" y="-50" width="32" height="72" rx="16" fill="url(#hatch)"/>
+      <path d="M-21 -31H21M-21 -22H21M-21 -13H21M-21 -4H21M-20 5H20M0 -54V26" stroke-width="3"/>
+      <path d="M-32 -11V6M32 -11V6" stroke-width="8"/>
+    </g>
+    <pattern id="timeline" width="14" height="12" patternUnits="userSpaceOnUse">
+      <path d="M1 0V9M8 0V5" class="line"/>
+    </pattern>
+  </defs>
+  <g data-plane="-142 -114 116">
+    <rect x="6" y="7" width="277" height="220" fill="url(#shade)" stroke="var(--ink)"/>
+    <rect width="277" height="220" class="paper"/>
+    <rect width="258" height="12" x="10" y="75" fill="url(#timeline)"/>
+    <rect x="10" y="90" width="257" height="43" fill="var(--tint)" stroke="var(--print)"/>
+    <g transform="translate(15 112)"><use href="#waveform"/><use href="#waveform" x="62"/><use href="#waveform" x="124"/><use href="#waveform" x="186"/></g>
+    <path fill="var(--print)" d="M10 139H83V171H10ZM88 139H204V171H88ZM209 139H267V171H209Z"/>
+    <path d="M17 149H64M17 155H50M95 149H139M95 155H166M217 149H241M217 155H251" stroke="var(--bg)" stroke-width="2"/>
+    <path class="line" d="M10 189H267M10 194H267M10 201H73"/>
+    <g id="playhead" transform="translate(100 0)"><path d="M0 76V207" stroke="var(--ink)" stroke-width="3"/><path fill="var(--ink)" d="M-7 69H7V80L0 87 -7 80Z"/></g>
+  </g>
+  <g data-plane="-203 -30 -105 front">
+    <rect x="-9" y="5" width="286" height="169" fill="url(#shade)" stroke="var(--ink)"/>
+    <rect width="286" height="169" class="paper"/>
+    <rect x="5" y="5" width="276" height="159" fill="var(--tint)" stroke="var(--ink)"/>
+    <g transform="translate(143 74)"><use href="#mic"/><use href="#waveform" x="-119"/><use href="#waveform" x="59"/></g>
+    <path d="M102 13V136H184V13Z" stroke="var(--print)" stroke-width="1.6" stroke-dasharray="4 4"/>
+    <path d="M16 141V155L28 148Z" fill="var(--ink)"/>
+    <path d="M37 148H264" stroke="var(--ink)" stroke-width="2"/>
+    <circle cx="117" cy="148" r="4" fill="var(--ink)"/>
+  </g>
+  <g data-plane="85 -9 -103 front">
+    <rect x="-9" y="5" width="117" height="208" fill="url(#shade)" stroke="var(--ink)"/>
+    <rect width="117" height="208" class="paper"/>
+    <rect x="5" y="5" width="107" height="198" fill="var(--print)" stroke="var(--ink)"/>
+    <use href="#mic" transform="translate(58 87) scale(.96)" style="--ink:var(--tint);--bg:var(--print)"/>
+    <path d="M19 157H98M28 169H89M41 190H77" stroke="var(--bg)" stroke-width="5"/>
+    <path d="M14 36V16H34M83 16H103V36M14 173V193H32M85 193H103V173" stroke="var(--tint)" stroke-width="2"/>
+  </g>
+  <g class="annotations" font-size="15" letter-spacing="1">
+    <path class="line" d="M182 127H89L60 98H26M465 271H509L539 241H576"/>
+    <circle cx="182" cy="127" r="4" class="paper"/><circle cx="465" cy="271" r="4" class="paper"/>
+    <text x="26" y="90">16:9</text><text x="534" y="233">9:16</text>
+  </g>
+</g>

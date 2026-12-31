@@ -109,7 +109,7 @@ export function jsonld(name, lang, { faq, items }) {
     '@type': name === 'home' ? 'ProfilePage' : page.type || 'WebPage',
     '@id': url + '#page', url, name: p.title, description: p.desc, inLanguage: lang, dateModified: MODIFIED,
     isPartOf: { '@id': SITE }, about: { '@id': PERSON },
-    primaryImageOfPage: ORIGIN + '/assets/og.jpg',
+    primaryImageOfPage: ORIGIN + '/assets/og.jpg?v=3',
   };
   const graph = [web, site, person];
   if (name === 'home') web.mainEntity = { '@id': PERSON };
