@@ -204,6 +204,7 @@ html[data-lang="en"] [data-i18n="ro"], html[data-lang="ro"] [data-i18n="en"] { d
 
 /* ─── The stage (js/stage.js) ─────────────────────────── */
 /* Everything in the scene is a drawing (role="img"). It keeps its own light colours on the dark ground. */
+.show { overflow-x: clip; } /* the depth of the stage never widens the page */
 .show-stage { display: flex; flex-direction: column; gap: 2rem; max-width: var(--maxw); margin-inline: auto; padding: 3rem var(--gutter) 2.5rem; }
 .show-scene {
   --bg: #fff; --surface: #f3f2ee; --border: #e6e4dd; --border-strong: #cfccc1; --text: #141413; --text-2: #575652; --muted: #6b6963; --accent: #0f4c81; --wash: #dbe7f2;
