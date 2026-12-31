@@ -112,6 +112,7 @@ for (const dir of ['css', 'js'])
     write(`${dir}/${f}`, transformSync(read(`${dir}/${f}`), { loader: dir, minify: true, target: 'es2022', legalComments: 'none' }).code);
 for (const dir of ['fonts', 'assets', 'vendor'])
   cpSync(join(ROOT, dir), join(OUT, dir), { recursive: true });
+cpSync(join(ROOT, 'favicon.ico'), join(OUT, 'favicon.ico'));
 // llms.txt, robots.txt and the IndexNow key (scripts/indexnow.sh)
 for (const f of readdirSync(ROOT).filter(f => f.endsWith('.txt'))) cpSync(join(ROOT, f), join(OUT, f));
 
