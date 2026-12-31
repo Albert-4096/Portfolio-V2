@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Cut fonts/geist-ro-variable.woff2 (the ten Romanian letters outside the latin files) from the latin-ext file.
+"""Cut fonts/familjen-ro-variable.woff2 (the ten Romanian letters outside the latin files) from the latin-ext file.
 Renamed inside, as the OFL's reserved names ask. Run: uv run --with fonttools,brotli scripts/subset_ro_fonts.py"""
 from pathlib import Path
 
@@ -8,7 +8,7 @@ from fontTools import subset
 FONTS = Path(__file__).parent.parent / 'fonts'
 LETTERS = 'ĂăȘșȚțŞşŢţ'
 for src, dst, name in [
-    ('geist-latin-ext-variable', 'geist-ro-variable', 'Alberyt Sans RO'),
+    ('familjen-latin-ext-variable', 'familjen-ro-variable', 'Alberyt Sans RO'),
 ]:
     options = subset.Options(flavor='woff2', layout_features=['*'], name_IDs=[0, 1, 2, 3, 4, 5, 6, 13, 14])
     font = subset.load_font(str(FONTS / f'{src}.woff2'), options)

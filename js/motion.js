@@ -2,14 +2,15 @@
    Crafted moments on top of the CSS entrances and reveals.
      anime.js  · the mark draws itself (once per session)
      Motion    · buttons press on a spring
-               · the 2.5D stage and the dark grounds follow the scroll (js/stage.js)
+               · the bars of the turnover chart follow the scroll
+   js/block.js moves the green block between its places on the home page.
 
    Both libraries ship as one tree-shaken file, /vendor/motion-kit.min.js
    (scripts/build_motion_kit.sh), fetched only when motion is allowed.
    Start states are set here, never in CSS, so no-JS shows everything.
    ─────────────────────────────────────────────────────── */
 
-import { grounds, stage } from '/js/stage.js';
+import { travel } from '/js/block.js';
 
 const root = document.documentElement;
 const motionOK = !matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -17,44 +18,25 @@ const motionOK = !matchMedia('(prefers-reduced-motion: reduce)').matches;
 const ENTRANCE_BUDGET = 1200;
 
 if (motionOK) {
+  travel([...document.querySelectorAll('[data-block]')]);
   const hold = [holdMark()].filter(Boolean);
   const giveUp = () => hold.forEach(h => h.restore());
   const deadline = setTimeout(giveUp, ENTRANCE_BUDGET);
   const kit = import('/vendor/motion-kit.min.js');
-  kit.then(k => { springButtons(k); perform(k); grounds(document.querySelectorAll('.ground'), k); }, () => perform());
+  kit.then(k => { springButtons(k); growBars(k); });
   kit.then(k => {
     clearTimeout(deadline);
     hold.forEach(h => h.play(k));
   }, () => { clearTimeout(deadline); giveUp(); });
-} else perform();
+}
 
-/* ── The stage: what each of the three systems does ── */
-function perform(kit) {
-  const show = document.querySelector('.show');
-  if (show) stage(show, {
-    lengths: [0.7, 0.9, 0.9],
-    locale: root.lang === 'ro' ? 'ro-RO' : 'en-GB',
-    script: [
-      (pane, { type, press, beat, count, layer }) => {
-        type(pane.querySelector('.sc-typed'), 0.35);
-        press(pane.querySelector('.sc-btn'), 1.5);
-        beat(pane, 'b1', 1.6);
-        pane.querySelectorAll('[data-count]').forEach((el, i) => count(el, 1.75 + i * 0.08));
-        layer(0, 2.6);
-      },
-      (pane, { type, press, beat, layer }) => {
-        type(pane.querySelector('.sc-typed'), 0.25, 0.035);
-        beat(pane, 'b1', 1.35);
-        press(pane.querySelector('.sc-chip'), 2.6);
-        layer(1, 2.75);
-      },
-      (pane, { beat, layer }) => {
-        beat(pane, 'b1', 0.5);
-        beat(pane, 'b2', 1);
-        layer(2, 1.9);
-      },
-    ],
-  }, kit);
+/* ── The bars grow while they arrive, one year after the other ── */
+function growBars({ mapValue, motionValue, scroll, styleEffect }) {
+  const box = document.querySelector('.bars');
+  if (!box) return;
+  const seen = motionValue(0);
+  [...box.querySelectorAll('i')].forEach((bar, i) => styleEffect(bar, { scaleY: mapValue(seen, [i * 0.05, 0.4 + i * 0.05], [0, 1]) }));
+  scroll(p => seen.set(p), { target: box, offset: ['start 95%', 'end 85%'] });
 }
 
 /* A held element: blanked now, played once the kit lands, or restored as-is if it doesn't in time */

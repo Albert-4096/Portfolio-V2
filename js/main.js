@@ -102,8 +102,16 @@ document.querySelectorAll('[data-copy]').forEach(btn => {
   });
 });
 
-/* ─── One solid call button at a time ──────────────────── */
-// the header's stays outlined while the hero's own is on screen
-const heroCta = document.querySelector('.hero .btn--primary');
-if (heroCta) new IntersectionObserver(([en]) =>
-  document.querySelector('.header-cta').classList.toggle('is-quiet', en.isIntersecting)).observe(heroCta);
+/* ─── The turnover chart: a year under the pointer shows its figure ── */
+const bars = document.querySelector('.bars');
+if (bars) {
+  const n = document.querySelector('[data-n]'), y = document.querySelector('[data-y]');
+  const lang = document.documentElement.lang === 'ro' ? 'ro' : 'en';
+  const show = li => {
+    bars.querySelector('.is-on').classList.remove('is-on');
+    li.classList.add('is-on');
+    n.textContent = li.dataset[lang]; y.textContent = li.dataset.year;
+  };
+  bars.querySelectorAll('li').forEach(li => li.addEventListener('pointerenter', () => show(li)));
+  bars.addEventListener('pointerleave', () => show(bars.lastElementChild));
+}
