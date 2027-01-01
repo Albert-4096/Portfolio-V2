@@ -65,8 +65,10 @@ function scene(article) {
     if (source) source.style.opacity = clamp((t - .77) / .23);
   }
   function read() {
-    const anchor = stacked.matches ? svg : result;
-    const next = still ? 1 : clamp((1 - anchor.getBoundingClientRect().top / innerHeight) / .35);
+    const top = result.getBoundingClientRect().top;
+    // Stacked: done once the mark is 48px inside the screen, so the line never waits half drawn.
+    const travel = stacked.matches ? ring.getBoundingClientRect().bottom + 48 - top : innerHeight * .35;
+    const next = still ? 1 : clamp((innerHeight - top) / travel);
     if (replay && next !== progress) replay.complete();
     progress = next;
     if (!replay && progress !== previous) frame.render(render);
