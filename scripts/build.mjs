@@ -15,6 +15,8 @@ const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, 
 const text = el => el.textContent.replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
 const exhibit = read('partials/exhibit.svg')
   .replace('@firmat', read('partials/firmat.svg')).replace('@clipa', read('partials/clipa.svg'));
+// The close-ups in Selected work carry text in both languages, so they go in before localise().
+const withScenes = html => html.replace(/@work-(\w+)/g, (_, name) => read(`partials/work-${name}.svg`));
 const header = read('partials/header.html'), footer = read('partials/footer.html');
 
 rmSync(OUT, { recursive: true, force: true });
@@ -50,7 +52,7 @@ function build(name, lang) {
   const page = PAGES[name], p = page[lang], url = ORIGIN + p.path, home = name === 'home';
   if (p.title.length > 65 || p.desc.length > 160) console.warn(`${name}.${lang}: title ${p.title.length}, description ${p.desc.length}`);
   const crumbs = p.crumb ? `<nav class="crumbs" data-aria-en="Breadcrumb" data-aria-ro="Navigare"><a href="@home">alberyt.xyz</a> <span aria-hidden="true">/</span> <span aria-current="page">${p.crumb}</span></nav>` : '';
-  const body = localise(`${header}\n${read('pages/' + page.src).replace('@crumbs', crumbs)}\n${footer}`, name, lang);
+  const body = localise(`${header}\n${withScenes(read('pages/' + page.src)).replace('@crumbs', crumbs)}\n${footer}`, name, lang);
 
   const faq = body.querySelectorAll('.faq__item').map(e => [text(e.querySelector('h3')), text(e.querySelector('p'))]);
   const items = body.querySelectorAll('[data-item]').map(e => {
@@ -104,7 +106,8 @@ ${home ? body.toString().replace('@exhibit', exhibit) : body}
 <script type="module" src="/js/shaders.js"></script>
 <script src="/js/consent.js" defer></script>
 <script src="/js/main.js" defer></script>${home ? `
-<script type="module" src="/js/motion.js"></script>` : ''}
+<script type="module" src="/js/motion.js"></script>
+<script type="module" src="/js/scenes.js"></script>` : ''}
 </body>
 </html>
 `);

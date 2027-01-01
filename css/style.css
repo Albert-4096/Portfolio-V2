@@ -26,14 +26,14 @@
   --on-accent: #fafaf8;
   --sans: "Geist", ui-sans-serif, system-ui, sans-serif;
   --mono: "Geist Mono", ui-monospace, monospace;
-  --fs-h2: clamp(1.625rem, 1.3rem + 1.1vw, 2.25rem);
-  --fs-h3: 1.25rem;
-  --fs-lede: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
+  --fs-h2: clamp(2.25rem, 1.8rem + 1.9vw, 3.5rem); /* 36 to 56 */
+  --fs-h3: clamp(1.5rem, 1.32rem + 0.76vw, 2rem);  /* 24 to 32 */
+  --fs-lede: clamp(1.125rem, 1.08rem + 0.19vw, 1.25rem); /* 18 to 20 */
   --fs-body: 1rem;
   --fs-small: 0.9375rem;
   --fs-label: 0.875rem;
   --fs-micro: 0.8125rem;
-  --maxw: 77rem;
+  --maxw: 79rem;            /* 1200 px of content, 12 columns with 24 px gaps */
   --prose: 64ch;
   --gutter: 1.25rem;
   --pad: 2.25rem;           /* air inside a grid cell */
@@ -324,80 +324,29 @@ html[data-lang="en"] [data-i18n="ro"], html[data-lang="ro"] [data-i18n="en"] { d
 }
 
 /* ─── Work ───────────────────────────────────────────── */
-/* Let the paper stocks overlap. The engraving tracks the scroll, including on the way back. */
+/* Each project joins one result to the exact place in its drawing that proves it (js/scenes.js draws the line). */
 .home .section { border: 0; }
-#work, #services, #process { padding-block: 1.25rem; }
-#work { background: linear-gradient(var(--bg), var(--surface) var(--join), var(--surface) calc(100% - var(--join)), var(--bg)); }
-#services { background: linear-gradient(var(--bg) 60%, var(--stock)); }
-#process { background: var(--stock); }
-#work::before, #services::before {
-  content: ""; position: absolute; inset: 0; z-index: -1; opacity: .12;
-  background: linear-gradient(var(--accent) 1px, transparent 1px) center / 60px 40px,
-              linear-gradient(90deg, var(--accent) 1px, transparent 1px) center / 60px 40px;
-  mask-image: linear-gradient(transparent, black var(--join), black calc(100% - var(--join)), transparent),
-              linear-gradient(90deg, black, #0003 25% 75%, black);
-  mask-composite: intersect;
-}
-#services::before {
-  opacity: .14;
-  background: repeating-linear-gradient(120deg, var(--accent) 0 1px, transparent 1px 12px);
-  mask-image: linear-gradient(transparent, black 35%, transparent),
-              linear-gradient(90deg, black, #0002 20%, transparent 38% 79%, black);
-}
-.home .split::before { mask-image: linear-gradient(transparent, black 12% 88%, transparent); }
-#work::after, #services::after, #process::after {
-  content: ""; position: absolute; z-index: -1; height: var(--join);
-  left: -10%; top: calc(var(--join) * -.5); width: 120%;
-  background: var(--accent); opacity: .32;
-  mask: url('/assets/weave.svg') center / 100% 100% no-repeat;
-}
-#services::after { scale: -1 1; }
-#process::after { scale: 1 -1; opacity: .24; }
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .home :is(#work, #services, #process)::after {
-      animation: weave linear both;
-      animation-timeline: view();
-    }
-    .home :is(.case, .row, .rail h2, .steps li, .contact > div) {
-      animation: arrive linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 75%;
-    }
-  }
-}
-@keyframes weave { from { transform: translateX(-6%) scaleY(.55); } to { transform: translateX(6%) scaleY(1.12); } }
-@keyframes arrive { from { opacity: .68; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-.work-head { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: var(--pad) 0 1.75rem; }
-.work-head h2 { font-size: var(--fs-h2); margin: 0; letter-spacing: -0.035em; }
-.work-head a { flex-shrink: 0; }
-.case {
-  display: grid; gap: 1.5rem; align-items: center; padding-block: var(--pad); border-top: 1px solid var(--border);
-}
-.case h3 { scroll-margin-top: 1.5rem; font-weight: 570; font-size: clamp(1.375rem, 2vw, 1.75rem); letter-spacing: -0.03em; }
-.case p { color: var(--text-2); max-width: 52ch; }
+.work-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 1.5rem; }
+.work-head h2 { margin: 0; }
+.case { position: relative; display: grid; gap: 2rem 24px; align-items: center; margin-top: 3.5rem; }
+.case h3 { scroll-margin-top: 1.5rem; margin-bottom: 1rem; }
+.case__copy > p { color: var(--text-2); max-width: 48ch; }
+.case__copy > .case__result { color: var(--muted); font-size: var(--fs-small); line-height: 1.5; margin: 2rem 0 1rem; }
+.case__result strong { display: block; width: fit-content; color: var(--accent); font-weight: 540; font-size: var(--fs-h3); line-height: 1.2; letter-spacing: -0.035em; }
 .case__links { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin: 0; }
-.case figure { margin: 0; min-width: 0; }
-.case figcaption { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 1rem; font-weight: 550; }
-.case figcaption span, .case small { color: var(--muted); font: 400 var(--fs-micro)/1.5 var(--mono); }
-.case small { display: block; }
-.turnover svg { display: block; width: 100%; color: var(--accent); font: 500 13px var(--mono); margin-block: 0.75rem; overflow: visible; }
-.evidence blockquote { margin: 1.25rem 0; color: var(--text-2); font-size: clamp(1.25rem, 1.9vw, 1.625rem); line-height: 1.4; letter-spacing: -0.02em; text-wrap: pretty; }
-.evidence mark { color: var(--accent); background: var(--accent-wash); }
-.conversion dl { margin: 0.875rem 0; font: 400 var(--fs-label)/1.5 var(--mono); }
-.conversion dl div { display: grid; grid-template-columns: 33% 1fr; gap: 0.75rem; padding-block: 0.375rem; border-top: 1px solid var(--border); }
-.conversion dt { color: var(--text-2); }
-.conversion dd { margin: 0; color: var(--accent); }
-@media (min-width: 800px) { .case { grid-template-columns: 45% 47%; justify-content: space-between; } }
-@media (max-width: 500px) {
-  .work-head { flex-wrap: wrap; padding-bottom: 1rem; }
-  .work-head a { font-size: var(--fs-label); }
-  .case__links { column-gap: 1rem; }
-  .case small, .conversion dl, .turnover figcaption span { font-size: 0.75rem; }
-  .turnover svg { font-size: 17px; }
-  .conversion dl div { grid-template-columns: 12ch 1fr; }
-  .conversion dd { overflow-wrap: anywhere; }
+.case__scene { margin: 0; min-width: 0; --ink: #123f31; --print: #0b5b43; --tint: #dceae0; --tick: #769e89; }
+.case__scene > svg { display: block; width: 100%; height: auto; overflow: visible; }
+.case__scene text { font-family: var(--mono); fill: var(--ink); stroke: none; }
+.case__scene figcaption { margin-top: 1rem; color: var(--muted); font: 400 var(--fs-micro)/1.55 var(--mono); }
+@media (prefers-color-scheme: dark) { .case__scene { --ink: #c2dfcc; --print: #90c9ad; --tint: #213f31; --tick: #577e69; } }
+@media (min-width: 900px) {
+  .case { grid-template-columns: repeat(12, minmax(0, 1fr)); margin-top: 6rem; }
+  .case__copy { grid-column: 1 / 5; grid-row: 1; }
+  .case__scene { grid-column: 6 / -1; grid-row: 1; }
+  .case--files .case__copy { grid-column: 9 / -1; }
+  .case--files .case__scene { grid-column: 1 / 8; }
 }
+
 /* ─── Sections: a sticky rail and the matter beside it ── */
 .section { border-bottom: 1px solid var(--border); }
 main > .section:last-child { border-bottom: 0; }

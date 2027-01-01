@@ -36,58 +36,40 @@
       <h2 id="work-h"><span data-i18n="en">Selected work</span><span data-i18n="ro">Proiecte alese</span></h2>
       <a href="@projects"><span data-i18n="en">All projects</span><span data-i18n="ro">Toate proiectele</span> <svg class="i-go" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
     </header>
-    <article class="case" aria-labelledby="p-firmat">
-      <div>
+    <article class="case case--firmat" aria-labelledby="p-firmat">
+      <div class="case__copy">
         <h3 id="p-firmat">Firmat &amp; legi</h3>
         <p><span data-i18n="en">Firmat brings together public records for 4.1 million Romanian companies. You can trace every figure to its source. With legi, you can read the law as it stood on any date.</span><span data-i18n="ro">Firmat reunește date publice despre 4,1 milioane de firme românești. Puteți verifica sursa fiecărei cifre. Cu legi, puteți citi legea în forma în vigoare la orice dată.</span></p>
+        <p class="case__result"><strong><span data-i18n="en">12.34 billion lei</span><span data-i18n="ro">12,34 miliarde lei</span></strong> <span data-i18n="en">Hidroelectrica, turnover in 2023</span><span data-i18n="ro">Hidroelectrica, cifra de afaceri în 2023</span></p>
         <p class="case__links"><a href="https://firmat.ro/" rel="noopener"><span data-i18n="en">Open Firmat</span><span data-i18n="ro">Deschideți Firmat</span> <svg class="i-ext" aria-hidden="true" viewBox="0 0 12 12" width=".75em" height=".75em"><path d="M3.5 2.5h6v6M9.5 2.5 2.5 9.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a> <a href="https://legi.alberyt.xyz/" rel="noopener"><span data-i18n="en">Open legi</span><span data-i18n="ro">Deschideți legi</span> <svg class="i-ext" aria-hidden="true" viewBox="0 0 12 12" width=".75em" height=".75em"><path d="M3.5 2.5h6v6M9.5 2.5 2.5 9.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a> <a href="https://gallery.alberyt.xyz/firme" rel="noopener"><span data-i18n="en">Watch the film</span><span data-i18n="ro">Vedeți filmul</span><span class="vh"> – Firmat</span> <svg class="i-ext" aria-hidden="true" viewBox="0 0 12 12" width=".75em" height=".75em"><path d="M3.5 2.5h6v6M9.5 2.5 2.5 9.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></p>
       </div>
-      <figure class="turnover">
-        <figcaption>Hidroelectrica SA <span><span data-i18n="en">Turnover, billion lei</span><span data-i18n="ro">Cifra de afaceri, mld. lei</span></span></figcaption>
-        <svg viewBox="0 0 510 148" role="img" data-aria-en="Turnover rose from 3.41 billion lei in 2014 to 9.76 billion in 2025, peaking at 12.34 billion in 2023." data-aria-ro="Cifra de afaceri a crescut de la 3,41 miliarde lei în 2014 la 9,76 miliarde în 2025, cu un maxim de 12,34 miliarde în 2023.">
-          <defs><pattern id="stripes" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 5 5 0" stroke="currentColor" opacity=".35"/></pattern></defs>
-          <path d="M3 29H506M3 74H506M3 119H506" stroke="var(--border-strong)" stroke-dasharray="2 4"/>
-          <!-- Annual turnover, 2014 to 2025, from Firmat. One billion lei is 8 px. -->
-          <path d="M3 91.72 48 93.56 93 92.28 138 93 183 84.92 228 85.8 273 88.28 318 68.28 363 45.24 408 20.28 453 41.72 498 40.92" fill="none" stroke="currentColor" stroke-width="2"/>
-          <path d="M3 91.72 48 93.56 93 92.28 138 93 183 84.92 228 85.8 273 88.28 318 68.28 363 45.24 408 20.28 453 41.72 498 40.92V119H3Z" fill="url(#stripes)"/>
-          <g fill="currentColor">
-            <circle cx="3" cy="91.72" r="3"/><circle cx="408" cy="20.28" r="3"/><circle cx="498" cy="40.92" r="4"/>
-            <text x="3" y="81"><tspan data-i18n="en">3.41</tspan><tspan data-i18n="ro">3,41</tspan></text>
-            <text x="408" y="12" text-anchor="middle"><tspan data-i18n="en">12.34</tspan><tspan data-i18n="ro">12,34</tspan></text>
-            <text x="504" y="29" text-anchor="end"><tspan data-i18n="en">9.76</tspan><tspan data-i18n="ro">9,76</tspan></text>
-          </g>
-          <g fill="var(--muted)" text-anchor="middle"><text x="3" y="139" text-anchor="start">2014</text><text x="138" y="139">2017</text><text x="273" y="139">2020</text><text x="408" y="139">2023</text><text x="504" y="139" text-anchor="end">2025</text></g>
-        </svg>
-        <small><span data-i18n="en">Source: Ministry of Finance via Firmat</span><span data-i18n="ro">Sursa: Ministerul Finanțelor, prin Firmat</span></small>
+      <figure class="case__scene">
+        @work-firmat
+        <figcaption><span data-i18n="en">Turnover, 2014 to 2025. Source: Ministry of Finance via Firmat</span><span data-i18n="ro">Cifra de afaceri, 2014–2025. Sursa: Ministerul Finanțelor, prin Firmat</span></figcaption>
       </figure>
     </article>
-    <article class="case" aria-labelledby="p-evidence">
-      <div>
+    <article class="case case--files" aria-labelledby="p-evidence">
+      <div class="case__copy">
         <h3 id="p-evidence"><span data-i18n="en">Case file search</span><span data-i18n="ro">Căutare în dosare</span></h3>
         <p><span data-i18n="en">In a pilot at a law firm, lawyers can search scanned and digital files from their usual AI assistant. Each answer opens the exact page and highlights the passage.</span><span data-i18n="ro">Într-un proiect-pilot la o casă de avocatură, avocații caută în dosare scanate și digitale din asistentul AI pe care îl folosesc deja. Fiecare răspuns deschide pagina exactă și evidențiază pasajul.</span></p>
+        <p class="case__result"><strong><span data-i18n="en">14 March 2023</span><span data-i18n="ro">14 martie 2023</span></strong> <span data-i18n="en">“When did the lease end?”</span><span data-i18n="ro">„Când a încetat contractul?”</span></p>
         <p class="case__links"><a href="@documents"><span data-i18n="en">How document search works</span><span data-i18n="ro">Cum funcționează căutarea</span> <svg class="i-go" aria-hidden="true" viewBox="0 0 12 12" width=".8em" height=".8em"><path d="M1.5 6h9M6.5 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></p>
       </div>
-      <figure class="evidence">
-        <figcaption><span data-i18n="en">When did the lease end?</span><span data-i18n="ro">Când a încetat contractul?</span></figcaption>
-        <blockquote><span data-i18n="en">“The lease ends on <mark>14 March 2023</mark>, by written notice to the tenant.”</span><span data-i18n="ro">„Contractul încetează la <mark>14 martie 2023</mark>, prin notificare scrisă adresată chiriașului.”</span></blockquote>
-        <small><span data-i18n="en">File 3, page 47 · Fictional example</span><span data-i18n="ro">Dosarul 3, pagina 47 · Exemplu fictiv</span></small>
+      <figure class="case__scene">
+        @work-files
+        <figcaption><span data-i18n="en">File 3, page 47. Fictional example</span><span data-i18n="ro">Dosarul 3, pagina 47. Exemplu fictiv</span></figcaption>
       </figure>
     </article>
-    <article class="case" aria-labelledby="p-ehds">
-      <div>
+    <article class="case case--ehds" aria-labelledby="p-ehds">
+      <div class="case__copy">
         <h3 id="p-ehds">EHDS-Service</h3>
         <p><span data-i18n="en">Our team won the Product Innovation track at HackTM 2026. I led the build. The demo turns one Romanian discharge report into 78 standardized medical records (FHIR) with zero validation errors.</span><span data-i18n="ro">Echipa noastră a câștigat categoria Product Innovation la HackTM 2026. Am condus dezvoltarea. În demo, un bilet de externare devine 78 de înregistrări medicale standardizate (FHIR), fără erori de validare.</span></p>
+        <p class="case__result"><strong><span data-i18n="en">78 records</span><span data-i18n="ro">78 de înregistrări</span></strong> <span data-i18n="en">from one PDF, with zero validation errors</span><span data-i18n="ro">dintr-un singur PDF, fără erori de validare</span></p>
         <p class="case__links"><a href="https://ehds.alberyt.xyz/" rel="noopener"><span data-i18n="en">Try the demo</span><span data-i18n="ro">Încercați demo-ul</span><span class="vh"> – EHDS-Service</span> <svg class="i-ext" aria-hidden="true" viewBox="0 0 12 12" width=".75em" height=".75em"><path d="M3.5 2.5h6v6M9.5 2.5 2.5 9.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a> <a href="https://blog.alberyt.xyz/posts/hacktm-2026/" rel="noopener"><span data-i18n="en">Read the story</span><span data-i18n="ro">Citiți povestea (în engleză)</span><span class="vh"> – EHDS-Service</span> <svg class="i-ext" aria-hidden="true" viewBox="0 0 12 12" width=".75em" height=".75em"><path d="M3.5 2.5h6v6M9.5 2.5 2.5 9.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></p>
       </div>
-      <figure class="conversion">
-        <figcaption><span data-i18n="en">Discharge report</span><span data-i18n="ro">Bilet de externare</span> <span>HL7 FHIR R4</span></figcaption>
-        <dl lang="en">
-          <div><dt>resourceType</dt><dd>Condition</dd></div>
-          <div><dt>code.text</dt><dd lang="ro">Hipertensiune arterială esențială</dd></div>
-          <div><dt>SNOMED CT</dt><dd>38341003</dd></div>
-          <div><dt>ICD-10</dt><dd>I10</dd></div>
-        </dl>
-        <small><span data-i18n="en">Sample record · Fictional patient</span><span data-i18n="ro">Exemplu de înregistrare · Pacient fictiv</span></small>
+      <figure class="case__scene">
+        @work-ehds
+        <figcaption><span data-i18n="en">Discharge report to HL7 FHIR R4. Fictional patient</span><span data-i18n="ro">Din bilet de externare în HL7 FHIR R4. Pacient fictiv</span></figcaption>
       </figure>
     </article>
   </div></section>

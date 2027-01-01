@@ -16,5 +16,5 @@ logs/
 
 
 # site build (scripts/build.mjs)
-node_modules/
+node_modules
 dist/
