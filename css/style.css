@@ -595,3 +595,12 @@ html.consent-open { scroll-padding-bottom: 16rem; }
   .site-header, .skip, .consent, .site-footer, .btn, .cta-link, .exhibit, [data-effect] { display: none !important; }
   [data-reveal] { opacity: 1 !important; transform: none !important; animation: none !important; }
 }
+
+/* ─── Close-ups ───────────────────────────────────────── */
+.case__scene .stock { fill: var(--bg); stroke: var(--ink); stroke-width: 1.5; }
+.case__scene .draft { stroke: var(--tick); stroke-width: 1; }
+.case__scene .etched { stroke: var(--print); stroke-width: 1.2; }
+.case__scene .reverse { fill: var(--bg); }
+.trace { stroke: var(--print); stroke-width: 1.25; }
+.trace circle { fill: var(--bg); stroke-width: 2; }
+.case__scene .passage text { font-family: var(--sans); }

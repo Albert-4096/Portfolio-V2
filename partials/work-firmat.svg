@@ -1,1 +1,139 @@
-<svg viewBox="0 0 690 520" aria-hidden="true"></svg>
+<svg viewBox="0 0 690 520" fill="none" stroke-linejoin="round" role="img"
+  data-aria-en="Hidroelectrica SA turnover rose from 3.41 billion lei in 2014 to 9.76 billion in 2025. The highlighted 2023 column marks the peak of 12.34 billion lei."
+  data-aria-ro="Cifra de afaceri a Hidroelectrica SA a crescut de la 3,41 miliarde de lei în 2014 la 9,76 miliarde în 2025. Coloana marcată arată maximul de 12,34 miliarde de lei din 2023.">
+  <defs>
+    <g id="firm-year">
+      <path d="M0 0V142M0 20H48M0 43H48M0 66H48M0 89H48M0 112H48" stroke="var(--tick)"/>
+      <path d="M8 9H40M8 14H24M8 31H24M28 31H40M19 54H40M14 77H40M19 100H40M8 122H40M8 129H33" stroke="var(--print)" stroke-width="1.25"/>
+    </g>
+    <g id="firm-foot">
+      <path d="M0 0V120M24 96V103" stroke="var(--tick)"/>
+      <path d="M6 97H42" stroke="var(--print)" stroke-width="1.25"/>
+    </g>
+    <g id="firm-cap" transform="matrix(.92 -.44 .92 .44 0 0)">
+      <rect width="31" height="70" fill="var(--bg)"/>
+      <path d="M5 5H26V65H5Z" stroke="var(--tick)"/>
+    </g>
+  </defs>
+
+  <g class="draft">
+    <path d="M4 442 643 136M158 510 840 184M545 137 770 244M183 478V516"/>
+    <path stroke-dasharray="4 5" d="M32 360V428M183 424V500M591 92V160M721 155V224"/>
+    <use href="#cross" x="32" y="428"/><use href="#cross" x="183" y="498"/>
+  </g>
+  <g transform="matrix(.92 -.44 .92 .44 32 428)">
+    <path d="M-9 9H599V173H-9Z" fill="url(#shade)" stroke="var(--ink)"/>
+    <rect x="-5" y="5" width="608" height="164" class="stock"/>
+    <rect width="608" height="164" class="stock"/>
+    <g transform="translate(16 11)">
+      <rect width="576" height="142" class="draft"/>
+      <path d="M432 0H480V142H432Z" fill="var(--tint)" stroke="var(--print)"/>
+      <use href="#firm-year"/><use href="#firm-year" x="48"/><use href="#firm-year" x="96"/><use href="#firm-year" x="144"/>
+      <use href="#firm-year" x="192"/><use href="#firm-year" x="240"/><use href="#firm-year" x="288"/><use href="#firm-year" x="336"/>
+      <use href="#firm-year" x="384"/><use href="#firm-year" x="432"/><use href="#firm-year" x="480"/><use href="#firm-year" x="528"/>
+      <rect x="432" y="112" width="48" height="30" fill="var(--print)"/>
+      <path d="M440 122H472M440 129H463" stroke="var(--bg)" stroke-width="2"/>
+    </g>
+  </g>
+
+  <g data-shift="0 46">
+    <path d="M32 360 164.48 423.36 723.84 155.84v11L164.48 434.36 32 371Z" fill="var(--tint)" stroke="var(--ink)"/>
+    <path d="M32 360 164.48 423.36V434.36L32 371Z" fill="url(#hatch)" stroke="var(--ink)"/>
+    <path d="M165 427 724 159M165 431 724 163" class="etched"/>
+    <g transform="matrix(.92 -.44 .92 .44 32 360)">
+      <rect width="608" height="144" class="stock"/>
+      <path d="M16 12H592V132H16ZM16 34H592M16 94H592" class="draft"/>
+      <g transform="translate(16 12)">
+        <use href="#firm-foot"/><use href="#firm-foot" x="48"/><use href="#firm-foot" x="96"/><use href="#firm-foot" x="144"/>
+        <use href="#firm-foot" x="192"/><use href="#firm-foot" x="240"/><use href="#firm-foot" x="288"/><use href="#firm-foot" x="336"/>
+        <use href="#firm-foot" x="384"/><use href="#firm-foot" x="432"/><use href="#firm-foot" x="480"/><use href="#firm-foot" x="528"/>
+      </g>
+      <rect x="448" y="12" width="48" height="120" fill="var(--print)"/>
+      <g text-anchor="middle" font-size="15" font-weight="570">
+        <text x="40" y="127">2014</text><text x="184" y="127">2017</text><text x="328" y="127">2020</text>
+        <text x="472" y="127" class="reverse">2023</text><text x="568" y="127">2025</text>
+      </g>
+    </g>
+
+    <!-- Hidroelectrica, 2014–25. 11.6 units per billion lei, drawn back to front. -->
+    <g stroke="var(--ink)" stroke-width="1.25">
+      <g transform="translate(561.46 13.8)">
+        <path d="M0 0 64.4 30.8v113.22L0 113.22Z" fill="var(--bg)"/>
+        <path d="M0 0 64.4 30.8v113.22L0 113.22Z" fill="url(#hatch)"/>
+        <path d="M64.4 30.8 92.92 17.16v113.22l-28.52 13.64Z" fill="var(--tint)"/>
+        <use href="#firm-cap"/>
+      </g>
+      <g transform="translate(517.3 36.08)">
+        <path d="M0 0 64.4 30.8v112.06L0 112.06Z" fill="var(--bg)"/>
+        <path d="M0 0 64.4 30.8v112.06L0 112.06Z" fill="url(#hatch)"/>
+        <path d="M64.4 30.8 92.92 17.16v112.06l-28.52 13.64Z" fill="var(--tint)"/>
+        <use href="#firm-cap"/>
+      </g>
+      <g transform="translate(473.14 26.12)" fill="var(--print)">
+        <path d="M0 0 64.4 30.8 92.92 17.16v143.14l-28.52 13.64L0 143.14Z"/>
+        <path d="M0 0 28.52 -13.64 92.92 17.16 64.4 30.8Z"/>
+        <path d="M0 0 64.4 30.8 92.92 17.16M64.4 30.8v143.14" stroke="var(--bg)"/>
+        <path d="M5 9 59 34.8V165L5 139Z" fill="url(#shade)" stroke="none"/>
+      </g>
+      <g transform="translate(428.98 83.43)">
+        <path d="M0 0 64.4 30.8v106.95L0 106.95Z" fill="var(--bg)"/>
+        <path d="M0 0 64.4 30.8v106.95L0 106.95Z" fill="url(#hatch)"/>
+        <path d="M64.4 30.8 92.92 17.16v106.95l-28.52 13.64Z" fill="var(--tint)"/>
+        <use href="#firm-cap"/>
+      </g>
+      <g transform="translate(384.82 137.96)">
+        <path d="M0 0 64.4 30.8v73.54L0 73.54Z" fill="var(--bg)"/>
+        <path d="M0 0 64.4 30.8v73.54L0 73.54Z" fill="url(#hatch)"/>
+        <path d="M64.4 30.8 92.92 17.16v73.54l-28.52 13.64Z" fill="var(--tint)"/>
+        <use href="#firm-cap"/>
+      </g>
+      <g transform="translate(340.66 188.08)">
+        <path d="M0 0 64.4 30.8v44.54L0 44.54Z" fill="var(--bg)"/>
+        <path d="M0 0 64.4 30.8v44.54L0 44.54Z" fill="url(#hatch)"/>
+        <path d="M64.4 30.8 92.92 17.16v44.54l-28.52 13.64Z" fill="var(--tint)"/>
+        <use href="#firm-cap"/>
+      </g>
+      <g transform="translate(296.5 205.6)">
+        <path d="M0 0 64.4 30.8v48.14L0 48.14Z" fill="var(--bg)"/>
+        <path d="M0 0 64.4 30.8v48.14L0 48.14Z" fill="url(#hatch)"/>
+        <path d="M64.4 30.8 92.92 17.16v48.14l-28.52 13.64Z" fill="var(--tint)"/>
+        <use href="#firm-cap"/>
+      </g>
+      <g transform="translate(252.34 225.44)">
+        <path d="M0 0 64.4 30.8v49.42L0 49.42Z" fill="var(--bg)"/>
+        <path d="M0 0 64.4 30.8v49.42L0 49.42Z" fill="url(#hatch)"/>
+        <path d="M64.4 30.8 92.92 17.16v49.42l-28.52 13.64Z" fill="var(--tint)"/>
+        <use href="#firm-cap"/>
+      </g>
+      <g transform="translate(208.18 258.28)">
+        <path d="M0 0 64.4 30.8v37.7L0 37.7Z" fill="var(--bg)"/>
+        <path d="M0 0 64.4 30.8v37.7L0 37.7Z" fill="url(#hatch)"/>
+        <path d="M64.4 30.8 92.92 17.16v37.7l-28.52 13.64Z" fill="var(--tint)"/>
+        <use href="#firm-cap"/>
+      </g>
+      <g transform="translate(164.02 278.36)">
+        <path d="M0 0 64.4 30.8v38.74L0 38.74Z" fill="var(--bg)"/>
+        <path d="M0 0 64.4 30.8v38.74L0 38.74Z" fill="url(#hatch)"/>
+        <path d="M64.4 30.8 92.92 17.16v38.74l-28.52 13.64Z" fill="var(--tint)"/>
+        <use href="#firm-cap"/>
+      </g>
+      <g transform="translate(119.86 301.33)">
+        <path d="M0 0 64.4 30.8v36.89L0 36.89Z" fill="var(--bg)"/>
+        <path d="M0 0 64.4 30.8v36.89L0 36.89Z" fill="url(#hatch)"/>
+        <path d="M64.4 30.8 92.92 17.16v36.89l-28.52 13.64Z" fill="var(--tint)"/>
+        <use href="#firm-cap"/>
+      </g>
+      <g transform="translate(75.7 319.78)">
+        <path d="M0 0 64.4 30.8v39.56L0 39.56Z" fill="var(--bg)"/>
+        <path d="M0 0 64.4 30.8v39.56L0 39.56Z" fill="url(#hatch)"/>
+        <path d="M64.4 30.8 92.92 17.16v39.56l-28.52 13.64Z" fill="var(--tint)"/>
+        <use href="#firm-cap"/>
+      </g>
+  </g>
+  </g>
+  <g class="trace">
+    <path class="thread" d="M360 35H518"/>
+    <text x="360" y="25" font-size="17" font-weight="540">2023</text>
+    <circle cx="518" cy="35" r="5"/>
+  </g>
+</svg>
