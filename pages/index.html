@@ -29,9 +29,16 @@
         <button type="button" class="next" data-aria-en="Next project" data-aria-ro="Proiectul următor"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M3 10H17m-6-6 6 6-6 6"/></svg></button>
       </div>
     </div>
+    <ul class="facts" data-aria-en="Facts" data-aria-ro="Fapte">
+      <li><a href="https://firmat.ro/" rel="noopener"><strong><span data-i18n="en">4.1 million companies</span><span data-i18n="ro">4,1 milioane de firme</span></strong> <span data-i18n="en">in Firmat, each figure with its source</span><span data-i18n="ro">în Firmat, fiecare cifră cu sursa ei</span></a></li>
+      <li><a href="https://blog.alberyt.xyz/posts/hacktm-2026/" rel="noopener"><strong><span data-i18n="en">HackTM 2026 winner</span><span data-i18n="ro">Câștigător la HackTM 2026</span></strong> <span data-i18n="en">with my team, Product Innovation track</span><span data-i18n="ro">cu echipa mea, la Product Innovation</span></a></li>
+      <li><a href="#process"><strong><span data-i18n="en">My own servers</span><span data-i18n="ro">Servere proprii</span></strong> <span data-i18n="en">in production since 2024</span><span data-i18n="ro">în producție din 2024</span></a></li>
+    </ul>
   </div></section>
 
-  <section id="work" class="section" aria-labelledby="work-h"><div class="container">
+  <section id="work" class="section" aria-labelledby="work-h">
+    <div class="lattice" aria-hidden="true">@lattice</div>
+    <div class="container">
     <header class="work-head">
       <h2 id="work-h"><span data-i18n="en">Selected work</span><span data-i18n="ro">Proiecte alese</span></h2>
       <a href="@projects"><span data-i18n="en">All projects</span><span data-i18n="ro">Toate proiectele</span> <svg class="i-go" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
@@ -74,16 +81,14 @@
     </article>
   </div></section>
 
-  <section id="services" class="section" aria-labelledby="services-h"><div class="container split">
-    <header class="rail"><div class="rail__in">
+  <section id="services" class="section frame" aria-labelledby="services-h"><div class="container">
       <h2 id="services-h"><span data-i18n="en">How I can help</span><span data-i18n="ro">Cu ce vă pot ajuta</span></h2>
-    </div></header>
     <div class="rows">
       <article class="row" aria-labelledby="o-docs">
         <h3 id="o-docs"><span data-i18n="en">Find the right page in thousands of files</span><span data-i18n="ro">Găsiți pagina potrivită în mii de dosare</span></h3>
         <div>
         <p><span data-i18n="en">Your team asks a question in plain language. The system searches scanned and digital files and links each answer to the source page.</span><span data-i18n="ro">Echipa pune o întrebare în limbaj obișnuit. Sistemul caută în documentele scanate și digitale și indică pagina din care provine răspunsul.</span></p>
-        <p class="row__built"><span class="label"><span data-i18n="en">Built</span><span data-i18n="ro">Construit</span></span> <span data-i18n="en">Case file search and EHDS-Service</span><span data-i18n="ro">Căutare în dosare și EHDS-Service</span></p>
+        <p class="row__built"><span data-i18n="en">Built: </span><span data-i18n="ro">Am construit: </span><span data-i18n="en">Case file search and EHDS-Service</span><span data-i18n="ro">Căutare în dosare și EHDS-Service</span></p>
         <p class="more"><a href="@documents"><span data-i18n="en">Document search</span><span data-i18n="ro">Căutare în documente</span> <svg class="i-go" aria-hidden="true" viewBox="0 0 12 12" width=".8em" height=".8em"><path d="M1.5 6h9M6.5 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></p>
         </div>
       </article>
@@ -91,7 +96,7 @@
         <h3 id="o-flows"><span data-i18n="en">Stop copying data between tools</span><span data-i18n="ro">Transferați date între aplicații fără muncă manuală</span></h3>
         <div>
         <p><span data-i18n="en">I automate registrations, approvals, document preparation and reporting. The decisions that matter stay with a person.</span><span data-i18n="ro">Automatizez pașii care se repetă: înscrieri, aprobări, documente, rapoarte. Deciziile importante rămân la un om.</span></p>
-        <p class="row__built"><span class="label"><span data-i18n="en">Built</span><span data-i18n="ro">Construit</span></span> <span data-i18n="en">Camp registrations, internal tools at Aviseco and guest check-in at TEDx</span><span data-i18n="ro">Platforma de înscrieri a unei firme de tabere pentru copii, platforme interne la Aviseco, înregistrarea invitaților la un TEDx</span></p>
+        <p class="row__built"><span data-i18n="en">Built: </span><span data-i18n="ro">Am construit: </span><span data-i18n="en">Camp registrations, internal tools at Aviseco and guest check-in at TEDx</span><span data-i18n="ro">Platforma de înscrieri a unei firme de tabere pentru copii, platforme interne la Aviseco, înregistrarea invitaților la un TEDx</span></p>
         <p class="more"><a href="@automation"><span data-i18n="en">Process automation</span><span data-i18n="ro">Automatizarea proceselor</span> <svg class="i-go" aria-hidden="true" viewBox="0 0 12 12" width=".8em" height=".8em"><path d="M1.5 6h9M6.5 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></p>
         </div>
       </article>
@@ -99,18 +104,18 @@
         <h3 id="o-data"><span data-i18n="en">Compare public records with your own data</span><span data-i18n="ro">Comparați datele publice cu cele interne</span></h3>
         <div>
         <p><span data-i18n="en">I connect your records to public data on companies, contracts and laws. You can compare suppliers and track changes in one place.</span><span data-i18n="ro">Conectez datele interne la surse publice despre firme, contracte și legi. Puteți compara furnizori și urmări schimbările într-un singur loc.</span></p>
-        <p class="row__built"><span class="label"><span data-i18n="en">Built</span><span data-i18n="ro">Construit</span></span> <span data-i18n="en">Firmat and legi</span><span data-i18n="ro">Firmat și legi</span></p>
+        <p class="row__built"><span data-i18n="en">Built: </span><span data-i18n="ro">Am construit: </span><span data-i18n="en">Firmat and legi</span><span data-i18n="ro">Firmat și legi</span></p>
         <p class="more"><a href="@data"><span data-i18n="en">Data platforms</span><span data-i18n="ro">Platforme de date</span> <svg class="i-go" aria-hidden="true" viewBox="0 0 12 12" width=".8em" height=".8em"><path d="M1.5 6h9M6.5 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></p>
         </div>
       </article>
     </div>
   </div></section>
 
-  <section id="process" class="section" aria-labelledby="process-h"><div class="container split">
-    <header class="rail"><div class="rail__in">
+  <section id="process" class="section frame" aria-labelledby="process-h"><div class="container">
+    <header>
       <h2 id="process-h"><span data-i18n="en">How a project runs</span><span data-i18n="ro">Cum decurge un proiect</span></h2>
       <div data-effect="dots" aria-hidden="true"></div>
-    </div></header>
+    </header>
     <ol class="steps">
       <li><h3><span data-i18n="en">A 20-minute call</span><span data-i18n="ro">O discuție de 20 de minute</span></h3><p><span data-i18n="en">You tell me about the problem and who loses time to it.</span><span data-i18n="ro">Îmi povestiți despre problemă și despre cine pierde timp cu ea.</span></p></li>
       <li><h3><span data-i18n="en">A short diagnostic</span><span data-i18n="ro">Un diagnostic scurt</span></h3><p><span data-i18n="en">I measure what the problem costs you today and what a fix is worth. We agree on the scope and the price before I build.</span><span data-i18n="ro">Măsor cât vă costă problema astăzi și cât valorează rezolvarea ei. Stabilim obiectivele și prețul înainte să construiesc.</span></p></li>
@@ -119,13 +124,14 @@
   </div></section>
 
   <!-- ── Contact ──────────────────────────────────────── -->
-  <section id="contact" class="section" aria-labelledby="contact-h">
+  <section id="contact" class="section frame" aria-labelledby="contact-h">
     <div data-effect="warp" aria-hidden="true"></div>
-    <div class="container split">
-    <header class="rail"><div class="rail__in">
+    <svg class="halftone" aria-hidden="true">@halftone</svg>
+    <div class="container">
+    <header>
       <h2 id="contact-h"><span data-i18n="en">What takes up your team’s time?</span><span data-i18n="ro">Ce îi consumă timpul echipei?</span></h2>
-      <p class="rail__note"><span data-i18n="en">I'm in Timișoara and happy to meet in person.</span><span data-i18n="ro">Sunt în Timișoara, așa că ne putem întâlni și în persoană.</span></p>
-    </div></header>
+      <p class="contact__note"><span data-i18n="en">I'm in Timișoara and happy to meet in person.</span><span data-i18n="ro">Sunt în Timișoara, așa că ne putem întâlni și în persoană.</span></p>
+    </header>
     <div class="contact">
       <div>
         <p class="contact__lede"><span data-i18n="en">Pick a slot in my calendar, or send three lines by email.</span><span data-i18n="ro">Alegeți o oră din calendarul meu sau trimiteți trei rânduri pe e-mail.</span></p>

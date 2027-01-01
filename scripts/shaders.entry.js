@@ -37,13 +37,13 @@ async function mount(el) {
     }],
     dots: [halftoneDotsFragmentShader, {
       u_image: image, u_fit: ShaderFitOptions.cover, u_type: HalftoneDotsTypes.gooey,
-      u_colorBack: color('#f2f1e8'), u_colorFront: color('#2b2b2b'),
+      u_colorBack: color('#f2f1e8'), u_colorFront: color('#123f31'),
       u_originalColors: false, u_inverted: false, u_grid: HalftoneDotsGrids.hex,
       u_size: .5, u_radius: 1.25, u_contrast: .4, u_grainMixer: .2, u_grainOverlay: .2, u_grainSize: .5
     }],
     warp: [warpFragmentShader, {
       u_noiseTexture: image, u_fit: ShaderFitOptions.none, u_shape: WarpPatterns.checks,
-      u_colors: ['#121212', '#9470ff', '#121212', '#8838ff'].map(color), u_colorsCount: 4,
+      u_colors: ['#0b1410', '#0f5c44', '#0b1410', '#23765b'].map(color), u_colorsCount: 4,
       u_softness: 1, u_proportion: .45, u_swirl: .8, u_swirlIterations: 10, u_distortion: .25, u_shapeScale: .1
     }]
   };

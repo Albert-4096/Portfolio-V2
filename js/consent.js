@@ -110,10 +110,9 @@
     const c = readConsent();
     if (c) { if (c.analytics) loadAnalytics(); return; }
     if (dnt()) return; // respect Do-Not-Track; opt in through "privacy settings"
-    // desktop: 600 ms after load. phones: after the first scroll (or 8 s), so the hero is never covered.
+    // After the first scroll, or after 8 s: the first screen is never covered at once.
     // Focus stays where the visitor is.
     const go = () => {
-      if (!matchMedia('(max-width: 599px)').matches) { setTimeout(() => show(false), 600); return; }
       let shown = false;
       const once = () => { if (shown) return; shown = true; removeEventListener('scroll', once); show(false); };
       addEventListener('scroll', once, { passive: true });

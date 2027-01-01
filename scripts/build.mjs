@@ -17,6 +17,9 @@ const exhibit = read('partials/exhibit.svg')
   .replace('@firmat', read('partials/firmat.svg')).replace('@clipa', read('partials/clipa.svg'));
 // The close-ups in Selected work carry text in both languages, so they go in before localise().
 const withScenes = html => html.replace(/@work-(\w+)/g, (_, name) => read(`partials/work-${name}.svg`));
+// Rows of the lattice between the sections: css/style.css sets how far the arms of each row reach.
+const rows = n => Array.from({ length: n }, (_, i) => `<path style="--r:${i}" d="M0 0H4200"/>`).join('');
+const lattice = ['h', 'v'].map(k => `<div><svg class="${k}"><g>${rows(34)}</g></svg></div>`).join('');
 const header = read('partials/header.html'), footer = read('partials/footer.html');
 
 rmSync(OUT, { recursive: true, force: true });
@@ -102,7 +105,7 @@ ${alternates}
 </head>
 <body${home ? ' class="home"' : ''}>
 
-${home ? body.toString().replace('@exhibit', exhibit) : body}
+${home ? body.toString().replace('@exhibit', exhibit).replace('@lattice', lattice).replace('@halftone', `<g>${rows(16)}</g>`) : body}
 <script type="module" src="/js/shaders.js"></script>
 <script src="/js/consent.js" defer></script>
 <script src="/js/main.js" defer></script>${home ? `
