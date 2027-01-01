@@ -1,1 +1,77 @@
-<svg viewBox="0 0 690 520" aria-hidden="true"></svg>
+<svg viewBox="0 0 690 520" fill="none" stroke-linejoin="round" role="img"
+  data-aria-en="File 3, page 47. The lease ends on 14 March 2023, by written notice to the tenant."
+  data-aria-ro="Dosarul 3, pagina 47. Contractul încetează la 14 martie 2023, prin notificare scrisă adresată chiriașului.">
+  <defs>
+    <g id="file-stack" transform="matrix(.92 -.44 .92 .44 -292 193)" stroke="var(--ink)">
+      <path d="M-32 31H348V467H-32Z" fill="var(--tint)"/>
+      <path d="M-26 26H354V462H-26Z" fill="url(#hatch)"/>
+      <path d="M-21 21H359V457H-21ZM-16 16H364V452H-16ZM-9 9H371V445H-9ZM-5 5H375V441H-5Z" fill="var(--bg)"/>
+      <path d="M0 0H206L219 -16H364L380 0V436H0Z" fill="var(--tint)" stroke-width="1.5"/>
+      <path d="M236 -6H349M362 18V418H15V18H180" stroke="var(--tick)"/>
+    </g>
+    <g id="file-para" stroke="var(--print)" stroke-width="1.4">
+      <path d="M0 0H34M47 0H124M129 0H203M208 0H279M0 9H81M86 9H144M149 9H230M237 9H279M0 18H42M50 18H211M218 18H274M0 27H98M103 27H157"/>
+    </g>
+  </defs>
+
+  <g class="draft">
+    <path d="M-224 306 208 513M-110 334 355 112M275 508 742 285M252 92 422 173"/>
+    <path d="M57 26V150M457 218V340M109 385V484" stroke-dasharray="4 5"/>
+    <use href="#cross" x="109" y="466"/>
+  </g>
+  <use href="#file-stack" y="106"/><use href="#file-stack" x="-14" y="58"/><use href="#file-stack"/>
+  <g transform="matrix(.92 -.44 .92 .44 -292 193)">
+    <path d="M30 49H350V405H30Z" class="stock"/>
+    <path d="M21 45H339V410H21Z" class="stock"/>
+    <path d="M21 40H339V406H21Z" class="stock"/>
+    <path d="M0 21H383V420H0Z" stroke="var(--ink)" stroke-width="1.5" fill="var(--tint)"/>
+    <path d="M0 21H383V51H0Z" fill="var(--print)"/>
+    <path d="M363 65V400H20V65Z" class="draft"/>
+    <g transform="translate(229 148)" text-anchor="middle">
+      <rect x="-134" y="-62" width="268" height="126" class="stock"/>
+      <rect x="-126" y="-54" width="252" height="110" class="draft"/>
+      <path d="M-98 -20H98M-98 31H98" class="etched"/>
+      <text y="17" font-size="37" font-weight="570" letter-spacing="2"><tspan data-i18n="en">FILE 3</tspan><tspan data-i18n="ro">DOSAR 3</tspan></text>
+    </g>
+    <path d="M36 292H320M36 308H320M36 324H320M36 340H240" class="etched"/>
+    <g transform="translate(238 -12)">
+      <path d="M0 0H85V10H0Z" fill="url(#shade)"/>
+      <path d="M90 0H102V10H90Z" fill="var(--print)"/>
+    </g>
+  </g>
+
+  <g data-shift="-108 -51.65">
+    <g transform="matrix(.92 -.44 .92 .44 -45 295)">
+      <path d="M-5 5H339V443H-5Z" stroke="var(--ink)" fill="url(#shade)"/>
+      <rect width="344" height="438" class="stock"/>
+      <path d="M13 14H29M21 6V22M315 14H331M323 6V22M13 424H29M21 416V432M315 424H331M323 416V432" class="draft"/>
+      <path d="M33 59H311M33 63H311M33 392H311" class="etched"/>
+      <text x="33" y="48" font-size="24" font-weight="650" letter-spacing="2"><tspan data-i18n="en">LEASE</tspan><tspan data-i18n="ro">CONTRACT</tspan></text>
+      <rect x="250" y="25" width="61" height="23" fill="url(#shade)"/>
+      <path d="M33 83H105M33 156H86M33 290H112" stroke="var(--print)" stroke-width="5"/>
+      <use href="#file-para" x="33" y="97"/><use href="#file-para" x="33" y="304"/>
+      <path d="M33 355H123M33 363H116M33 371H139M209 376H311" class="etched"/>
+      <path d="M208 370q55 -42 29 -15t12 -6q20 -14 -2 9t10 -2q14 -13 6 1t9 1q8 -6 22 2m-83 13q45 -12 90 -7" stroke="var(--print)" stroke-width="2.25"/>
+      <text x="172" y="420" text-anchor="middle" font-size="22" font-weight="600">47</text>
+      <path d="M26 170H318V272H26Z" fill="var(--tint)"/>
+      <g font-size="20" font-weight="500" class="passage">
+        <g data-i18n="en">
+          <text x="33" y="193">The lease ends on</text>
+          <text x="33" y="243">by written notice</text>
+          <text x="33" y="265">to the tenant.</text>
+        </g>
+        <g data-i18n="ro">
+          <text x="33" y="193">Contractul încetează la</text>
+          <text x="33" y="243">prin notificare scrisă</text>
+          <text x="33" y="265">adresată chiriașului.</text>
+        </g>
+        <rect x="26" y="198" width="244" height="28" fill="var(--print)"/>
+        <text x="33" y="220" class="reverse" font-size="25" font-weight="620"><tspan data-i18n="en">14 March 2023,</tspan><tspan data-i18n="ro">14 martie 2023,</tspan></text>
+      </g>
+    </g>
+  </g>
+  <g class="trace">
+    <path class="thread" d="M702 237H482L383 282"/>
+    <circle cx="383" cy="282" r="5"/>
+  </g>
+</svg>
