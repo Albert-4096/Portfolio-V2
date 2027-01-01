@@ -311,9 +311,9 @@ html[data-lang="en"] [data-i18n="ro"], html[data-lang="ro"] [data-i18n="en"] { d
   .exhibit { max-width: 32rem; }
 }
 @media (max-width: 799px) {
-  .hero .container { padding-top: 2.5rem; gap: 2rem; }
+  .hero .container { padding-top: 2rem; gap: 1.5rem; }
   .hero-copy { max-width: 36rem; margin-inline: auto; }
-  .hero h1 { font-size: clamp(2.25rem, 12vw, 4rem); }
+  .hero h1 { font-size: clamp(2.25rem, 10.8vw, 4rem); }
   [lang="ro"] .hero h1 { font-size: clamp(2rem, 10.2vw, 3.5rem); }
   .exhibit { max-width: 28rem; }
   .hero::before { mask-image: radial-gradient(ellipse 85% 43% at 50% 70%, black, transparent); }
@@ -341,10 +341,11 @@ html[data-lang="en"] [data-i18n="ro"], html[data-lang="ro"] [data-i18n="en"] { d
 
 /* Three facts close the first screen. Each one opens its source. */
 .facts { grid-column: 1 / -1; list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border); background: var(--bg); }
-.facts a { display: block; padding: 1.125rem 0; color: var(--muted); font-size: var(--fs-small); line-height: 1.45; }
+.facts a { display: block; padding: .75rem 0; color: var(--muted); font-size: var(--fs-small); line-height: 1.45; }
 .facts li + li { border-top: 1px solid var(--border); }
 .facts strong { display: block; width: fit-content; color: var(--text); font-weight: 540; font-size: var(--fs-lede); letter-spacing: -0.02em;
   background: linear-gradient(var(--accent), var(--accent)) left bottom / 0 1px no-repeat; transition: background-size var(--dur-ui) var(--ease-out); }
+.facts svg { width: .7em; height: .7em; margin-left: .2em; color: var(--accent); }
 .facts a:hover { text-decoration: none; }
 .facts a:hover strong { background-size: 100% 1px; }
 @media (min-width: 800px) {
@@ -397,6 +398,8 @@ html[data-lang="en"] [data-i18n="ro"], html[data-lang="ro"] [data-i18n="en"] { d
 /* ─── Work ───────────────────────────────────────────── */
 /* Each project joins one result to the exact place in its drawing that proves it (js/scenes.js draws the line). */
 #work, #services, #process { padding-block: var(--sec); }
+#work { padding-bottom: 0; }
+#services { padding-bottom: calc(var(--sec) * .5); }
 .work-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 1.5rem; }
 .case { position: relative; display: grid; gap: 2rem 24px; align-items: center; margin-top: 3.5rem; }
 .case h3 { scroll-margin-top: 1.5rem; margin-bottom: 1rem; }
@@ -460,9 +463,9 @@ main > .section:last-child { border-bottom: 0; }
 }
 
 /* ─── Process ─────────────────────────────────────────── */
-#process { background: var(--stock); padding-bottom: calc(var(--sec) + 8rem); }
+#process { background: var(--stock); padding-bottom: calc(var(--sec) + 4rem); }
 [data-effect="dots"] {
-  margin-top: 2.5rem; aspect-ratio: 15/13; max-width: 17rem;
+  margin-top: 2.5rem; aspect-ratio: 15/13; max-width: 11.5rem;
   background: url('/assets/fold.svg') center / cover;
   clip-path: polygon(5.56% 58.33%, 34.45% 74.36%, 34.45% 51.28%, 63.33% 35.26%, 63.33% 5.13%, 94.44% 22.44%, 94.44% 97.44%, 63.33% 80.13%, 34.45% 96.15%, 5.56% 80.13%);
   mix-blend-mode: multiply;
@@ -550,11 +553,11 @@ main > .section:last-child { border-bottom: 0; }
 }
 #contact { padding-block: calc(var(--sec) * .75) var(--sec); }
 /* Halftone: each row is one dotted line, and the line gets thicker until its dots touch. */
-.halftone { position: absolute; left: 0; bottom: 100%; width: 100%; height: 156px; overflow: hidden; --g: 1; }
+.halftone { position: absolute; left: 0; bottom: calc(100% - 4px); width: 100%; height: 94px; overflow: hidden; --g: 1; }
 .halftone path {
-  transform: translate(calc(var(--r) * 6px - 120px), calc(var(--r) * 10px + 5px));
-  stroke: var(--night); stroke-linecap: round; stroke-dasharray: 0 12px;
-  stroke-width: calc(var(--g) * (.6px + var(--r) * var(--r) * .065px));
+  transform: translate(calc(var(--r) * 3.6px - 120px), calc(var(--r) * 6px + 3px));
+  stroke: var(--night); stroke-linecap: round; stroke-dasharray: 0 7.2px;
+  stroke-width: calc(var(--g) * (.36px + var(--r) * var(--r) * .042px));
 }
 [data-effect="warp"] {
   position: absolute; inset: 0; z-index: -1; overflow: hidden;
@@ -654,8 +657,8 @@ main.page > .page-more { margin: 0 0 var(--pad); }
 .consent[hidden] { display: none; }
 .consent__title { font-size: var(--fs-small); color: var(--text); margin: 0 0 0.25rem; letter-spacing: 0; }
 .consent__text { font-size: var(--fs-small); line-height: 1.5; color: var(--text-2); margin: 0 0 0.75rem; }
-.consent__actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.consent__actions .btn { flex: 1 1 auto; justify-content: center; white-space: nowrap; padding: 0 0.75rem; }
+.consent__actions { display: flex; gap: 0.5rem; }
+.consent__actions .btn { flex: 1 1 0; justify-content: center; white-space: nowrap; padding: 0 0.75rem; }
 @media (min-width: 600px) {
   .consent { left: auto; right: 1.5rem; bottom: 1.5rem; width: 22.5rem; border-width: 1px; padding: 1.25rem; }
 }
@@ -689,11 +692,10 @@ html.consent-open { scroll-padding-bottom: 16rem; }
 .case__scene .passage text { font-family: var(--sans); }
 .case__scene svg { pointer-events: none; }
 .trace .thread { stroke-dasharray: 1; }
-.case__result strong:focus-visible { outline-offset: 4px; }
 
 @media (max-width: 899px) {
   .case { row-gap: 0; }
-  .case--ehds:has(strong[tabindex]) .target path { d: path("M396 124V134"); }
+  .case--ehds.linked .target path { d: path("M396 124V134"); }
   .case__copy { display: contents; }
   .case__copy::before { grid-row: 1 / 4; }
   .case__copy > .case__result { display: flex; flex-direction: column-reverse; gap: .25rem; margin: .5rem 0 2.5rem; }

@@ -46,6 +46,7 @@ function scene(article) {
     }
     thread.setAttribute('d', `${d}L${x} ${y}`);
   }
+  article.classList.add('linked');
   const layout = new ResizeObserver(connect);
   layout.observe(article);
   layout.observe(result);
@@ -82,11 +83,9 @@ function scene(article) {
     });
   }
   result.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') play(); });
-  result.addEventListener('focus', play);
   function sync() {
     still = reduced.matches || document.documentElement.classList.contains('paused');
     if (still) replay?.complete();
-    result.tabIndex = still ? -1 : 0;
     read();
   }
   reduced.addEventListener('change', sync);
