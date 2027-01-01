@@ -52,21 +52,28 @@
     <g transform="matrix(.92 .44 -.92 .44 386 119)" stroke="var(--ink)">
       <rect x="5" y="5" width="44" height="22" fill="url(#shade)"/>
       <rect width="44" height="22" fill="var(--print)"/>
-      <path d="M5 6H14M5 11H39M5 16H27" stroke="var(--bg)" stroke-width="2"/>
+      <path d="M5 6H14M5 11H12M30 11H39M5 16H18" stroke="var(--bg)" stroke-width="2"/>
     </g>
-    <path class="etched" d="M63 56H287L365.76 128.68"/>
-    <circle cx="365.76" cy="128.68" r="3" class="stock"/>
   </g>
-  <g font-size="15" class="sample">
-    <text x="63" y="44" font-size="20" font-weight="600">Condition</text>
-    <text x="63" y="83">SNOMED CT</text><text x="63" y="108">ICD-10</text>
+  <g font-size="16" class="sample">
+    <rect x="10" width="337" height="118" fill="var(--bg)"/>
+    <text x="20" y="25" font-size="20" font-weight="600">Condition</text>
+    <text x="20" y="49" lang="ro">Hipertensiune arterială esențială</text>
+    <path class="draft" d="M20 61H333"/>
+    <text x="20" y="85">SNOMED CT</text><text x="20" y="109">ICD-10</text>
     <g font-weight="600" text-anchor="end">
-      <text x="287" y="83">38341003</text><text x="287" y="108">I10</text>
+      <text x="333" y="85">38341003</text><text x="333" y="109">I10</text>
     </g>
   </g>
-  <path class="etched" d="M364 166 356 158 8 324 16 332"/>
+  <g class="draft record-source" stroke-dasharray="4 4">
+    <path d="M426.5 138.36 494 170H560L601 150"/>
+    <circle cx="601" cy="150" r="3" class="stock" stroke-dasharray="none"/>
+  </g>
   <g class="trace">
-    <path class="thread" d="M0 204H113L192 236"/>
-    <circle cx="192" cy="236" r="5"/>
+    <path class="thread" pathLength="1" d="M63 134H396"/>
+    <g class="target">
+      <path d="M378 134H396"/>
+      <circle cx="396" cy="134" r="5"/>
+    </g>
   </g>
 </svg>

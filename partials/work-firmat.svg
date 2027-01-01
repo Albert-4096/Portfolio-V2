@@ -129,11 +129,14 @@
         <path d="M64.4 30.8 92.92 17.16v39.56l-28.52 13.64Z" fill="var(--tint)"/>
         <use href="#firm-cap"/>
       </g>
-  </g>
+    </g>
   </g>
   <g class="trace">
-    <path class="thread" d="M360 35H518"/>
-    <text x="360" y="25" font-size="17" font-weight="540">2023</text>
-    <circle cx="518" cy="35" r="5"/>
+    <path class="thread" pathLength="1" d="M360 35H518"/>
+    <g class="target">
+      <text x="360" y="25" font-size="17" font-weight="540">2023</text>
+      <path d="M492 35H518"/>
+      <circle cx="518" cy="35" r="5"/>
+    </g>
   </g>
 </svg>

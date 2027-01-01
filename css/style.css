@@ -382,7 +382,7 @@ html[data-lang="en"] [data-i18n="ro"], html[data-lang="ro"] [data-i18n="en"] { d
       animation-range: entry 20% entry 60%, entry 50% entry 90%, entry 80% contain 25%;
     }
     .halftone { animation: close linear both; animation-timeline: view(); animation-range: cover 0% cover 55%; }
-    .home :is(.work-head, .case__copy > *, #services h2, .row, #process h2, .steps li, #contact h2, .contact > div) {
+    .home :is(.work-head, #services h2, .row, #process h2, .steps li, #contact h2, .contact > div) {
       animation: arrive linear both; animation-timeline: view(); animation-range: entry 0% entry 75%;
     }
   }
@@ -404,14 +404,14 @@ html[data-lang="en"] [data-i18n="ro"], html[data-lang="ro"] [data-i18n="en"] { d
 .case__copy > .case__result { color: var(--muted); font-size: var(--fs-small); line-height: 1.5; margin: 2rem 0 1rem; }
 .case__result strong { display: block; width: fit-content; color: var(--accent); font-weight: 540; font-size: var(--fs-h3); line-height: 1.2; letter-spacing: -0.035em; }
 /* The words stand in one clean cell of the grid, four units wide. */
-.work-head :is(h2, a), .case__scene figcaption span, .caption > span { background: var(--bg); box-shadow: 0 0 0 .5rem var(--bg); }
+.work-head :is(h2, a), .case__scene figcaption, .caption > span { background: var(--bg); box-shadow: 0 0 0 .5rem var(--bg); }
 .case__copy { position: relative; }
 .case__copy::before { content: ""; position: absolute; inset: -1.75rem -100vw; z-index: -1; background: var(--bg); }
 .case__links { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin: 0; }
 .case__scene { margin: 0; min-width: 0; --ink: #123f31; --print: #0b5b43; --tint: #dceae0; --tick: #769e89; }
 .case__scene > svg { display: block; width: 100%; height: auto; overflow: visible; }
 .case__scene text { font-family: var(--mono); fill: var(--ink); stroke: none; }
-.case__scene figcaption { margin-top: 1rem; color: var(--muted); font: 400 var(--fs-micro)/1.55 var(--mono); }
+.case__scene figcaption { width: fit-content; margin-top: 1rem; color: var(--muted); font: 400 var(--fs-micro)/1.55 var(--mono); }
 @media (prefers-color-scheme: dark) { .case__scene { --ink: #c2dfcc; --print: #90c9ad; --tint: #213f31; --tick: #577e69; } }
 @media (min-width: 900px) {
   .case { grid-template-columns: repeat(12, minmax(0, 1fr)); margin-top: 6rem; }
@@ -684,5 +684,25 @@ html.consent-open { scroll-padding-bottom: 16rem; }
 .case__scene .etched { stroke: var(--print); stroke-width: 1.2; }
 .case__scene .reverse { fill: var(--bg); }
 .trace { stroke: var(--print); stroke-width: 1.25; }
-.trace circle { fill: var(--bg); stroke-width: 2; }
+.trace .target { stroke: var(--bg); }
+.trace circle { fill: var(--print); stroke-width: 2; }
 .case__scene .passage text { font-family: var(--sans); }
+.case__scene svg { pointer-events: none; }
+.trace .thread { stroke-dasharray: 1; }
+.case__result strong:focus-visible { outline-offset: 4px; }
+
+@media (max-width: 899px) {
+  .case { row-gap: 0; }
+  .case--ehds:has(strong[tabindex]) .target path { d: path("M396 124V134"); }
+  .case__copy { display: contents; }
+  .case__copy::before { grid-row: 1 / 4; }
+  .case__copy > .case__result { display: flex; flex-direction: column-reverse; gap: .25rem; margin: .5rem 0 2.5rem; }
+  .case__links { grid-row: 5; margin-top: .75rem; background: var(--bg); }
+}
+@media (max-width: 599px) {
+  .case__scene .trace { stroke-width: 2; }
+  .case__scene .trace circle { r: 7px; stroke-width: 3; }
+  .case__scene .trace text { font-size: 22px; }
+  .case__scene .sample { transform: translate(-19px, -11px) scale(1.15); font-size: 20px; }
+  .case__scene .sample text[lang] { font: 19px var(--sans); }
+}

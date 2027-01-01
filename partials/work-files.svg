@@ -27,11 +27,11 @@
     <path d="M0 21H383V420H0Z" stroke="var(--ink)" stroke-width="1.5" fill="var(--tint)"/>
     <path d="M0 21H383V51H0Z" fill="var(--print)"/>
     <path d="M363 65V400H20V65Z" class="draft"/>
-    <g transform="translate(229 148)" text-anchor="middle">
+    <g transform="translate(245 166) scale(.8)" text-anchor="middle">
       <rect x="-134" y="-62" width="268" height="126" class="stock"/>
       <rect x="-126" y="-54" width="252" height="110" class="draft"/>
       <path d="M-98 -20H98M-98 31H98" class="etched"/>
-      <text y="17" font-size="37" font-weight="570" letter-spacing="2"><tspan data-i18n="en">FILE 3</tspan><tspan data-i18n="ro">DOSAR 3</tspan></text>
+      <text y="17" font-size="40" font-weight="570" letter-spacing="2"><tspan data-i18n="en">FILE 3</tspan><tspan data-i18n="ro">DOSAR 3</tspan></text>
     </g>
     <path d="M36 292H320M36 308H320M36 324H320M36 340H240" class="etched"/>
     <g transform="translate(238 -12)">
@@ -48,30 +48,34 @@
       <path d="M33 59H311M33 63H311M33 392H311" class="etched"/>
       <text x="33" y="48" font-size="24" font-weight="650" letter-spacing="2"><tspan data-i18n="en">LEASE</tspan><tspan data-i18n="ro">CONTRACT</tspan></text>
       <rect x="250" y="25" width="61" height="23" fill="url(#shade)"/>
-      <path d="M33 83H105M33 156H86M33 290H112" stroke="var(--print)" stroke-width="5"/>
+      <path d="M33 83H105M33 149H86M33 294H112" stroke="var(--print)" stroke-width="5"/>
       <use href="#file-para" x="33" y="97"/><use href="#file-para" x="33" y="304"/>
       <path d="M33 355H123M33 363H116M33 371H139M209 376H311" class="etched"/>
       <path d="M208 370q55 -42 29 -15t12 -6q20 -14 -2 9t10 -2q14 -13 6 1t9 1q8 -6 22 2m-83 13q45 -12 90 -7" stroke="var(--print)" stroke-width="2.25"/>
       <text x="172" y="420" text-anchor="middle" font-size="22" font-weight="600">47</text>
-      <path d="M26 170H318V272H26Z" fill="var(--tint)"/>
-      <g font-size="20" font-weight="500" class="passage">
+      <path d="M22 161H322V283H22Z" fill="var(--tint)"/>
+      <g font-size="25" letter-spacing="-.5" font-weight="500" class="passage">
         <g data-i18n="en">
-          <text x="33" y="193">The lease ends on</text>
-          <text x="33" y="243">by written notice</text>
-          <text x="33" y="265">to the tenant.</text>
+          <text x="33" y="188">The lease ends on</text>
+          <text x="33" y="250">by written notice</text>
+          <text x="33" y="277">to the tenant.</text>
         </g>
         <g data-i18n="ro">
-          <text x="33" y="193">Contractul încetează la</text>
-          <text x="33" y="243">prin notificare scrisă</text>
-          <text x="33" y="265">adresată chiriașului.</text>
+          <text x="33" y="188">Contractul încetează la</text>
+          <text x="33" y="250">prin notificare scrisă</text>
+          <text x="33" y="277">adresată chiriașului.</text>
         </g>
-        <rect x="26" y="198" width="244" height="28" fill="var(--print)"/>
-        <text x="33" y="220" class="reverse" font-size="25" font-weight="620"><tspan data-i18n="en">14 March 2023,</tspan><tspan data-i18n="ro">14 martie 2023,</tspan></text>
+        <rect x="22" y="194" width="288" height="35" fill="var(--print)"/>
+        <text x="33" y="222" class="reverse" font-size="30" font-weight="620"><tspan data-i18n="en">14 March 2023,</tspan><tspan data-i18n="ro">14 martie 2023,</tspan></text>
       </g>
     </g>
   </g>
   <g class="trace">
-    <path class="thread" d="M702 237H482L383 282"/>
-    <circle cx="383" cy="282" r="5"/>
+    <path class="thread" pathLength="1" d="M594 211H519L411 262"/>
+    <g class="target">
+      <text x="526" y="201" font-size="17" font-weight="540">p. 47</text>
+      <path d="M433 251.6 411 262"/>
+      <circle cx="411" cy="262" r="5"/>
+    </g>
   </g>
 </svg>
