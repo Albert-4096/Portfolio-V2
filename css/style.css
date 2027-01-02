@@ -753,6 +753,8 @@ h2 + .specimen { margin-top: clamp(2.5rem, 5vw, 4rem); }
 }
 @media (max-width: 599px) { .coffee .ticks text { font-size: 22px; } .coffee .ticks text:nth-child(even) { display: none; } }
 
+@media (scripting: none) { .open input[type="range"] { display: none; } }
+
 /* About */
 .statement { font-size: var(--fs-h3); line-height: 1.25; letter-spacing: -0.03em; max-width: 24em; margin-bottom: 1.5rem; }
 .about .lede { margin-bottom: 1.75rem; }
@@ -784,7 +786,7 @@ h2 + .specimen { margin-top: clamp(2.5rem, 5vw, 4rem); }
   .served__copy { max-width: 32rem; z-index: 1; }
   .rack { margin-top: max(3rem, 20rem - 19vw); }
 }
-@media (max-width: 599px) { .rack text { font-size: 34px; } .rack .lead, .rack circle { stroke-width: 3; } }
+@media (max-width: 599px) { .served__name { display: none; } .rack text { font-size: 34px; } .rack .lead, .rack circle { stroke-width: 3; } }
 
 /* ─── Scroll reveals ──────────────────────────────────── */
 @media (prefers-reduced-motion: no-preference) {
@@ -869,7 +871,7 @@ html.consent-open { scroll-padding-bottom: 16rem; }
 /* ─── Writing ─────────────────────────────────────────── */
 main.writing {
   --ink: #123f31; --print: #0b5b43; --wash: #dceae0;
-  padding-bottom: var(--sec);
+  padding-top: clamp(1.25rem, 3vw, 2.5rem);
 }
 @media (prefers-color-scheme: dark) {
   main.writing { --ink: #c2dfcc; --print: #90c9ad; --wash: #213f31; }

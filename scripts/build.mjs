@@ -43,7 +43,7 @@ Reminder on 2026-12-11, copy to office@example.com.`,
       return r === 3 && c === 11
         ? `<g class="served__one"><path class="lift" d="M${x - 22} ${up + 24.5}V${y + 24.5}M${x} ${up + 35}V${y + 35}M${x + 22} ${up + 24.5}V${y + 24.5}"/><use href="#box" x="${x}" y="${up}"/></g>`
         : `<use href="#box" x="${bx}" y="${by}"/>`;
-    }).join('') + `<path class="lead" pathLength="1" d="M${x} ${up + 10.5}V-44H${x + 26}"/><circle cx="${x}" cy="${up + 10.5}" r="4"/><text x="${x + 34}" y="-39"><tspan data-i18n="en">this page</tspan><tspan data-i18n="ro">această pagină</tspan></text>`;
+    }).join('') + `<path class="lead" pathLength="1" d="M${x} ${up + 10.5}V-44H${x + 26}"/><circle cx="${x}" cy="${up + 10.5}" r="4"/><text x="${x + 34}" y="-39"><tspan data-i18n="en">this page</tspan><tspan data-i18n="ro">această pagină</tspan><tspan class="served__name">: portfolio-v2</tspan></text>`;
   })(),
 };
 const withFigures = html => html.replace(/@(ext|lcg|sample|coffee|y|board|piece|rack)(?=\W|V250)/g, (_, name) => figures[name]);
