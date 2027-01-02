@@ -40,7 +40,7 @@ export const PAGES = {
       desc: 'Produsele lui Albert Gabor și lucrările pentru companii: Firmat, legi, Clipă, EHDS-Service, un motor de documentare pentru avocați și altele.' },
   },
   lab: {
-    src: 'lab.html', type: 'CollectionPage',
+    src: 'lab.html', script: 'lab.js', type: 'CollectionPage',
     en: { path: '/lab/', crumb: 'Lab', title: 'Lab: free tools, games and guides · Albert Gabor',
       desc: 'Things Albert Gabor builds out of curiosity: orar, regex-extractor, Block Bloom, Cryptography Atlas, other free tools, games and guides, and open-source code.' },
     ro: { path: '/ro/laborator/', crumb: 'Laborator', title: 'Laborator: instrumente, jocuri și ghiduri · Albert Gabor',

@@ -6,6 +6,7 @@ import { dirname, join } from 'node:path';
 import { parse } from 'node-html-parser';
 import { buildSync, transformSync } from 'esbuild';
 import { MODIFIED, ORIGIN, PAGES, jsonld } from './site.mjs';
+import { PIECE, START, chartY, curve, field, inYou } from '../js/specimens.js';
 
 const ROOT = join(import.meta.dirname, '..'), OUT = join(ROOT, 'dist');
 const LANGS = ['en', 'ro'];
@@ -21,6 +22,31 @@ const withScenes = html => html.replace(/@work-(\w+)/g, (_, name) => read(`parti
 const rows = n => Array.from({ length: n }, (_, i) => `<path style="--r:${i}" d="M0 0H4200"/>`).join('');
 const lattice = ['h', 'v'].map(k => `<div><svg class="${k}"><g>${rows(34)}</g></svg></div>`).join('');
 const header = read('partials/header.html'), footer = read('partials/footer.html');
+const halftone = `<svg class="halftone" aria-hidden="true"><g>${rows(16)}</g></svg>`;
+// Drawings that are data: the Lab specimens at rest (js/lab.js runs them), and one block for each container (About).
+const block = (r, c, on) => `<rect x="${c * 50 + 2}" y="${r * 50 + 2}" width="46" height="46"${on ? ' class="on"' : ''}/>`;
+const figures = {
+  ext: '<svg class="i-ext" aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M3 13 13 3M3 3h10v10" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>',
+  lcg: field(160).map((d, i) => `<path style="--l:${i + 1}" d="${d}"/>`).join(''),
+  sample: `Invoice INV-2041 went to ana@example.com on 2026-12-09.
+Login from 203.0.113.24 at 14:32, second try from 198.51.100.7.
+Reminder on 2026-12-11, copy to office@example.com.`,
+  coffee: curve(16), y: chartY(inYou(7)).toFixed(1),
+  board: START.map((line, r) => [...line].map((cell, c) => block(r, c, cell === '#')).join('')).join(''),
+  piece: PIECE.map(([r, c]) => block(r, c, true)).join(''),
+  rack: (() => {
+    const at = (r, c) => [((r - c) * 30.36).toFixed(1), ((r + c) * 14.52).toFixed(1)];
+    const blocks = Array.from({ length: 189 }, (_, i) => [Math.floor(i / 27), i % 27]);
+    const [x, y] = at(3, 11).map(Number), up = y - 62;
+    return blocks.map(([r, c]) => {
+      const [bx, by] = at(r, c);
+      return r === 3 && c === 11
+        ? `<g class="served__one"><path class="lift" d="M${x - 22} ${up + 24.5}V${y + 24.5}M${x} ${up + 35}V${y + 35}M${x + 22} ${up + 24.5}V${y + 24.5}"/><use href="#box" x="${x}" y="${up}"/></g>`
+        : `<use href="#box" x="${bx}" y="${by}"/>`;
+    }).join('') + `<path class="lead" pathLength="1" d="M${x} ${up + 10.5}V-44H${x + 26}"/><circle cx="${x}" cy="${up + 10.5}" r="4"/><text x="${x + 34}" y="-39"><tspan data-i18n="en">this page</tspan><tspan data-i18n="ro">această pagină</tspan></text>`;
+  })(),
+};
+const withFigures = html => html.replace(/@(ext|lcg|sample|coffee|y|board|piece|rack)(?=\W|V250)/g, (_, name) => figures[name]);
 
 rmSync(OUT, { recursive: true, force: true });
 
@@ -55,12 +81,12 @@ function build(name, lang) {
   const page = PAGES[name], p = page[lang], url = ORIGIN + p.path, home = name === 'home';
   if (p.title.length > 65 || p.desc.length > 160) console.warn(`${name}.${lang}: title ${p.title.length}, description ${p.desc.length}`);
   const crumbs = p.crumb ? `<nav class="crumbs" data-aria-en="Breadcrumb" data-aria-ro="Navigare"><a href="@home">alberyt.xyz</a> <span aria-hidden="true">/</span> <span aria-current="page">${p.crumb}</span></nav>` : '';
-  const body = localise(`${header}\n${withScenes(read('pages/' + page.src)).replace('@crumbs', crumbs)}\n${footer}`, name, lang);
+  const body = localise(`${header}\n${withFigures(withScenes(read('pages/' + page.src))).replace('@crumbs', crumbs)}\n${home ? footer : footer.replace('>', `>${halftone}`)}`, name, lang);
 
   const faq = body.querySelectorAll('.faq__item').map(e => [text(e.querySelector('h3')), text(e.querySelector('p'))]);
   const items = body.querySelectorAll('[data-item]').map(e => {
-    const a = e.querySelector('.log__title a');
-    const item = { type: e.getAttribute('data-item'), name: text(a), url: a.getAttribute('href'), desc: text(e.querySelector('.log__note')) };
+    const a = e.querySelector('.log__title a, .name a, .links a');
+    const item = { type: e.getAttribute('data-item'), name: text(e.querySelector('.log__title, .name')), url: a.getAttribute('href'), desc: text(e.querySelector('.log__note, .note')) };
     e.removeAttribute('data-item');
     return item;
   });
@@ -105,12 +131,13 @@ ${alternates}
 </head>
 <body${home ? ' class="home"' : ''}>
 
-${home ? body.toString().replace('@exhibit', exhibit).replace('@lattice', lattice).replace('@halftone', `<g>${rows(16)}</g>`) : body}
+${home ? body.toString().replace('@exhibit', exhibit).replace('@lattice', lattice).replace('@halftone', halftone) : body}
 <script type="module" src="/js/shaders.js"></script>
 <script src="/js/consent.js" defer></script>
 <script src="/js/main.js" defer></script>${home ? `
 <script type="module" src="/js/motion.js"></script>
-<script type="module" src="/js/scenes.js"></script>` : ''}
+<script type="module" src="/js/scenes.js"></script>` : ''}${page.script ? `
+<script type="module" src="/js/${page.script}"></script>` : ''}
 </body>
 </html>
 `);
