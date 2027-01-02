@@ -394,10 +394,10 @@ html[data-lang="en"] [data-i18n="ro"], html[data-lang="ro"] [data-i18n="en"] { d
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .rack { view-timeline: --rack; }
-    .rack :is(.lead, circle, text, .lift, .served__one use) { animation: rise linear both; animation-timeline: --rack; animation-range: entry 45% entry 95%; }
-    .rack .lead { animation-name: thread; stroke-dasharray: 1; animation-range: entry 90% cover 62%; }
-    .rack :is(circle, .lift) { animation-name: show; animation-range: entry 80% entry 95%; }
-    .rack text { animation-name: show; animation-range: cover 58% cover 62%; }
+    .rack :where(.lead, circle, text, .lift, .served__one use) { animation: rise linear both; animation-timeline: --rack; animation-range: entry 35% entry 70%; }
+    .rack .lead { animation-name: thread; stroke-dasharray: 1; animation-range: entry 66% entry 92%; }
+    .rack :is(circle, .lift) { animation-name: show; animation-range: entry 55% entry 70%; }
+    .rack text { animation-name: show; animation-range: entry 90% entry 97%; }
   }
 }
 @keyframes rise { from { transform: translateY(62px); } to { transform: none; } }
@@ -753,7 +753,7 @@ h2 + .specimen { margin-top: clamp(2.5rem, 5vw, 4rem); }
 }
 @media (max-width: 599px) { .coffee .ticks text { font-size: 22px; } .coffee .ticks text:nth-child(even) { display: none; } }
 
-@media (scripting: none) { .open input[type="range"] { display: none; } }
+@media (scripting: none) { .open :is(input[type="range"], .act, [hidden]) { display: none; } }
 
 /* About */
 .statement { font-size: var(--fs-h3); line-height: 1.25; letter-spacing: -0.03em; max-width: 24em; margin-bottom: 1.5rem; }
